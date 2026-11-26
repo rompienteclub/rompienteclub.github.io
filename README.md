@@ -1,2 +1,38 @@
-# rompiente
-Rompiente Club · Catálogo de boardshorts y surfwear · Uruguay
+# Rompiente Club
+
+## Abrir esta versión
+
+Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js y la carpeta assets deben quedar junto al HTML. No hace falta instalar nada.
+
+## Cambios de esta versión
+
+- Portada con Tidal Blue y After Dark (Red Bull / Alpinestars).
+- Se retiró la leyenda debajo del video.
+- Se agregaron título, descripción y foto de vista previa para compartir el enlace de GitHub Pages.
+
+- Seis stickers originales de Rompiente: tiburón, tortuga, miembro del club, surfista, combi y ola shaka.
+- Sección «Así quedan puestos» antes del catálogo, con el reel de la piscina descargado de @rompienteclub y guardado dentro de assets como MP4. No requiere abrir Instagram.
+- El video se reproduce en silencio al entrar en pantalla y se pausa al salir. Sus controles permiten pausarlo o activar el sonido. Si el dispositivo pide reducir el movimiento, la reproducción se inicia manualmente.
+- El archivo se optimizó a H.264/AAC, 720 × 1280, manteniendo el encuadre y los 11,87 segundos del reel.
+
+- Los 14 modelos cuestan $1.800. Los pedidos por WhatsApp toman ese precio de cada ficha.
+- Entrada suave de la portada y de las fichas al recorrer el catálogo.
+- Franja animada con la identidad de Rompiente.
+- Filtros de talle visibles al bajar por los modelos.
+- Botones Anterior y Siguiente dentro del visor de fotos. En escritorio también funcionan las teclas de dirección, salvo al recorrer una foto ampliada.
+- La guía también se cierra al tocar fuera de ella.
+- Las animaciones respetan la preferencia del dispositivo de reducir movimiento.
+
+Se conservaron las fotos, las marcas, los nombres, las cantidades y los talles del catálogo que enviaste. Las cantidades no se sincronizan con las ventas: hay que actualizarlas manualmente.
+
+## Aplicar en tu carpeta actual
+
+Guardá una copia de tu carpeta actual. Copiá index.html, styles.css, catalogo.js y assets desde este ZIP a la carpeta rompiente y aceptá reemplazar los archivos. Después abrí index.html y actualizá con Ctrl + F5.
+
+Sitio preparado para GitHub Pages en https://benjaamaccio.github.io/rompiente/. El catálogo se sirve desde la raíz de main, sin compilación.
+
+## Actualizar precios y stock
+
+Precio: en index.html, buscá la ficha por su data-code y editá el texto de .price. El mensaje de WhatsApp toma ese importe. Si el precio común cambia, actualizá también el encabezado del catálogo.
+
+Stock: cada botón tiene el talle en data-s y la cantidad en data-q. Usá disabled cuando la cantidad sea 0 y actualizá el total visible de .stock. El filtro toma la disponibilidad de los botones.

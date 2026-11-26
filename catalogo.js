@@ -1,0 +1,253 @@
+const filters = document.querySelector(".size-filters");
+const filterButtons = Array.from(filters.querySelectorAll("button"));
+const results = document.querySelector(".filter-results");
+
+function setSize(card, size) {
+  if (size && (size.disabled || Number(size.dataset.q) <= 0)) return;
+  for (const button of card.sizes) {
+    button.setAttribute("aria-pressed", String(button === size));
+  }
+
+  card.order.classList.toggle("dis", !size);
+  if (!size) {
+    card.stock.textContent = card.total;
+    card.order.textContent = "Elegí un talle";
+    card.order.removeAttribute("href");
+    card.order.setAttribute("aria-disabled", "true");
+    return;
+  }
+
+  const { s: number, q: quantity } = size.dataset;
+  card.stock.textContent = Number(quantity) > 1
+    ? `Talle ${number}: quedan ${quantity}`
+    : `Talle ${number}: queda la última`;
+
+  const { code, name } = card.element.dataset;
+  const message = `Hola, quiero el board short ${code} ${name}, talle ${number} (${card.price}).`;
+  card.order.href = `https://wa.me/59895300711?text=${encodeURIComponent(message)}`;
+  card.order.textContent = `Pedir talle ${number} por WhatsApp`;
+  card.order.removeAttribute("aria-disabled");
+}
+
+const cards = Array.from(document.querySelectorAll(".card"), (element) => {
+  const stock = element.querySelector(".stock");
+  const card = {
+    element,
+    stock,
+    total: stock.textContent,
+    sizes: Array.from(element.querySelectorAll(".sz .chip")),
+    order: element.querySelector(".row .btn"),
+    price: element.querySelector(".price").textContent.replace(/\s/g, ""),
+  };
+  setSize(card);
+  for (const size of card.sizes) {
+    size.addEventListener("click", () => setSize(card, size));
+  }
+  return card;
+});
+
+for (const filter of filterButtons) {
+  filter.addEventListener("click", () => {
+    for (const button of filterButtons) {
+      button.setAttribute("aria-pressed", String(button === filter));
+    }
+
+    const number = filter.dataset.filter;
+    let visibleCount = 0;
+    for (const card of cards) {
+      const size = card.sizes.find((button) =>
+        button.dataset.s === number && !button.disabled && Number(button.dataset.q) > 0
+      );
+      card.element.hidden = number !== "all" && !size;
+      setSize(card, size);
+      visibleCount += Number(!card.element.hidden);
+    }
+    const label = visibleCount === 1 ? "modelo" : "modelos";
+    results.textContent = number === "all"
+      ? `${visibleCount} ${label}`
+      : `${visibleCount} ${label} con talle ${number}`;
+  });
+}
+filters.hidden = false;
+results.textContent = `${cards.length} modelos`;
+
+for (const link of document.querySelectorAll(".hero-photos a")) {
+  link.addEventListener("click", () => {
+    const card = document.querySelector(link.hash);
+    if (card.hidden) filterButtons[0].click();
+  });
+}
+
+const guide = document.getElementById("size-guide");
+let guideTrigger;
+
+for (const button of document.querySelectorAll(".size-guide-link")) {
+  button.addEventListener("click", () => {
+    guideTrigger = button;
+    guide.showModal();
+  });
+}
+
+guide.addEventListener("close", () => guideTrigger?.focus({ preventScroll: true }));
+
+const photoViewer = document.getElementById("photo-viewer");
+const fullPhoto = document.getElementById("photo-full");
+const photoTitle = document.getElementById("photo-title");
+const photoBrand = photoViewer.querySelector(".photo-brand");
+const photoStage = photoViewer.querySelector(".photo-stage");
+const zoomPhoto = photoViewer.querySelector(".photo-zoom");
+const previousPhoto = photoViewer.querySelector(".photo-prev");
+const nextPhoto = photoViewer.querySelector(".photo-next");
+const photoPosition = photoViewer.querySelector(".photo-position");
+let photoTrigger;
+let pressedBackdrop = false;
+let photoIndex = 0;
+
+function displayPhoto(index) {
+  photoIndex = (index + cards.length) % cards.length;
+  const card = cards[photoIndex].element;
+  const thumbnail = card.querySelector(".photo-trigger img");
+  photoTitle.textContent = card.dataset.name;
+  photoBrand.textContent = card.querySelector(".brand")?.textContent ?? "";
+  photoBrand.hidden = !photoBrand.textContent;
+  photoStage.dataset.product = card.dataset.code;
+  fullPhoto.alt = thumbnail.alt;
+  fullPhoto.src = thumbnail.currentSrc || thumbnail.src;
+  photoPosition.textContent = `${photoIndex + 1} de ${cards.length}`;
+  setPhotoZoom(false);
+}
+
+function setPhotoZoom(zoomed) {
+  photoStage.classList.toggle("is-zoomed", zoomed);
+  zoomPhoto.setAttribute("aria-pressed", String(zoomed));
+  zoomPhoto.textContent = zoomed ? "Volver a tamaño inicial" : "Ampliar 2×";
+  if (zoomed) {
+    photoStage.tabIndex = 0;
+    photoStage.scrollTo(
+      (photoStage.scrollWidth - photoStage.clientWidth) / 2,
+      (photoStage.scrollHeight - photoStage.clientHeight) / 2
+    );
+  } else {
+    photoStage.removeAttribute("tabindex");
+    photoStage.scrollTo(0, 0);
+  }
+}
+
+for (const button of document.querySelectorAll(".photo-trigger")) {
+  button.addEventListener("click", () => {
+    const heroPhoto = button.closest(".hero-photo");
+    const card = heroPhoto
+      ? document.getElementById(heroPhoto.dataset.product)
+      : button.closest(".card");
+    photoTrigger = button;
+    displayPhoto(cards.findIndex((entry) => entry.element === card));
+    pressedBackdrop = false;
+    photoViewer.showModal();
+  });
+}
+
+zoomPhoto.addEventListener("click", () => setPhotoZoom(!photoStage.classList.contains("is-zoomed")));
+previousPhoto.addEventListener("click", () => displayPhoto(photoIndex - 1));
+nextPhoto.addEventListener("click", () => displayPhoto(photoIndex + 1));
+photoViewer.addEventListener("keydown", (event) => {
+  // Preserve arrow-key scrolling while exploring an enlarged photo.
+  if (photoStage.classList.contains("is-zoomed")) return;
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    displayPhoto(photoIndex + (event.key === "ArrowRight" ? 1 : -1));
+  }
+});
+photoViewer.querySelector(".photo-close").addEventListener("click", () => photoViewer.close());
+photoViewer.addEventListener("pointerdown", (event) => {
+  pressedBackdrop = event.target === photoViewer;
+});
+photoViewer.addEventListener("click", (event) => {
+  if (pressedBackdrop && event.target === photoViewer) photoViewer.close();
+  pressedBackdrop = false;
+});
+photoViewer.addEventListener("close", () => photoTrigger?.focus({ preventScroll: true }));
+
+// Close the guide only when both ends of the gesture are on the backdrop.
+let guideBackdrop = false;
+guide.addEventListener("pointerdown", (event) => {
+  guideBackdrop = event.target === guide;
+});
+guide.addEventListener("click", (event) => {
+  if (guideBackdrop && event.target === guide) guide.close();
+  guideBackdrop = false;
+});
+
+// Content stays visible without animation support or when motion is reduced.
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if ("IntersectionObserver" in window && typeof Element.prototype.animate === "function") {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveal.unobserve(entry.target);
+      if (reducedMotion.matches) continue;
+      entry.target.animate([
+        { opacity: 0.35, transform: "translateY(18px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ], { duration: 480, easing: "cubic-bezier(.2,.7,.2,1)" });
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".card, .catalog-head, .how-layout").forEach((element) => reveal.observe(element));
+}
+
+const audio = document.getElementById("aud");
+const sound = document.getElementById("snd");
+
+function updateSoundButton() {
+  sound.setAttribute("aria-pressed", String(!audio.paused));
+}
+
+sound.addEventListener("click", async () => {
+  if (!audio.paused) {
+    audio.pause();
+    return;
+  }
+  if (!audio.hasAttribute("src")) {
+    audio.src = audio.dataset.src;
+    audio.volume = 0.6;
+  }
+  try {
+    await audio.play();
+  } catch {
+    updateSoundButton();
+  }
+});
+
+audio.addEventListener("playing", updateSoundButton);
+audio.addEventListener("pause", updateSoundButton);
+audio.addEventListener("error", updateSoundButton);
+sound.hidden = false;
+
+// Play the product reel only while visible. Native controls remain available.
+const modelReel = document.getElementById("model-reel");
+if (modelReel && "IntersectionObserver" in window) {
+  const reelObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting || reducedMotion.matches) {
+      modelReel.pause();
+      return;
+    }
+    // Do not compete with the background music or open product dialogs.
+    if (!audio.paused || document.querySelector("dialog[open]")) return;
+    modelReel.play().catch(() => {});
+  }, { threshold: 0.4 });
+  reelObserver.observe(modelReel);
+  audio.addEventListener("playing", () => modelReel.pause());
+  modelReel.addEventListener("volumechange", () => {
+    if (!modelReel.muted && modelReel.volume > 0) audio.pause();
+  });
+  reducedMotion.addEventListener("change", (event) => {
+    if (event.matches) modelReel.pause();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) modelReel.pause();
+  });
+  for (const dialog of document.querySelectorAll("dialog")) {
+    dialog.addEventListener("toggle", () => {
+      if (dialog.open) modelReel.pause();
+    });
+  }
+}
