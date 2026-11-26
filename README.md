@@ -12,7 +12,8 @@ Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js
 - Botón para elegir el modelo directamente desde el visor de fotos.
 - Preguntas frecuentes sobre talles, pedidos, confirmación y coordinación por WhatsApp. No se publicaron costos, plazos ni condiciones de cambio no confirmados.
 - Tabla de talles completa al final de la página, con las mismas medidas de la guía de cada ficha.
-- Control de música en la cabecera y volumen en el pie. El enlace de Sumo abre el tema oficial en YouTube y pausa la música local; no descarga ni incorpora el tema como archivo de fondo.
+- Control de música en la cabecera y volumen en el pie. Se retiró el enlace externo de Sumo; los temas como audio de fondo quedan pendientes de recibir los archivos.
+- Deep Swell figura como Billabong en su ficha y en el visor.
 
 - Franja en bucle continuo, sin pausa al pasar el mouse y con cada repetición cubriendo al menos el ancho de pantalla.
 - La música intenta iniciarse al abrir; si el navegador bloquea el sonido, reintenta con el primer clic o interacción de teclado. El botón permite silenciarla y recuerda esa elección.
