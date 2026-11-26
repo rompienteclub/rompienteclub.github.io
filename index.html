@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://benjaamaccio.github.io/rompiente/">
 <meta property="og:image" content="https://benjaamaccio.github.io/rompiente/assets/r01.jpg">
 <meta property="og:image:alt" content="Tidal Blue de Rompiente Club">
-<link rel="stylesheet" href="styles.css"></head><body>
+<link rel="stylesheet" href="styles.css?v=20261126-2"></head><body>
 <a class="skip-link" href="#modelos">Ir al catálogo</a>
 <header class="site-header">
   <div class="shell header-inner">
@@ -26,6 +26,10 @@
       <a href="#como-comprar">Cómo comprar</a>
       <a href="https://instagram.com/rompienteclub" target="_blank" rel="noopener">Instagram</a>
     </nav>
+    <div class="header-actions">
+      <button id="snd" class="sound-toggle" type="button" hidden aria-pressed="false" aria-label="Activar música"><span aria-hidden="true">♫</span><span class="sound-label">Música</span></button>
+      <button class="order-open" type="button" hidden aria-haspopup="dialog" aria-controls="order-drawer">Mi pedido <span class="order-count">0</span></button>
+    </div>
   </div>
 </header>
 <main>
@@ -100,6 +104,7 @@
   <button class="chip" type="button" data-filter="38" aria-pressed="false">38</button>
 </div>
 <p class="filter-results" role="status"></p></div>
+    <p class="catalog-help">¿Más de uno? Sumá modelo y talle a tu pedido y consultá todo junto.</p>
     <div class="grid">
       <article class="card" id="r01" data-code="R01" data-name="Tidal Blue">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de Tidal Blue" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r01.jpg" alt="Board short Tidal Blue" loading="lazy" width="568" height="476"></button>
@@ -131,7 +136,7 @@
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r05" data-code="R05" data-name="Sunset Heat">
+      <article class="card" id="r05" data-views="[{&quot;src&quot;: &quot;assets/r05-real.jpg&quot;, &quot;label&quot;: &quot;Foto real&quot;}]" data-code="R05" data-name="Sunset Heat">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de Sunset Heat" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r05.jpg" alt="Board short Sunset Heat" loading="lazy" width="568" height="476"></button>
         <div class="card-info">
           <div class="meta"><div><span class="code">R05</span><h3>Sunset Heat</h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
@@ -146,7 +151,7 @@
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r06" data-code="R06" data-name="After Dark">
+      <article class="card" id="r06" data-views="[{&quot;src&quot;: &quot;assets/r06-real.jpg&quot;, &quot;label&quot;: &quot;Piscina&quot;}]" data-code="R06" data-name="After Dark">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de After Dark" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r06.jpg" alt="Board short After Dark" loading="lazy" width="568" height="476"></button>
         <div class="card-info">
           <div class="meta"><div><span class="code">R06</span><h3>After Dark</h3><p class="brand">Red Bull / Alpinestars</p></div><span class="price">$&nbsp;1.800</span></div>
@@ -161,7 +166,7 @@
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r08" data-code="R08" data-name="Green Voltage">
+      <article class="card" id="r08" data-views="[{&quot;src&quot;: &quot;assets/r08-real.jpg&quot;, &quot;label&quot;: &quot;Foto real&quot;}]" data-code="R08" data-name="Green Voltage">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de Green Voltage" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r08.jpg" alt="Board short Green Voltage" loading="lazy" width="568" height="476"></button>
         <div class="card-info">
           <div class="meta"><div><span class="code">R08</span><h3>Green Voltage</h3><p class="brand">Monster</p></div><span class="price">$&nbsp;1.800</span></div>
@@ -176,7 +181,7 @@
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r09" data-code="R09" data-name="Blue Rush">
+      <article class="card" id="r09" data-views="[{&quot;src&quot;: &quot;assets/r09-real.jpg&quot;, &quot;label&quot;: &quot;Foto real&quot;}]" data-code="R09" data-name="Blue Rush">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de Blue Rush" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r09.jpg" alt="Board short Blue Rush" loading="lazy" width="568" height="476"></button>
         <div class="card-info">
           <div class="meta"><div><span class="code">R09</span><h3>Blue Rush</h3><p class="brand">Red Bull / Alpinestars</p></div><span class="price">$&nbsp;1.800</span></div>
@@ -251,7 +256,7 @@
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r19" data-code="R19" data-name="Black Coast">
+      <article class="card" id="r19" data-views="[{&quot;src&quot;: &quot;assets/r19-real.jpg&quot;, &quot;label&quot;: &quot;Foto real&quot;}, {&quot;src&quot;: &quot;assets/r19-piscina.jpg&quot;, &quot;label&quot;: &quot;Piscina&quot;}]" data-code="R19" data-name="Black Coast">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de Black Coast" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r19.jpg" alt="Board short Black Coast" loading="lazy" width="568" height="476"></button>
         <div class="card-info">
           <div class="meta"><div><span class="code">R19</span><h3>Black Coast</h3></div><span class="price">$&nbsp;1.800</span></div>
@@ -281,7 +286,7 @@
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r21" data-code="R21" data-name="Electric Pulse">
+      <article class="card" id="r21" data-views="[{&quot;src&quot;: &quot;assets/r21-detalle.jpg&quot;, &quot;label&quot;: &quot;Detalle del cierre&quot;}]" data-code="R21" data-name="Electric Pulse">
         <button class="ph photo-trigger" type="button" aria-label="Ampliar foto de Electric Pulse" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r21.jpg" alt="Board short Electric Pulse" loading="lazy" width="568" height="476"></button>
         <div class="card-info">
           <div class="meta"><div><span class="code">R21</span><h3>Electric Pulse</h3><p class="brand">Fox</p></div><span class="price">$&nbsp;1.800</span></div>
@@ -321,11 +326,36 @@
         <ol>
           <li>Elegí tu modelo.</li>
           <li>Seleccioná un talle disponible.</li>
-          <li>Abrí WhatsApp desde la ficha y enviá el pedido.</li>
+          <li>Sumalo a tu pedido o consultá por ese modelo.</li>
+          <li>Mandanos tu selección por WhatsApp y coordinamos los detalles.</li>
         </ol>
         <a class="btn" href="https://wa.me/59895300711?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Rompiente%20Club%20y%20quiero%20consultar%20por%20los%20board%20shorts." target="_blank" rel="noopener">Consultar por WhatsApp</a>
       </div>
       <img class="how-sticker" src="assets/sticker-combi.png" alt="" width="366" height="297" loading="lazy">
+    </div>
+  </section>
+  <section class="shell buying-faq" id="preguntas" aria-labelledby="faq-title">
+    <div class="faq-intro"><p class="section-eyebrow">Antes de elegir</p><h2 id="faq-title">Todo claro.</h2><p>Los detalles de tu pedido, en un solo lugar.</p></div>
+    <div class="faq-list">
+      <details><summary>¿Cómo elijo mi talle?</summary><div><p>Compará las medidas de la guía con un short tuyo, cerrado, apoyado en plano y sin estirar. El contorno de cintura es el doble de la medida en plano.</p><button type="button" class="size-guide-link" aria-haspopup="dialog" aria-controls="size-guide">Ver guía de talles</button></div></details>
+      <details><summary>¿Puedo pedir varios modelos juntos?</summary><div><p>Sí. Seleccioná un talle y tocá «Sumar al pedido». Podés combinar modelos, talles y cantidades. En «Mi pedido» vas a ver el total y podrás enviarnos toda la selección por WhatsApp.</p></div></details>
+      <details><summary>¿Cómo coordino el pago y la entrega?</summary><div><p>Los coordinamos por WhatsApp al confirmar el pedido. Consultanos las opciones y el costo para tu zona antes de comprar. El total que muestra la web corresponde a las prendas.</p><a href="https://wa.me/59895300711?text=Hola%2C%20quiero%20consultar%20las%20opciones%20de%20pago%20y%20entrega%20para%20mi%20pedido." target="_blank" rel="noopener">Consultar pago y entrega</a></div></details>
+      <details><summary>¿Y si tengo dudas con el talle o los cambios?</summary><div><p>Escribinos antes de confirmar. Te ayudamos a comparar las medidas y te contamos las condiciones de cambio por talle.</p></div></details>
+      <details><summary>¿Sumar al pedido reserva el stock?</summary><div><p>No. Tu selección queda guardada en este navegador. Confirmamos la disponibilidad y el pedido por WhatsApp.</p></div></details>
+    </div>
+  </section>
+  <section class="size-section" id="talles" aria-labelledby="size-section-title">
+    <div class="shell size-section-layout">
+      <div><p class="section-eyebrow">Guía de talles</p><h2 id="size-section-title">Encontrá<br><em>tu talle.</em></h2><p>Agarrá un short que te quede bien. Cerralo, apoyalo en plano y medilo sin estirar.</p><p class="size-tip"><strong>Cintura en plano × 2 = contorno.</strong><br>Por ejemplo: 48 cm en plano son 96 cm de contorno.</p></div>
+      <div class="size-table-wrap">
+        <table class="size-table"><caption>Medidas de la prenda · centímetros</caption><thead><tr><th scope="col">Talle</th><th scope="col">Cintura<br>en plano</th><th scope="col">Contorno<br>de cintura</th><th scope="col">Largo</th></tr></thead><tbody>
+          <tr><th scope="row">32</th><td>41</td><td>82</td><td>56</td></tr>
+          <tr><th scope="row">34</th><td>43</td><td>86</td><td>57</td></tr>
+          <tr><th scope="row">36</th><td>45,5</td><td>91</td><td>58</td></tr>
+          <tr><th scope="row">38</th><td>48</td><td>96</td><td>59</td></tr>
+        </tbody></table>
+        <p class="size-table-note">Medición manual. Las medidas pueden variar entre 1 y 3 cm. ¿Estás entre dos talles? Consultanos antes de elegir.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -334,9 +364,32 @@
     <strong>Rompiente Club · Uruguay</strong>
     <a href="https://wa.me/59895300711?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Rompiente%20Club%20y%20quiero%20consultar%20por%20los%20board%20shorts." target="_blank" rel="noopener">095 300 711</a>
     <a href="https://instagram.com/rompienteclub" target="_blank" rel="noopener">@rompienteclub</a>
-    <button id="snd" type="button" hidden aria-pressed="false">Música</button>
+    <a href="#talles">Guía de talles</a>
+  </div>
+  <div class="shell music-footer">
+    <span id="music-status" role="status">Música del club</span>
+    <label class="volume-control" hidden>Volumen <input id="music-volume" type="range" min="0" max="100" step="5" value="35"></label>
+    <a class="music-external" href="https://www.youtube.com/watch?v=gR5D8K1cgXU" target="_blank" rel="noopener">Sumo · Reggae de paz y amor</a>
   </div>
 </footer>
+<div class="order-bar" hidden>
+  <div><strong class="order-bar-count"></strong><span class="order-bar-total"></span></div>
+  <button class="btn order-open" type="button" aria-haspopup="dialog" aria-controls="order-drawer">Ver mi pedido</button>
+</div>
+<p class="shop-notice" id="shop-notice" role="status" aria-live="polite"></p>
+<dialog class="order-drawer" id="order-drawer" aria-labelledby="order-title">
+  <div class="order-head"><div><p class="section-eyebrow">Tu selección</p><h2 id="order-title">Mi pedido</h2></div><button class="order-close" type="button" aria-label="Cerrar pedido" autofocus>×</button></div>
+  <div class="order-body">
+    <div class="order-empty"><p>Todavía no elegiste tus favoritos.</p><button class="btn order-continue" type="button">Ver los modelos</button></div>
+    <ul class="order-items" aria-label="Prendas en tu pedido"></ul>
+  </div>
+  <div class="order-summary" hidden>
+    <div class="order-total"><span>Total de prendas</span><strong id="order-total"></strong></div>
+    <p>Pago y entrega a coordinar. La disponibilidad se confirma por WhatsApp.</p>
+    <a class="btn order-send" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <button class="order-continue text-button" type="button">Seguir mirando</button>
+  </div>
+</dialog>
 <dialog class="size-guide" id="size-guide" aria-labelledby="guide-title">
   <div class="guide-head">
     <h2 id="guide-title">Guía de talles</h2>
@@ -363,6 +416,7 @@
   <div class="photo-stage" role="region" aria-label="Foto del producto">
     <img id="photo-full" alt="" width="568" height="476">
   </div>
+  <div class="photo-views" role="group" aria-label="Vistas de este modelo" hidden></div>
   <div class="photo-pagination" aria-label="Recorrer modelos">
     <button class="photo-prev" type="button" aria-controls="photo-full">Anterior</button>
     <p class="photo-position" role="status"></p>
@@ -370,9 +424,11 @@
   </div>
   <div class="photo-tools">
     <button class="photo-zoom" type="button" aria-controls="photo-full" aria-pressed="false">Ampliar 2×</button>
+    <button class="photo-choose btn" type="button">Elegir este modelo</button>
   </div>
 </dialog>
 <audio id="aud" data-src="assets/musica.mp3" loop preload="none"></audio>
-<script src="catalogo.js" defer></script>
+<script src="catalogo.js?v=20261126-2" defer></script>
+<script type="module" src="pedido.mjs?v=20261126-2"></script>
 </body>
 </html>

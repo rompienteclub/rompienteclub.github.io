@@ -99,6 +99,8 @@ const zoomPhoto = photoViewer.querySelector(".photo-zoom");
 const previousPhoto = photoViewer.querySelector(".photo-prev");
 const nextPhoto = photoViewer.querySelector(".photo-next");
 const photoPosition = photoViewer.querySelector(".photo-position");
+const photoViews = photoViewer.querySelector(".photo-views");
+const choosePhoto = photoViewer.querySelector(".photo-choose");
 let photoTrigger;
 let pressedBackdrop = false;
 let photoIndex = 0;
@@ -111,8 +113,27 @@ function displayPhoto(index) {
   photoBrand.textContent = card.querySelector(".brand")?.textContent ?? "";
   photoBrand.hidden = !photoBrand.textContent;
   photoStage.dataset.product = card.dataset.code;
+  const views = [{ src: thumbnail.currentSrc || thumbnail.src, label: "Catálogo", original: true }, ...JSON.parse(card.dataset.views || "[]")];
+  photoViews.replaceChildren();
+  photoViews.hidden = views.length < 2;
+  for (const [viewIndex, view] of views.entries()) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = view.label;
+    button.setAttribute("aria-pressed", String(viewIndex === 0));
+    button.addEventListener("click", () => {
+      for (const tab of photoViews.children) tab.setAttribute("aria-pressed", String(tab === button));
+      fullPhoto.src = view.src;
+      fullPhoto.alt = `${card.dataset.name} · ${view.label}`;
+      photoStage.classList.toggle("is-original", Boolean(view.original));
+      setPhotoZoom(false);
+    });
+    photoViews.append(button);
+  }
   fullPhoto.alt = thumbnail.alt;
-  fullPhoto.src = thumbnail.currentSrc || thumbnail.src;
+  fullPhoto.src = views[0].src;
+  photoStage.classList.add("is-original");
+  choosePhoto.textContent = `Elegir ${card.dataset.name}`;
   photoPosition.textContent = `${photoIndex + 1} de ${cards.length}`;
   setPhotoZoom(false);
 }
@@ -149,6 +170,15 @@ for (const button of document.querySelectorAll(".photo-trigger")) {
 zoomPhoto.addEventListener("click", () => setPhotoZoom(!photoStage.classList.contains("is-zoomed")));
 previousPhoto.addEventListener("click", () => displayPhoto(photoIndex - 1));
 nextPhoto.addEventListener("click", () => displayPhoto(photoIndex + 1));
+choosePhoto.addEventListener("click", () => {
+  const card = cards[photoIndex].element;
+  if (card.hidden) filterButtons[0].click();
+  photoViewer.addEventListener("close", () => {
+    card.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+    card.querySelector(".sz .chip:not(:disabled)")?.focus({ preventScroll: true });
+  }, { once: true });
+  photoViewer.close();
+});
 photoViewer.addEventListener("keydown", (event) => {
   // Preserve arrow-key scrolling while exploring an enlarged photo.
   if (photoStage.classList.contains("is-zoomed")) return;
@@ -196,24 +226,30 @@ if ("IntersectionObserver" in window && typeof Element.prototype.animate === "fu
 
 const audio = document.getElementById("aud");
 const sound = document.getElementById("snd");
+const musicStatus = document.getElementById("music-status");
+const musicVolume = document.getElementById("music-volume");
 let musicWanted = true;
 let musicStarting = null;
 try {
   musicWanted = localStorage.getItem("rompiente.music") !== "off";
+  const volume = Number(localStorage.getItem("rompiente.volume") ?? 35);
+  musicVolume.value = String(Number.isFinite(volume) ? Math.max(0, Math.min(100, volume)) : 35);
 } catch { /* Music still works when browser storage is unavailable. */ }
 
 function updateSoundButton() {
   sound.setAttribute("aria-pressed", String(!audio.paused));
   sound.setAttribute("aria-label", audio.paused ? "Activar música" : "Pausar música");
+  sound.querySelector(".sound-label").textContent = audio.paused ? "Música" : "Sonando";
+  musicStatus.textContent = audio.paused ? "Música del club · en pausa" : "Música del club · sonando";
 }
 
 function startMusic() {
-  if (!musicWanted || musicStarting || !audio.paused) return;
+  if (!musicWanted || musicStarting || !audio.paused || document.hidden) return;
   const reel = document.getElementById("model-reel");
   if (reel && !reel.paused && !reel.muted && reel.volume > 0) return;
   if (!audio.hasAttribute("src")) {
     audio.src = audio.dataset.src;
-    audio.volume = 0.35;
+    audio.volume = Number(musicVolume.value) / 100;
   }
   // A blocked autoplay attempt is retried on the next real user interaction.
   musicStarting = audio.play().catch(() => {}).finally(() => {
@@ -233,7 +269,7 @@ sound.addEventListener("click", () => {
 });
 
 function unlockMusic(event) {
-  if (!event.isTrusted || event.target.closest("#snd, video")) return;
+  if (!event.isTrusted || event.target.closest("#snd, video, .music-external, #music-volume")) return;
   if (event.type === "keydown" && (event.ctrlKey || event.metaKey || event.altKey || event.key.length > 1 && !["Enter", " "].includes(event.key))) return;
   startMusic();
 }
@@ -251,6 +287,15 @@ document.addEventListener("visibilitychange", () => {
 audio.addEventListener("playing", updateSoundButton);
 audio.addEventListener("pause", updateSoundButton);
 audio.addEventListener("error", updateSoundButton);
+musicVolume.closest("label").hidden = false;
+musicVolume.addEventListener("input", () => {
+  audio.volume = Number(musicVolume.value) / 100;
+  try { localStorage.setItem("rompiente.volume", musicVolume.value); } catch { /* Volume works without storage. */ }
+});
+for (const link of document.querySelectorAll(".music-external")) {
+  link.addEventListener("click", () => { musicWanted = false; audio.pause(); });
+}
+window.addEventListener("pagehide", () => audio.pause());
 sound.hidden = false;
 updateSoundButton();
 startMusic();

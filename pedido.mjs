@@ -1,0 +1,179 @@
+const money = (value) => `$ ${new Intl.NumberFormat('es-UY').format(value)}`;
+
+// Stock and prices always come from the current catalog, never saved browser data.
+export class Order {
+  constructor(products, saved = []) {
+    this.products = new Map(products.map((product) => [product.code, product]));
+    this.items = new Map();
+    if (!Array.isArray(saved)) return;
+    for (const item of saved) {
+      if (!item || typeof item.code !== 'string' || typeof item.size !== 'string' || !Number.isSafeInteger(item.quantity) || item.quantity <= 0) continue;
+      const limit = this.limit(item.code, item.size);
+      const quantity = Math.min(limit, this.quantity(item.code, item.size) + item.quantity);
+      if (quantity > 0) this.items.set(this.key(item.code, item.size), { code: item.code, size: item.size, quantity });
+    }
+  }
+  key(code, size) { return `${code}:${size}`; }
+  limit(code, size) {
+    const quantity = this.products.get(code)?.stock[size];
+    return Number.isSafeInteger(quantity) && quantity > 0 ? quantity : 0;
+  }
+  quantity(code, size) { return this.items.get(this.key(code, size))?.quantity || 0; }
+  change(code, size, difference) {
+    if (!Number.isSafeInteger(difference)) return false;
+    const next = this.quantity(code, size) + difference;
+    if (next < 0 || next > this.limit(code, size) || !this.products.has(code)) return false;
+    if (!next) this.items.delete(this.key(code, size));
+    else this.items.set(this.key(code, size), { code, size, quantity: next });
+    return true;
+  }
+  remove(code, size) { this.items.delete(this.key(code, size)); }
+  get lines() { return Array.from(this.items.values(), (item) => ({ ...item, product: this.products.get(item.code) })); }
+  get units() { return this.lines.reduce((sum, item) => sum + item.quantity, 0); }
+  get total() { return this.lines.reduce((sum, item) => sum + item.quantity * item.product.price, 0); }
+  save() { return Array.from(this.items.values()); }
+  message() {
+    return ['Hola, quiero consultar por este pedido de Rompiente Club:', '',
+      ...this.lines.map(({ product, size, quantity }) => `${quantity} × ${product.code} ${product.name} · talle ${size} · ${money(product.price * quantity)}`),
+      '', `Total de prendas: ${money(this.total)} UYU.`, '¿Me confirman disponibilidad y opciones de pago y entrega?'].join('\n');
+  }
+}
+
+if (typeof document !== 'undefined') setupOrder();
+
+function setupOrder() {
+  const key = 'rompiente.order.v1';
+  const cardElements = Array.from(document.querySelectorAll('.card'));
+  const products = cardElements.map((card) => ({
+    code: card.dataset.code,
+    name: card.dataset.name,
+    price: Number(card.querySelector('.price').textContent.replace(/\D/g, '')),
+    image: card.querySelector('.ph img').getAttribute('src'),
+    stock: Object.fromEntries(Array.from(card.querySelectorAll('.sz .chip'), (button) => [button.dataset.s, button.disabled ? 0 : Number(button.dataset.q)])),
+  }));
+  let saved = [];
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || 'null');
+    if (data && Date.now() - data.updatedAt < 30 * 86400000) saved = data.items;
+  } catch { /* Ignore an invalid or unavailable saved selection. */ }
+  const order = new Order(products, saved);
+  const drawer = document.getElementById('order-drawer');
+  const list = drawer.querySelector('.order-items');
+  const bar = document.querySelector('.order-bar');
+  const notice = document.getElementById('shop-notice');
+  let lastTrigger;
+  let noticeTimer;
+
+  function announce(text) {
+    notice.textContent = text;
+    notice.classList.add('is-visible');
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 3500);
+  }
+  function persist() {
+    try { localStorage.setItem(key, JSON.stringify({ updatedAt: Date.now(), items: order.save() })); }
+    catch { /* Buying remains available when browser storage is disabled. */ }
+  }
+  function selectedSize(card) { return card.querySelector('.sz .chip[aria-pressed="true"]')?.dataset.s; }
+  function updateAddButtons() {
+    for (const card of cardElements) {
+      const button = card.querySelector('.add-to-order');
+      const size = selectedSize(card);
+      const full = size && order.quantity(card.dataset.code, size) >= order.limit(card.dataset.code, size);
+      button.disabled = !size || full;
+      button.textContent = full ? 'Ya sumaste las disponibles' : size ? `Sumar talle ${size} al pedido` : 'Elegí un talle para sumar';
+    }
+  }
+  function makeButton(label, action, code, size) {
+    const button = document.createElement('button');
+    button.type = 'button'; button.textContent = label;
+    button.dataset.action = action; button.dataset.code = code; button.dataset.size = size;
+    return button;
+  }
+  function render() {
+    list.replaceChildren();
+    for (const { product, size, quantity } of order.lines) {
+      const item = document.createElement('li'); item.className = 'order-item';
+      const image = document.createElement('img'); image.src = product.image; image.alt = product.name; image.width = 88; image.height = 74;
+      const details = document.createElement('div'); details.className = 'order-item-info';
+      const name = document.createElement('h3'); name.textContent = product.name;
+      const meta = document.createElement('p'); meta.textContent = `${product.code} · Talle ${size} · ${money(product.price)} c/u`;
+      const controls = document.createElement('div'); controls.className = 'quantity-control';
+      const minus = makeButton('−', 'less', product.code, size); minus.setAttribute('aria-label', `Quitar una unidad de ${product.name}, talle ${size}`);
+      const amount = document.createElement('span'); amount.textContent = String(quantity); amount.setAttribute('aria-label', `${quantity} unidades`);
+      const plus = makeButton('+', 'more', product.code, size); plus.disabled = quantity >= order.limit(product.code, size); plus.setAttribute('aria-label', `Sumar una unidad de ${product.name}, talle ${size}`);
+      const remove = makeButton('Quitar', 'remove', product.code, size); remove.className = 'order-remove'; remove.setAttribute('aria-label', `Quitar ${product.name}, talle ${size}, del pedido`);
+      controls.append(minus, amount, plus, remove); details.append(name, meta, controls);
+      const subtotal = document.createElement('strong'); subtotal.className = 'order-item-subtotal'; subtotal.textContent = money(product.price * quantity);
+      item.append(image, details, subtotal); list.append(item);
+    }
+    const count = `${order.units} ${order.units === 1 ? 'short' : 'shorts'}`;
+    for (const el of document.querySelectorAll('.order-count')) el.textContent = String(order.units);
+    for (const button of document.querySelectorAll('.order-open')) button.hidden = false;
+    document.querySelector('.order-bar-count').textContent = count;
+    document.querySelector('.order-bar-total').textContent = money(order.total);
+    document.getElementById('order-total').textContent = `${money(order.total)} UYU`;
+    drawer.querySelector('.order-empty').hidden = order.units > 0;
+    drawer.querySelector('.order-summary').hidden = order.units === 0;
+    drawer.querySelector('.order-send').href = `https://wa.me/59895300711?text=${encodeURIComponent(order.message())}`;
+    bar.hidden = order.units === 0;
+    document.body.classList.toggle('has-order', order.units > 0);
+    updateAddButtons();
+  }
+  function addCard(card) {
+    const size = selectedSize(card);
+    if (!size) return;
+    if (!order.change(card.dataset.code, size, 1)) {
+      announce('Ya sumaste todas las unidades disponibles de ese talle.'); return;
+    }
+    persist(); render();
+    announce(`${card.dataset.name}, talle ${size}, sumado a tu pedido.`);
+  }
+  for (const card of cardElements) {
+    const row = card.querySelector('.row');
+    const add = document.createElement('button'); add.className = 'btn add-to-order'; add.type = 'button'; add.disabled = true;
+    add.addEventListener('click', () => addCard(card));
+    row.querySelector('a').classList.add('direct-order');
+    row.prepend(add);
+  }
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.chip')) updateAddButtons();
+  });
+  for (const button of document.querySelectorAll('.order-open')) {
+    button.addEventListener('click', () => { lastTrigger = button; drawer.showModal(); });
+  }
+  drawer.querySelector('.order-close').addEventListener('click', () => drawer.close());
+  for (const button of drawer.querySelectorAll('.order-continue')) {
+    button.addEventListener('click', () => {
+      const wasEmpty = order.units === 0;
+      drawer.close();
+      if (wasEmpty) document.getElementById('modelos').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+  }
+  let backdrop = false;
+  drawer.addEventListener('pointerdown', (event) => { backdrop = event.target === drawer; });
+  drawer.addEventListener('click', (event) => { if (backdrop && event.target === drawer) drawer.close(); backdrop = false; });
+  drawer.addEventListener('close', () => lastTrigger?.focus({ preventScroll: true }));
+  list.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-action]');
+    if (!button) return;
+    const { action, code, size } = button.dataset;
+    const oldIndex = order.lines.findIndex((item) => item.code === code && item.size === size);
+    if (action === 'remove') order.remove(code, size);
+    else order.change(code, size, action === 'more' ? 1 : -1);
+    persist(); render();
+    const remaining = Array.from(list.querySelectorAll('button[data-action]'));
+    const next = remaining.find((b) => b.dataset.code === code && b.dataset.size === size && b.dataset.action === action && !b.disabled);
+    (next || list.children[Math.min(oldIndex, list.children.length - 1)]?.querySelector('button') || drawer.querySelector('.order-close')).focus();
+    announce(`Pedido actualizado: ${order.units} ${order.units === 1 ? 'short' : 'shorts'}, ${money(order.total)}.`);
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key !== key) return;
+    try {
+      const data = JSON.parse(event.newValue || 'null');
+      const fresh = new Order(products, data?.items);
+      order.items = fresh.items; render();
+    } catch { /* Keep this visit's selection if another tab writes invalid data. */ }
+  });
+  render();
+}
