@@ -228,6 +228,8 @@ const audio = document.getElementById("aud");
 const sound = document.getElementById("snd");
 const musicStatus = document.getElementById("music-status");
 const musicVolume = document.getElementById("music-volume");
+const musicSources = JSON.parse(audio.dataset.playlist || JSON.stringify([audio.dataset.src]));
+let musicIndex = 0;
 let musicWanted = true;
 let musicStarting = null;
 try {
@@ -240,7 +242,8 @@ function updateSoundButton() {
   sound.setAttribute("aria-pressed", String(!audio.paused));
   sound.setAttribute("aria-label", audio.paused ? "Activar música" : "Pausar música");
   sound.querySelector(".sound-label").textContent = audio.paused ? "Música" : "Sonando";
-  musicStatus.textContent = audio.paused ? "Música del club · en pausa" : "Música del club · sonando";
+  const title = audio.dataset.title || "Música del club";
+  musicStatus.textContent = `${title} · ${audio.paused ? "en pausa" : "sonando"}`;
 }
 
 function startMusic() {
@@ -248,7 +251,7 @@ function startMusic() {
   const reel = document.getElementById("model-reel");
   if (reel && !reel.paused && !reel.muted && reel.volume > 0) return;
   if (!audio.hasAttribute("src")) {
-    audio.src = audio.dataset.src;
+    audio.src = musicSources[musicIndex];
     audio.volume = Number(musicVolume.value) / 100;
   }
   // A blocked autoplay attempt is retried on the next real user interaction.
@@ -269,7 +272,7 @@ sound.addEventListener("click", () => {
 });
 
 function unlockMusic(event) {
-  if (!event.isTrusted || event.target.closest("#snd, video, .music-external, #music-volume")) return;
+  if (!event.isTrusted || event.target.closest("#snd, video, #music-volume")) return;
   if (event.type === "keydown" && (event.ctrlKey || event.metaKey || event.altKey || event.key.length > 1 && !["Enter", " "].includes(event.key))) return;
   startMusic();
 }
@@ -287,14 +290,16 @@ document.addEventListener("visibilitychange", () => {
 audio.addEventListener("playing", updateSoundButton);
 audio.addEventListener("pause", updateSoundButton);
 audio.addEventListener("error", updateSoundButton);
+audio.addEventListener("ended", () => {
+  musicIndex = (musicIndex + 1) % musicSources.length;
+  audio.src = musicSources[musicIndex];
+  startMusic();
+});
 musicVolume.closest("label").hidden = false;
 musicVolume.addEventListener("input", () => {
   audio.volume = Number(musicVolume.value) / 100;
   try { localStorage.setItem("rompiente.volume", musicVolume.value); } catch { /* Volume works without storage. */ }
 });
-for (const link of document.querySelectorAll(".music-external")) {
-  link.addEventListener("click", () => { musicWanted = false; audio.pause(); });
-}
 window.addEventListener("pagehide", () => audio.pause());
 sound.hidden = false;
 updateSoundButton();

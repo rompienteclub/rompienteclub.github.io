@@ -12,13 +12,13 @@ Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js
 - Botón para elegir el modelo directamente desde el visor de fotos.
 - Preguntas frecuentes sobre talles, pedidos, confirmación y coordinación por WhatsApp. No se publicaron costos, plazos ni condiciones de cambio no confirmados.
 - Tabla de talles completa al final de la página, con las mismas medidas de la guía de cada ficha.
-- Control de música en la cabecera y volumen en el pie. Se retiró el enlace externo de Sumo; los temas como audio de fondo quedan pendientes de recibir los archivos.
+- Mix de Sumo reggae de DJ Tannat, aportado por el usuario: 46 min 41 s. Se conserva el audio MP3 sin recomprimir, dividido en doce archivos para carga progresiva. Pasa de una parte a otra y vuelve al inicio al terminar. Control de música en la cabecera y volumen en el pie.
 - Deep Swell figura como Billabong en su ficha y en el visor.
 
 - Franja en bucle continuo, sin pausa al pasar el mouse y con cada repetición cubriendo al menos el ancho de pantalla.
 - La música intenta iniciarse al abrir; si el navegador bloquea el sonido, reintenta con el primer clic o interacción de teclado. El botón permite silenciarla y recuerda esa elección.
 - La música se pausa al ocultar la pestaña o activar el sonido del reel. El video en silencio puede reproducirse con la música de fondo.
-- Se mantiene el audio original en assets/musica.mp3. Los temas nuevos de Sumo quedan pendientes de recibir sus archivos.
+- El audio anterior dejó de usarse. El reproductor toma assets/sumo-mix-00.mp3 a sumo-mix-11.mp3. La preferencia de silencio y el volumen elegido se siguen respetando.
 
 - Portada con Tidal Blue y After Dark (Red Bull / Alpinestars).
 - Se retiró la leyenda debajo del video.
