@@ -196,24 +196,55 @@ if ("IntersectionObserver" in window && typeof Element.prototype.animate === "fu
 
 const audio = document.getElementById("aud");
 const sound = document.getElementById("snd");
+let musicWanted = true;
+let musicStarting = null;
+try {
+  musicWanted = localStorage.getItem("rompiente.music") !== "off";
+} catch { /* Music still works when browser storage is unavailable. */ }
 
 function updateSoundButton() {
   sound.setAttribute("aria-pressed", String(!audio.paused));
+  sound.setAttribute("aria-label", audio.paused ? "Activar música" : "Pausar música");
 }
 
-sound.addEventListener("click", async () => {
-  if (!audio.paused) {
-    audio.pause();
-    return;
-  }
+function startMusic() {
+  if (!musicWanted || musicStarting || !audio.paused) return;
+  const reel = document.getElementById("model-reel");
+  if (reel && !reel.paused && !reel.muted && reel.volume > 0) return;
   if (!audio.hasAttribute("src")) {
     audio.src = audio.dataset.src;
-    audio.volume = 0.6;
+    audio.volume = 0.35;
   }
-  try {
-    await audio.play();
-  } catch {
+  // A blocked autoplay attempt is retried on the next real user interaction.
+  musicStarting = audio.play().catch(() => {}).finally(() => {
+    musicStarting = null;
+    if (!musicWanted) audio.pause();
     updateSoundButton();
+  });
+}
+
+sound.addEventListener("click", () => {
+  musicWanted = audio.paused;
+  try {
+    localStorage.setItem("rompiente.music", musicWanted ? "on" : "off");
+  } catch { /* The explicit choice is retained for this visit. */ }
+  if (musicWanted) startMusic();
+  else audio.pause();
+});
+
+function unlockMusic(event) {
+  if (!event.isTrusted || event.target.closest("#snd, video")) return;
+  if (event.type === "keydown" && (event.ctrlKey || event.metaKey || event.altKey || event.key.length > 1 && !["Enter", " "].includes(event.key))) return;
+  startMusic();
+}
+for (const eventName of ["click", "keydown"]) {
+  document.addEventListener(eventName, unlockMusic);
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    audio.pause();
+  } else {
+    startMusic();
   }
 });
 
@@ -221,6 +252,8 @@ audio.addEventListener("playing", updateSoundButton);
 audio.addEventListener("pause", updateSoundButton);
 audio.addEventListener("error", updateSoundButton);
 sound.hidden = false;
+updateSoundButton();
+startMusic();
 
 // Play the product reel only while visible. Native controls remain available.
 const modelReel = document.getElementById("model-reel");
@@ -230,13 +263,17 @@ if (modelReel && "IntersectionObserver" in window) {
       modelReel.pause();
       return;
     }
-    // Do not compete with the background music or open product dialogs.
-    if (!audio.paused || document.querySelector("dialog[open]")) return;
+    if (document.querySelector("dialog[open]")) return;
     modelReel.play().catch(() => {});
   }, { threshold: 0.4 });
   reelObserver.observe(modelReel);
-  audio.addEventListener("playing", () => modelReel.pause());
+  audio.addEventListener("playing", () => {
+    if (!modelReel.muted && modelReel.volume > 0) modelReel.pause();
+  });
   modelReel.addEventListener("volumechange", () => {
+    if (!modelReel.muted && modelReel.volume > 0) audio.pause();
+  });
+  modelReel.addEventListener("play", () => {
     if (!modelReel.muted && modelReel.volume > 0) audio.pause();
   });
   reducedMotion.addEventListener("change", (event) => {

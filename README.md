@@ -6,6 +6,11 @@ Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js
 
 ## Cambios de esta versión
 
+- Franja en bucle continuo, sin pausa al pasar el mouse y con cada repetición cubriendo al menos el ancho de pantalla.
+- La música intenta iniciarse al abrir; si el navegador bloquea el sonido, reintenta con el primer clic o interacción de teclado. El botón permite silenciarla y recuerda esa elección.
+- La música se pausa al ocultar la pestaña o activar el sonido del reel. El video en silencio puede reproducirse con la música de fondo.
+- Se mantiene el audio original en assets/musica.mp3. Los temas nuevos de Sumo quedan pendientes de recibir sus archivos.
+
 - Portada con Tidal Blue y After Dark (Red Bull / Alpinestars).
 - Se retiró la leyenda debajo del video.
 - Se agregaron título, descripción y foto de vista previa para compartir el enlace de GitHub Pages.
