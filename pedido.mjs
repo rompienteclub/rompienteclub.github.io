@@ -30,11 +30,16 @@ export class Order {
   remove(code, size) { this.items.delete(this.key(code, size)); }
   get lines() { return Array.from(this.items.values(), (item) => ({ ...item, product: this.products.get(item.code) })); }
   get units() { return this.lines.reduce((sum, item) => sum + item.quantity, 0); }
-  get total() { return this.lines.reduce((sum, item) => sum + item.quantity * item.product.price, 0); }
+  get hasBundle() { return this.units >= 3; }
+  unitPrice(product) { return this.hasBundle ? 1600 : product.price; }
+  get subtotal() { return this.lines.reduce((sum, item) => sum + item.quantity * item.product.price, 0); }
+  get total() { return this.lines.reduce((sum, item) => sum + item.quantity * this.unitPrice(item.product), 0); }
+  get savings() { return this.subtotal - this.total; }
   save() { return Array.from(this.items.values()); }
   message() {
     return ['Hola, quiero consultar por este pedido de Rompiente Club:', '',
-      ...this.lines.map(({ product, size, quantity }) => `${quantity} × ${product.code} ${product.name} · talle ${size} · ${money(product.price * quantity)}`),
+      ...this.lines.map(({ product, size, quantity }) => `${quantity} × ${product.code} ${product.name} · talle ${size} · ${money(this.unitPrice(product))} c/u · ${money(this.unitPrice(product) * quantity)}`),
+      ...(this.hasBundle ? ['', 'Precio por cantidad: todas las prendas a $ 1.600 c/u.'] : []),
       '', `Total de prendas: ${money(this.total)} UYU.`, '¿Me confirman disponibilidad y opciones de pago y entrega?'].join('\n');
   }
 }
@@ -97,14 +102,14 @@ function setupOrder() {
       const image = document.createElement('img'); image.src = product.image; image.alt = product.name; image.width = 88; image.height = 74;
       const details = document.createElement('div'); details.className = 'order-item-info';
       const name = document.createElement('h3'); name.textContent = product.name;
-      const meta = document.createElement('p'); meta.textContent = `${product.code} · Talle ${size} · ${money(product.price)} c/u`;
+      const meta = document.createElement('p'); meta.textContent = `${product.code} · Talle ${size} · ${money(order.unitPrice(product))} c/u`;
       const controls = document.createElement('div'); controls.className = 'quantity-control';
       const minus = makeButton('−', 'less', product.code, size); minus.setAttribute('aria-label', `Quitar una unidad de ${product.name}, talle ${size}`);
       const amount = document.createElement('span'); amount.textContent = String(quantity); amount.setAttribute('aria-label', `${quantity} unidades`);
       const plus = makeButton('+', 'more', product.code, size); plus.disabled = quantity >= order.limit(product.code, size); plus.setAttribute('aria-label', `Sumar una unidad de ${product.name}, talle ${size}`);
       const remove = makeButton('Quitar', 'remove', product.code, size); remove.className = 'order-remove'; remove.setAttribute('aria-label', `Quitar ${product.name}, talle ${size}, del pedido`);
       controls.append(minus, amount, plus, remove); details.append(name, meta, controls);
-      const subtotal = document.createElement('strong'); subtotal.className = 'order-item-subtotal'; subtotal.textContent = money(product.price * quantity);
+      const subtotal = document.createElement('strong'); subtotal.className = 'order-item-subtotal'; subtotal.textContent = money(order.unitPrice(product) * quantity);
       item.append(image, details, subtotal); list.append(item);
     }
     const count = `${order.units} ${order.units === 1 ? 'short' : 'shorts'}`;
@@ -113,6 +118,9 @@ function setupOrder() {
     document.querySelector('.order-bar-count').textContent = count;
     document.querySelector('.order-bar-total').textContent = money(order.total);
     document.getElementById('order-total').textContent = `${money(order.total)} UYU`;
+    drawer.querySelector('.order-promo').textContent = order.hasBundle
+      ? `Precio por cantidad aplicado: todos a $ 1.600. Ahorrás ${money(order.savings)}.`
+      : `Sumá ${3 - order.units} ${3 - order.units === 1 ? 'short más' : 'shorts más'} y todos quedan a $ 1.600 cada uno.`;
     drawer.querySelector('.order-empty').hidden = order.units > 0;
     drawer.querySelector('.order-summary').hidden = order.units === 0;
     drawer.querySelector('.order-send').href = `https://wa.me/59895300711?text=${encodeURIComponent(order.message())}`;

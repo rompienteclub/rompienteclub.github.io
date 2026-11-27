@@ -6,6 +6,12 @@ Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js
 
 ## Cambios de esta versión
 
+- Entrada con el sticker original del viejo surfeando la ola. El botón «Entrar con música» inicia el mix de Sumo y, al confirmarse la reproducción, muestra una transición de izquierda a derecha y abre el catálogo. No hay botón para saltar la entrada. Se respeta la preferencia de movimiento reducido.
+- El clic de entrada se solicita en cada visita. No puede comprobarse el volumen físico del dispositivo; después de entrar se conservan el control de volumen y la pausa. Si el audio falla, la entrada permite reintentar.
+- Con 3 prendas o más, todas las prendas del pedido cuestan $1.600. Con 1 o 2, $1.800 cada una. Cantidades, subtotales, ahorro y mensaje de WhatsApp se recalculan también al quitar prendas o recuperar un pedido guardado.
+- Neon Reef confirmado como Billabong. Se retiró la mención a 14 diseños de la portada.
+- Antes de elegir talle se muestra un único botón de selección. La consulta directa por WhatsApp aparece al seleccionar un talle disponible.
+
 - Pedido de varios modelos y talles: cantidades limitadas al stock cargado, total en UYU y mensaje único para WhatsApp. La selección se guarda hasta 30 días en este navegador y se revalida contra precios y stock actuales al abrir la web. No reserva unidades ni confirma una venta.
 - Botón «Mi pedido» en la cabecera y resumen flotante cuando hay prendas seleccionadas.
 - Siete fotos reales adicionales en seis modelos: R05, R06, R08, R09, R19 y R21. Se seleccionan dentro del visor; se mantienen los originales del catálogo.
@@ -16,7 +22,7 @@ Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js
 - Deep Swell figura como Billabong en su ficha y en el visor.
 
 - Franja en bucle continuo, sin pausa al pasar el mouse y con cada repetición cubriendo al menos el ancho de pantalla.
-- La música intenta iniciarse al abrir; si el navegador bloquea el sonido, reintenta con el primer clic o interacción de teclado. El botón permite silenciarla y recuerda esa elección.
+- La música se inicia al tocar «Entrar con música». Al entrar se activa el sonido; el botón de la cabecera permite pausarlo y el volumen se conserva entre visitas.
 - La música se pausa al ocultar la pestaña o activar el sonido del reel. El video en silencio puede reproducirse con la música de fondo.
 - El audio anterior dejó de usarse. El reproductor toma assets/sumo-mix-00.mp3 a sumo-mix-11.mp3. La preferencia de silencio y el volumen elegido se siguen respetando.
 
@@ -29,7 +35,7 @@ Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js
 - El video se reproduce en silencio al entrar en pantalla y se pausa al salir. Sus controles permiten pausarlo o activar el sonido. Si el dispositivo pide reducir el movimiento, la reproducción se inicia manualmente.
 - El archivo se optimizó a H.264/AAC, 720 × 1280, manteniendo el encuadre y los 11,87 segundos del reel.
 
-- Los 14 modelos cuestan $1.800. Los pedidos por WhatsApp toman ese precio de cada ficha.
+- Las fichas muestran $1.800 por unidad y el catálogo explica la oferta de 3 o más a $1.600 cada uno. El pedido completo por WhatsApp incorpora el descuento cuando corresponde.
 - Entrada suave de la portada y de las fichas al recorrer el catálogo.
 - Franja animada con la identidad de Rompiente.
 - Filtros de talle visibles al bajar por los modelos.

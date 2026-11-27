@@ -9,6 +9,7 @@ function setSize(card, size) {
   }
 
   card.order.classList.toggle("dis", !size);
+  card.order.hidden = !size;
   if (!size) {
     card.stock.textContent = card.total;
     card.order.textContent = "Elegí un talle";
@@ -228,6 +229,11 @@ const audio = document.getElementById("aud");
 const sound = document.getElementById("snd");
 const musicStatus = document.getElementById("music-status");
 const musicVolume = document.getElementById("music-volume");
+const entry = document.getElementById("club-entry");
+const entryButton = document.getElementById("entry-button");
+const entryStatus = document.getElementById("entry-status");
+const storefront = document.getElementById("storefront");
+let entryUnlocked = !entry;
 const musicSources = JSON.parse(audio.dataset.playlist || JSON.stringify([audio.dataset.src]));
 let musicIndex = 0;
 let musicWanted = true;
@@ -246,19 +252,59 @@ function updateSoundButton() {
   musicStatus.textContent = `${title} · ${audio.paused ? "en pausa" : "sonando"}`;
 }
 
-function startMusic() {
-  if (!musicWanted || musicStarting || !audio.paused || document.hidden) return;
+function startMusic(fromEntry = false) {
+  if (!entryUnlocked && !fromEntry) return Promise.resolve(false);
+  if (!musicWanted || document.hidden) return Promise.resolve(false);
+  if (musicStarting) return musicStarting;
+  if (!audio.paused) return Promise.resolve(true);
   const reel = document.getElementById("model-reel");
-  if (reel && !reel.paused && !reel.muted && reel.volume > 0) return;
+  if (reel && !reel.paused && !reel.muted && reel.volume > 0) return Promise.resolve(false);
   if (!audio.hasAttribute("src")) {
     audio.src = musicSources[musicIndex];
     audio.volume = Number(musicVolume.value) / 100;
   }
   // A blocked autoplay attempt is retried on the next real user interaction.
-  musicStarting = audio.play().catch(() => {}).finally(() => {
+  musicStarting = audio.play().then(() => true).catch(() => false).finally(() => {
     musicStarting = null;
     if (!musicWanted) audio.pause();
     updateSoundButton();
+  });
+  return musicStarting;
+}
+
+if (entry) {
+  entryButton.focus({ preventScroll: true });
+  entryButton.addEventListener("click", async () => {
+    if (entryButton.disabled) return;
+    entryButton.disabled = true;
+    entryButton.textContent = "Entrando al club…";
+    entryStatus.textContent = "Preparando la música.";
+    // This explicit click starts every visit with audible playback when permitted.
+    musicWanted = true;
+    if (Number(musicVolume.value) === 0) musicVolume.value = "35";
+    audio.volume = Number(musicVolume.value) / 100;
+    const playing = await startMusic(true);
+    if (!playing) {
+      entryButton.disabled = false;
+      entryButton.textContent = "Reintentar con música";
+      entryStatus.textContent = "No pudimos iniciar la música. Tocá el botón para reintentar.";
+      return;
+    }
+    try { localStorage.setItem("rompiente.music", "on"); } catch { /* Playback does not depend on storage. */ }
+    entryStatus.textContent = "Bienvenido al club.";
+    entry.classList.add("is-leaving");
+    const revealStore = () => {
+      entryUnlocked = true;
+      storefront.inert = false;
+      entry.hidden = true;
+      document.body.classList.remove("entry-pending");
+      const title = document.getElementById("hero-title");
+      title.setAttribute("tabindex", "-1");
+      title.focus({ preventScroll: true });
+      document.dispatchEvent(new Event("rompiente:entered"));
+    };
+    if (reducedMotion.matches) revealStore();
+    else setTimeout(revealStore, 1100);
   });
 }
 
@@ -313,7 +359,7 @@ if (modelReel && "IntersectionObserver" in window) {
       modelReel.pause();
       return;
     }
-    if (document.querySelector("dialog[open]")) return;
+    if (!entryUnlocked || document.querySelector("dialog[open]")) return;
     modelReel.play().catch(() => {});
   }, { threshold: 0.4 });
   reelObserver.observe(modelReel);
