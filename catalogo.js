@@ -260,7 +260,7 @@ function startMusic(fromEntry = false) {
   const reel = document.getElementById("model-reel");
   if (reel && !reel.paused && !reel.muted && reel.volume > 0) return Promise.resolve(false);
   if (!audio.hasAttribute("src")) {
-    audio.src = musicSources[musicIndex];
+    audio.src = `${musicSources[musicIndex]}#t=20`; // Initial entry only; following tracks play in full.
     audio.volume = Number(musicVolume.value) / 100;
   }
   // A blocked autoplay attempt is retried on the next real user interaction.
