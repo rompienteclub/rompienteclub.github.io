@@ -49,7 +49,7 @@ Se conservaron las fotos, las marcas, los nombres, las cantidades y los talles d
 
 Guardá una copia de tu carpeta actual. Copiá index.html, styles.css, catalogo.js, pedido.mjs y assets desde este ZIP a la carpeta rompiente y aceptá reemplazar los archivos. Después abrí index.html y actualizá con Ctrl + F5.
 
-Sitio preparado para GitHub Pages en https://benjaamaccio.github.io/rompiente/. El catálogo se sirve desde la raíz de main, sin compilación.
+Sitio preparado para GitHub Pages en https://rompienteclub.github.io/. El catálogo se sirve desde la raíz de main, sin compilación.
 
 ## Actualizar precios y stock
 
