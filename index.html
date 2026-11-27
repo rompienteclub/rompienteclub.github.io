@@ -13,7 +13,8 @@
 <meta property="og:url" content="https://rompienteclub.github.io/">
 <meta property="og:image" content="https://rompienteclub.github.io/assets/r01.jpg">
 <meta property="og:image:alt" content="Tidal Blue de Rompiente Club">
-<link rel="stylesheet" href="styles.css?v=20261127-1"></head><body class="entry-pending">
+<link rel="stylesheet" href="styles.css?v=20261127-1"><link rel="stylesheet" href="surf-game.css?v=1">
+</head><body class="entry-pending">
 <section class="club-entry" id="club-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
   <div class="entry-content">
     <p class="entry-eyebrow">Rompiente Club · Uruguay</p>
@@ -96,7 +97,7 @@
           </video>
         </div>
         <img class="lookbook-turtle" src="assets/sticker-tortuga.png" alt="" width="343" height="422" loading="lazy">
-        <img class="lookbook-surfer" src="assets/sticker-surfista.png" alt="" width="350" height="317" loading="lazy">
+        <button class="lookbook-surfer surf-secret" type="button" aria-label="Descubrir el secreto del viejo surfista" aria-haspopup="dialog" aria-controls="surf-game"><img src="assets/sticker-surfista.png" alt="" width="350" height="317" loading="lazy"></button>
       </div>
     </div>
   </section>
@@ -476,5 +477,13 @@
 <audio id="aud" data-src="assets/sumo-mix-00.mp3" data-playlist="[&quot;assets/sumo-mix-00.mp3&quot;, &quot;assets/sumo-mix-01.mp3&quot;, &quot;assets/sumo-mix-02.mp3&quot;, &quot;assets/sumo-mix-03.mp3&quot;, &quot;assets/sumo-mix-04.mp3&quot;, &quot;assets/sumo-mix-05.mp3&quot;, &quot;assets/sumo-mix-06.mp3&quot;, &quot;assets/sumo-mix-07.mp3&quot;, &quot;assets/sumo-mix-08.mp3&quot;, &quot;assets/sumo-mix-09.mp3&quot;, &quot;assets/sumo-mix-10.mp3&quot;, &quot;assets/sumo-mix-11.mp3&quot;]" data-title="Sumo · Reggae mix por DJ Tannat" preload="none"></audio>
 <script src="catalogo.js?v=20261127-2" defer></script>
 <script type="module" src="pedido.mjs?v=20261127-1"></script>
+<dialog class="surf-game" id="surf-game" aria-labelledby="surf-title">
+<header class="surf-head"><div><p>ROMPIENTE CLUB · SECRET SPOT</p><h2 id="surf-title">La ola del viejo.</h2></div><button class="surf-close" type="button" aria-label="Cerrar juego">×</button></header>
+<div class="surf-stats"><p>Puntos<strong class="surf-score">0000</strong></p><p>Tu récord<strong class="surf-best">0</strong></p><button class="surf-pause" type="button" disabled>Pausar</button></div>
+<div class="surf-stage"><canvas width="900" height="420" tabindex="0" aria-label="Juego de surf: espacio, flecha arriba o un toque para saltar. P para pausar.">Tu navegador no permite mostrar el juego.</canvas><div class="surf-cover"><h3>Encontraste la ola secreta.</h3><p class="surf-description"></p><button class="btn surf-play" type="button">Entrar al agua</button></div></div>
+<div class="surf-bottom"><img class="surf-model-photo" alt="" width="65" height="60"><div><p>El viejo lleva</p><strong class="surf-model">Black Coast</strong><div class="surf-progress" aria-hidden="true"><span></span></div></div><button class="surf-jump" type="button">Saltar</button></div>
+<p class="surf-help">Tocá el agua o usá espacio / ↑ para saltar. Cada 100 puntos, otro short. Esc para volver al catálogo.</p><p class="surf-notice" role="status" aria-live="polite"></p>
+</dialog>
+<script type="module" src="surf-game.mjs?v=1"></script>
 </body>
 </html>
