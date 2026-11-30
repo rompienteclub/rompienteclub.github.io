@@ -24,7 +24,7 @@ function setSize(card, size) {
     : `Talle ${number}: queda la última`;
 
   const { code, name } = card.element.dataset;
-  const message = `Hola, quiero el board short ${code} ${name}, talle ${number} (${card.price}).`;
+  const message = `Hola, quiero el boardshort ${code} ${name}, talle ${number} (${card.price}).`;
   card.order.href = `https://wa.me/59895300711?text=${encodeURIComponent(message)}`;
   card.order.textContent = `Pedir talle ${number} por WhatsApp`;
   card.order.removeAttribute("aria-disabled");
