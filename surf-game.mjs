@@ -1,11 +1,13 @@
 // The simulation uses a fixed world size so every screen has the same difficulty.
 export const WIDTH = 900, HEIGHT = 420, FLOOR = 330;
 export const LEVEL_POINTS = 100;
+export const modelAtScore = (score, count) => Math.floor(score / LEVEL_POINTS) % count;
 export class SurfRun {
   constructor(random = Math.random) { this.random = random; this.reset(); }
   reset() { this.time = 0; this.score = 0; this.y = 0; this.vy = 0; this.obstacles = []; this.next = 1.8; this.over = false; this.serial = 0; this.distance = 0; this.buffer = 0; }
-  get speed() { return 360 + Math.min(700, this.score * .8); }
-  get intensity() { return Math.min(1, this.score / 1000); }
+  // A logarithmic rise keeps accelerating without a terminal speed or sudden jumps.
+  get speed() { return 360 + 300 * Math.log1p(this.score / 180); }
+  get intensity() { return this.score / (this.score + 750); }
   jump() { if (this.over) return false; if (this.y === 0 && this.vy === 0) { this.vy = -650; this.buffer = 0; return true; } this.buffer = .1; return false; }
   step(dt) {
     if (this.over) return;
@@ -18,12 +20,14 @@ export class SurfRun {
     if (this.next <= 0) {
       const buoy = this.random() > .5;
       this.obstacles.push({ x: WIDTH + 40, w: buoy ? 32 : 46 + Math.floor(this.random() * (12 + this.intensity * 18)), h: buoy ? 54 + Math.floor(this.intensity * 12) : 34 + Math.floor(this.random() * (12 + this.intensity * 15)), buoy, id: this.serial++ });
-      this.next = 1.35 - this.intensity * .39 + this.random() * (.45 - this.intensity * .25);
+      // Less time between obstacles as the score grows, but always room to land.
+      this.next = .82 + .53 * (1 - this.intensity) + this.random() * (.18 + .27 * (1 - this.intensity));
     }
     for (const o of this.obstacles) {
+      const previousX = o.x;
       o.x -= speed * dt;
       // Forgiving collision box: neither the wave nor the sticker border can hit.
-      if (o.x + o.w - 4 > 113 && o.x + 4 < 153 && this.y - 9 > -o.h + 6) this.over = true;
+      if (previousX + o.w - 4 > 113 && o.x + 4 < 153 && this.y - 9 > -o.h + 6) this.over = true;
     }
     this.obstacles = this.obstacles.filter(o => o.x + o.w > -30);
   }
@@ -62,16 +66,16 @@ function setup(trigger, modal) {
   try { best = Math.max(0, Number(localStorage.getItem('rompiente.surf.best')) || 0); } catch { /* Private mode is supported. */ }
   bestEl.textContent = String(best);
   function levelUpdate() {
-    const current = Math.min(models.length - 1, Math.floor(run.score / LEVEL_POINTS));
+    const current = modelAtScore(run.score, models.length);
     if (current !== level) {
       level = current;
-      for (const index of [level, Math.min(models.length - 1, level + 1)]) if (!images[index].getAttribute('src')) images[index].src = models[index].src;
+      for (const index of [level, (level + 1) % models.length]) if (!images[index].getAttribute('src')) images[index].src = models[index].src;
       modelEl.textContent = models[level].name; thumb.src = models[level].src;
       thumb.alt = models[level].name;
-      notice.textContent = level ? `Nuevo short: ${models[level].name}` : 'Primera ola · Black Coast';
+      notice.textContent = run.score < LEVEL_POINTS ? 'Primera ola · Black Coast' : `Nuevo short: ${models[level].name} · vuelta ${Math.floor(run.score / (LEVEL_POINTS * models.length)) + 1}`;
       modal.dataset.level = String(level);
     }
-    progress.style.width = `${level === models.length - 1 ? 100 : run.score % LEVEL_POINTS}%`;
+    progress.style.width = `${run.score % LEVEL_POINTS}%`;
   }
   function storeBest() {
     if (run.score > best) { best = run.score; bestEl.textContent = String(best); try { localStorage.setItem('rompiente.surf.best', String(best)); } catch {} }

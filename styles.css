@@ -501,3 +501,13 @@ body.entry-pending { overflow: hidden; }
 @keyframes entry-swell { 40% { opacity: .9; transform: translate(-2%, -10%) scaleY(2.3); } 100% { opacity: 1; transform: translate(70%, -15%) scaleY(6); } }
 @keyframes entry-away { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
 @media (max-height: 650px) { .entry-content { padding-block: .25rem; } .entry-surf { width: clamp(115px, 22vh, 170px); margin-block: .6rem; } .club-entry h2 { font-size: clamp(3rem, 8vh, 4.8rem); } #entry-description { margin-block: .8rem 1rem; } .entry-status { margin-top: .7rem; } }
+
+/* The entry sends focus here for navigation, without drawing a frame around the title. */
+#hero-title:focus { outline: none; }
+.whatsapp-float { position: fixed; z-index: 25; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; border: 2px solid var(--cream); border-radius: 50%; background: #137c48; color: white; box-shadow: 0 4px 16px #06293640; text-decoration: none; }
+.whatsapp-float svg { width: 34px; height: 34px; }
+.whatsapp-float:hover { background: #0b6538; }
+.is-sold-out .stock { font-weight: 700; }
+@media (max-width: 52rem) {
+  .has-order .whatsapp-float { bottom: calc(7rem + env(safe-area-inset-bottom)); }
+}
