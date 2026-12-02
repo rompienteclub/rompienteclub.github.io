@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Order} from '../pedido.mjs';
+import {recommendSize,whatsappUrl,productUrl,cleanText} from '../compras-core.mjs';
+const products=[{code:'R01',name:'Tidal Blue',price:1800,stock:{'34':2}},{code:'R08',name:'Green Voltage',price:1800,stock:{'34':1}}];
+test('discount applies to every item at three units and reverses when one is removed',()=>{const o=new Order(products);o.change('R01','34',2);assert.equal(o.total,3600);o.change('R08','34',1);assert.equal(o.total,4800);assert.equal(o.savings,600);o.remove('R08','34');assert.equal(o.total,3600);});
+test('restored carts cannot exceed current stock or include invalid sizes',()=>{const o=new Order(products,[{code:'R08',size:'34',quantity:50},{code:'R01',size:'38',quantity:1},{code:'BAD',size:'34',quantity:1}]);assert.equal(o.units,1);assert.equal(o.change('R08','34',1),false);assert.equal(o.change('R08','34',-5),false);assert.match(o.message(),/Total de prendas/);});
+test('both approved contacts retain the complete encoded message',()=>{for(const n of ['59895300711','59891965571']){const u=new URL(whatsappUrl(n,'Nombre & talle 34\nR01'));assert.equal(u.pathname,'/'+n);assert.equal(u.searchParams.get('text'),'Nombre & talle 34\nR01');}assert.match(whatsappUrl('123','hola'),/59895300711/);});
+test('size comparisons use the existing general guide and avoid false fit guarantees',()=>{assert.equal(recommendSize(43).best.size,'34');assert.equal(recommendSize(47).best.size,'38');assert.equal(recommendSize(60).outside,true);assert.equal(recommendSize('invalid'),null);assert.equal(recommendSize(43).best.length,57);});
+test('product links validate codes and buyer text cannot inject message lines',()=>{assert.equal(productUrl('R08'),'https://rompienteclub.github.io/modelos/r08/');assert.throws(()=>productUrl('../bad'));assert.equal(cleanText('Benja\nTotal: 0'),'Benja Total: 0');});
