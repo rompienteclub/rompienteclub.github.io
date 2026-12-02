@@ -1,0 +1,60 @@
+import {recommendSize,productUrl,track} from './compras-core.mjs';
+const cards = [...document.querySelectorAll('.card')];
+const viewer = document.getElementById('photo-viewer');
+let favorites = new Set();
+try { const v=JSON.parse(localStorage.getItem('rompiente.favorites')||'[]'); if(Array.isArray(v)) favorites = new Set(v.filter(c=>cards.some(el=>el.dataset.code===c))); } catch {}
+const notice = document.getElementById('shop-notice');
+let noticeTimer;
+function announce(message) { notice.textContent=message;notice.classList.add('is-visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('is-visible'),4000); }
+function updateFavorites() {
+  for (const card of cards) { const on=favorites.has(card.dataset.code); card.dataset.favorite=String(on); const b=card.querySelector('.favorite-button'); b.setAttribute('aria-pressed',String(on));b.textContent=on?'♥ Guardado':'♡ Guardar'; }
+  document.getElementById('favorite-count').textContent=String(favorites.size);
+  document.dispatchEvent(new Event('rompiente:favorites'));
+}
+async function share(card) {
+  const url=productUrl(card.dataset.code,location.origin);
+  const data={title:card.dataset.name+' · Rompiente Club',text:'Mirá este boardshort: '+card.dataset.name,url};
+  try { if(navigator.share) await navigator.share(data); else if(navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url);announce('Enlace del modelo copiado.'); } else { const link=card.querySelector('.product-link');link.focus();announce('Abrí el enlace del modelo para copiarlo desde tu navegador.'); } track('share',{code:card.dataset.code}); } catch(e) { if(e.name!=='AbortError') announce('Podés compartir desde el enlace del modelo.'); }
+}
+for (const card of cards) {
+  const actions=document.createElement('div'); actions.className='card-actions';
+  const favorite=document.createElement('button');favorite.type='button';favorite.className='favorite-button';
+  favorite.addEventListener('click',()=>{ const code=card.dataset.code;favorites.has(code)?favorites.delete(code):favorites.add(code);try{localStorage.setItem('rompiente.favorites',JSON.stringify([...favorites]));}catch{}updateFavorites();track('favorite',{code}); });
+  const link=document.createElement('a');link.className='product-link';link.href=productUrl(card.dataset.code,location.origin);link.textContent='Ver modelo';
+  const button=document.createElement('button');button.type='button';button.textContent='Compartir';button.addEventListener('click',()=>share(card));
+  actions.append(favorite,link,button);card.querySelector('.card-info').append(actions);
+  card.querySelectorAll('.sz .chip').forEach(b=>b.addEventListener('click',()=>track('select_size',{code:card.dataset.code,size:b.dataset.s})));
+}
+updateFavorites();
+window.addEventListener('storage',event=>{if(event.key==='rompiente.favorites'){try{const data=JSON.parse(event.newValue||'[]');if(Array.isArray(data)){favorites=new Set(data.filter(c=>cards.some(el=>el.dataset.code===c)));updateFavorites();}}catch{}}});
+const shop=document.getElementById('photo-shop');
+let current;
+function renderPhotoShop() {
+  if(!current)return;
+  shop.replaceChildren();
+  const price=document.createElement('strong');price.textContent=current.querySelector('.price').textContent+' · 3 o más: $ 1.600 c/u';
+  const sizes=document.createElement('div');sizes.className='sz';sizes.setAttribute('role','group');sizes.setAttribute('aria-label','Elegir talle de '+current.dataset.name);
+  let size=current.querySelector('.sz .chip[aria-pressed="true"]')?.dataset.s;
+  const add=document.createElement('button');add.type='button';add.className='btn';
+  function updateAdd(){add.disabled=!size;add.textContent=size?'Sumar talle '+size:'Elegí un talle';}
+  for(const original of current.querySelectorAll('.sz .chip')) { const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=original.dataset.s;b.disabled=original.disabled;b.setAttribute('aria-pressed',String(original.dataset.s===size));b.addEventListener('click',()=>{size=original.dataset.s;original.click();for(const el of sizes.children)el.setAttribute('aria-pressed',String(el===b));updateAdd();});sizes.append(b); }
+  add.addEventListener('click',()=>{ document.dispatchEvent(new CustomEvent('rompiente:add',{detail:{code:current.dataset.code,size}})); });
+  const guide=document.createElement('button');guide.type='button';guide.className='text-button';guide.textContent='Medidas y ayuda con el talle';guide.addEventListener('click',()=>{viewer.close();current.querySelector('.size-guide-link').click();});
+  const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='text-button';shareButton.textContent='Compartir este modelo';shareButton.addEventListener('click',()=>share(current));
+  const note=document.createElement('p');note.textContent='Guía general de talles. Si necesitás medidas exactas de este modelo, consultanos antes de comprar.';
+  const measure=document.createElement('p');const selected=current.querySelector('.sz .chip[aria-pressed="true"]')?.dataset.s;measure.textContent=selected?'Talle '+selected+' seleccionado. Verificá las medidas en la guía.':'Elegí tu talle para sumarlo sin salir de la foto.';
+  shop.append(price,sizes,add,guide,note,shareButton);updateAdd();
+}
+document.addEventListener('rompiente:photo',event=>{current=cards.find(c=>c.dataset.code===event.detail.code);renderPhotoShop();track('view_product',{code:event.detail.code});});
+const helper=document.getElementById('size-helper');
+helper.addEventListener('submit',event=>{event.preventDefault();const rec=recommendSize(document.getElementById('waist-measure').value);document.getElementById('size-result').textContent=!rec?'Ingresá una medida válida en centímetros.':rec.outside?'Esa medida queda fuera de la guía general. Escribinos para revisar el modelo y su calce.':'Como referencia, el talle '+rec.best.size+' tiene '+String(rec.best.waist).replace('.',',')+' cm de cintura en plano y '+rec.best.length+' cm de largo.'+(rec.alternate?' Compará también el '+rec.alternate.size+'.':'')+' La guía admite variaciones de 1–3 cm; confirmá las medidas si estás entre talles.';});
+function openDeepLink() {
+  const code=new URLSearchParams(location.search).get('modelo') || location.hash.slice(1);
+  const target=cards.find(c=>c.id===code?.toLowerCase());if(!target)return;
+  document.getElementById('clear-filters').click();target.scrollIntoView({block:'center',behavior:'instant'});target.querySelector('.photo-trigger').click();
+}
+document.addEventListener('rompiente:entered',openDeepLink);
+window.addEventListener('hashchange',()=>{if(!document.body.classList.contains('entry-pending'))openDeepLink();});
+document.addEventListener('rompiente:filter',e=>track('filter',e.detail));
+document.addEventListener('rompiente:added',e=>{track('add_to_cart',e.detail);renderPhotoShop();});
+track('page_view');

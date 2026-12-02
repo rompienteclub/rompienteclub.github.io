@@ -1,3 +1,4 @@
+import {whatsappUrl, cleanText, track} from './compras-core.mjs';
 const money = (value) => `$ ${new Intl.NumberFormat('es-UY').format(value)}`;
 
 // Stock and prices always come from the current catalog, never saved browser data.
@@ -68,6 +69,30 @@ function setupOrder() {
   const notice = document.getElementById('shop-notice');
   let lastTrigger;
   let noticeTimer;
+  let reference = '';
+  const checkout = drawer.querySelector('.order-checkout');
+  const contact = document.getElementById('order-contact');
+  const payment = document.getElementById('payment-method');
+  const delivery = document.getElementById('delivery-method');
+  const zone = document.getElementById('delivery-zone');
+  const buyer = document.getElementById('buyer-name');
+  const send = drawer.querySelector('.order-send');
+  function checkoutMessage() {
+    const extra = [reference ? 'Referencia de selección: ' + reference : '', buyer.value ? 'Nombre: ' + cleanText(buyer.value,70) : '', 'Pago preferido: ' + payment.value, 'Entrega: ' + delivery.value, delivery.value === 'Envío' && zone.value ? 'Zona: ' + cleanText(zone.value) : ''].filter(Boolean);
+    return order.message() + '\n\n' + extra.join('\n');
+  }
+  function updateMessage() { send.href = whatsappUrl(contact.value, checkoutMessage()); }
+  for (const field of [contact,payment,delivery,zone,buyer]) field.addEventListener('input', () => {
+    document.getElementById('delivery-zone-label').hidden = delivery.value !== 'Envío'; updateMessage();
+  });
+  send.addEventListener('click', event => {
+    if (!order.units) { event.preventDefault(); return; }
+    if (delivery.value === 'Envío' && !zone.value.trim()) { event.preventDefault(); zone.setCustomValidity('Indicá tu localidad o barrio para coordinar el envío.'); zone.reportValidity();zone.focus();return; }
+    if(!reference) reference='RC-' + Date.now().toString(36).toUpperCase() + '-' + crypto.getRandomValues(new Uint16Array(1))[0].toString(36).toUpperCase();
+    document.getElementById('order-reference').textContent='Selección ' + reference + ' preparada. Enviá el mensaje por WhatsApp; el pedido queda confirmado cuando te respondamos.';
+    updateMessage(); track('whatsapp_intent',{units:order.units,payment:payment.value,delivery:delivery.value});
+  });
+  zone.addEventListener('input',()=>zone.setCustomValidity(''));
 
   function announce(text) {
     notice.textContent = text;
@@ -124,19 +149,39 @@ function setupOrder() {
       : `Sumá ${3 - order.units} ${3 - order.units === 1 ? 'short más' : 'shorts más'} y todos quedan a $ 1.600 cada uno.`;
     drawer.querySelector('.order-empty').hidden = order.units > 0;
     drawer.querySelector('.order-summary').hidden = order.units === 0;
-    drawer.querySelector('.order-send').href = `https://wa.me/59895300711?text=${encodeURIComponent(order.message())}`;
+    checkout.hidden = order.units === 0;
+    updateMessage();
+    renderSuggestions();
     bar.hidden = order.units === 0;
     document.body.classList.toggle('has-order', order.units > 0);
     updateAddButtons();
   }
+  function renderSuggestions() {
+    const area = document.getElementById('order-suggestions'); area.replaceChildren();
+    if (!order.units || order.hasBundle) return;
+    const size = order.lines[order.lines.length-1]?.size;
+    const candidates = products.filter(p=>p.stock[size] > order.quantity(p.code,size) && !order.lines.some(l=>l.code===p.code)).slice(0,3);
+    if(!candidates.length)return;
+    const title=document.createElement('h3');title.textContent='Completá tu combo · talle '+size;area.append(title);
+    for(const product of candidates){
+      const button=document.createElement('button');button.type='button';button.className='combo-suggestion';
+      const image=document.createElement('img');image.src=product.image;image.alt='';image.width=60;image.height=60;
+      const label=document.createElement('span');label.textContent='Sumar '+product.name+' · '+size;
+      button.append(image,label);button.addEventListener('click',()=>addProduct(product.code,size));area.append(button);
+    }
+  }
+  function addProduct(code,size) {
+    const card = cardElements.find(c=>c.dataset.code===code);
+    if(!card || !size)return;
+    if(!order.change(code,size,1)){announce('Ya sumaste todas las unidades disponibles de ese talle.');return;}
+    persist();render();announce(card.dataset.name+', talle '+size+', sumado a tu pedido.');
+    document.dispatchEvent(new CustomEvent('rompiente:added',{detail:{code,size,units:order.units}}));
+  }
+  document.addEventListener('rompiente:add', e=>addProduct(e.detail.code,e.detail.size));
   function addCard(card) {
     const size = selectedSize(card);
     if (!size) return;
-    if (!order.change(card.dataset.code, size, 1)) {
-      announce('Ya sumaste todas las unidades disponibles de ese talle.'); return;
-    }
-    persist(); render();
-    announce(`${card.dataset.name}, talle ${size}, sumado a tu pedido.`);
+    addProduct(card.dataset.code,size);
   }
   for (const card of cardElements) {
     const row = card.querySelector('.row');
@@ -149,7 +194,7 @@ function setupOrder() {
     if (event.target.closest('.chip')) updateAddButtons();
   });
   for (const button of document.querySelectorAll('.order-open')) {
-    button.addEventListener('click', () => { lastTrigger = button; drawer.showModal(); });
+    button.addEventListener('click', () => { lastTrigger = button; drawer.showModal(); track('view_cart',{units:order.units}); });
   }
   drawer.querySelector('.order-close').addEventListener('click', () => drawer.close());
   for (const button of drawer.querySelectorAll('.order-continue')) {

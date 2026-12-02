@@ -47,30 +47,38 @@ const cards = Array.from(document.querySelectorAll(".card"), (element) => {
   return card;
 });
 
-for (const filter of filterButtons) {
-  filter.addEventListener("click", () => {
-    for (const button of filterButtons) {
-      button.setAttribute("aria-pressed", String(button === filter));
-    }
-
-    const number = filter.dataset.filter;
-    let visibleCount = 0;
-    for (const card of cards) {
-      const size = card.sizes.find((button) =>
-        button.dataset.s === number && !button.disabled && Number(button.dataset.q) > 0
-      );
-      card.element.hidden = number !== "all" && !size;
-      setSize(card, size);
-      visibleCount += Number(!card.element.hidden);
-    }
-    const label = visibleCount === 1 ? "modelo" : "modelos";
-    results.textContent = number === "all"
-      ? `${visibleCount} ${label}`
-      : `${visibleCount} ${label} con talle ${number}`;
-  });
+const brandFilter = document.getElementById('brand-filter');
+const colorFilter = document.getElementById('color-filter');
+const favoriteFilter = document.getElementById('favorites-filter');
+for (const [select, values] of [[brandFilter, cards.map(c => c.element.querySelector('.brand')?.textContent || 'Australia')], [colorFilter, cards.map(c => c.element.dataset.color)]]) {
+  for (const value of [...new Set(values)].sort()) { const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option); }
 }
+function applyFilters() {
+  const number = filters.querySelector('[aria-pressed="true"]')?.dataset.filter || 'all';
+  let visible = 0;
+  for (const card of cards) {
+    const size = card.sizes.find(b => b.dataset.s === number && !b.disabled && Number(b.dataset.q) > 0);
+    const brand = card.element.querySelector('.brand')?.textContent || 'Australia';
+    card.element.hidden = (number !== 'all' && !size) || (brandFilter.value !== 'all' && brandFilter.value !== brand) || (colorFilter.value !== 'all' && colorFilter.value !== card.element.dataset.color) || (favoriteFilter.getAttribute('aria-pressed') === 'true' && card.element.dataset.favorite !== 'true');
+    visible += Number(!card.element.hidden);
+  }
+  results.textContent = visible + (visible === 1 ? ' modelo' : ' modelos') + (number === 'all' ? '' : ' · talle ' + number);
+  document.getElementById('catalog-empty').hidden = visible !== 0;
+  document.dispatchEvent(new CustomEvent('rompiente:filter', { detail: { size: number, brand: brandFilter.value, color: colorFilter.value, visible } }));
+}
+for (const filter of filterButtons) filter.addEventListener('click', () => {
+  for (const button of filterButtons) button.setAttribute('aria-pressed', String(button === filter));
+  for (const card of cards) setSize(card, card.sizes.find(b => b.dataset.s === filter.dataset.filter && !b.disabled));
+  applyFilters();
+});
+for (const select of [brandFilter, colorFilter]) select.addEventListener('change', applyFilters);
+favoriteFilter.addEventListener('click', () => { favoriteFilter.setAttribute('aria-pressed', String(favoriteFilter.getAttribute('aria-pressed') !== 'true')); applyFilters(); });
+document.addEventListener('rompiente:favorites', applyFilters);
+document.getElementById('clear-filters').addEventListener('click', () => { brandFilter.value = 'all'; colorFilter.value = 'all'; favoriteFilter.setAttribute('aria-pressed','false'); filterButtons[0].click(); });
+const grid = document.querySelector('.grid');
+for (const card of [...cards].sort((a,b) => Number(a.element.classList.contains('is-sold-out')) - Number(b.element.classList.contains('is-sold-out')))) grid.append(card.element);
 filters.hidden = false;
-results.textContent = `${cards.length} modelos`;
+applyFilters();
 
 for (const link of document.querySelectorAll(".hero-photos a")) {
   link.addEventListener("click", () => {
@@ -114,7 +122,7 @@ function displayPhoto(index) {
   photoBrand.textContent = card.querySelector(".brand")?.textContent ?? "";
   photoBrand.hidden = !photoBrand.textContent;
   photoStage.dataset.product = card.dataset.code;
-  const views = [{ src: thumbnail.currentSrc || thumbnail.src, label: "Catálogo", original: true }, ...JSON.parse(card.dataset.views || "[]")];
+  const views = [{ src: thumbnail.currentSrc || thumbnail.src, label: card.dataset.real === "true" ? "Foto real" : "Catálogo", original: card.dataset.real !== "true" }, ...JSON.parse(card.dataset.views || "[]")];
   photoViews.replaceChildren();
   photoViews.hidden = views.length < 2;
   for (const [viewIndex, view] of views.entries()) {
@@ -133,10 +141,11 @@ function displayPhoto(index) {
   }
   fullPhoto.alt = thumbnail.alt;
   fullPhoto.src = views[0].src;
-  photoStage.classList.add("is-original");
-  choosePhoto.textContent = `Elegir ${card.dataset.name}`;
+  photoStage.classList.toggle("is-original", card.dataset.real !== "true");
+  choosePhoto.textContent = `Ver ficha de ${card.dataset.name}`;
   photoPosition.textContent = `${photoIndex + 1} de ${cards.length}`;
   setPhotoZoom(false);
+  document.dispatchEvent(new CustomEvent("rompiente:photo", {detail: {code: card.dataset.code}}));
 }
 
 function setPhotoZoom(zoomed) {
@@ -272,6 +281,12 @@ function startMusic(fromEntry = false) {
   return musicStarting;
 }
 
+function revealStorefront() {
+  entryUnlocked = true; storefront.inert = false; entry.hidden = true; document.body.classList.remove('entry-pending');
+  const title = document.getElementById('hero-title'); title.setAttribute('tabindex','-1'); title.focus({preventScroll:true});
+  document.dispatchEvent(new Event('rompiente:entered'));
+}
+
 if (entry) {
   entryButton.focus({ preventScroll: true });
   entryButton.addEventListener("click", async () => {
@@ -283,28 +298,22 @@ if (entry) {
     musicWanted = true;
     if (Number(musicVolume.value) === 0) musicVolume.value = "35";
     audio.volume = Number(musicVolume.value) / 100;
-    const playing = await startMusic(true);
+    const playing = await Promise.race([startMusic(true), new Promise(resolve => setTimeout(() => resolve(false), 4500))]);
     if (!playing) {
       entryButton.disabled = false;
       entryButton.textContent = "Reintentar con música";
       entryStatus.textContent = "No pudimos iniciar la música. Tocá el botón para reintentar.";
+      if (!document.getElementById('entry-fallback')) {
+        const fallback = document.createElement('button'); fallback.id = 'entry-fallback'; fallback.type = 'button'; fallback.className = 'text-button'; fallback.textContent = 'Entrar y activar la música después';
+        fallback.addEventListener('click', () => { musicWanted = false; audio.pause(); revealStorefront(); }); entryStatus.after(fallback);
+      }
       return;
     }
     try { localStorage.setItem("rompiente.music", "on"); } catch { /* Playback does not depend on storage. */ }
     entryStatus.textContent = "Bienvenido al club.";
     entry.classList.add("is-leaving");
-    const revealStore = () => {
-      entryUnlocked = true;
-      storefront.inert = false;
-      entry.hidden = true;
-      document.body.classList.remove("entry-pending");
-      const title = document.getElementById("hero-title");
-      title.setAttribute("tabindex", "-1");
-      title.focus({ preventScroll: true });
-      document.dispatchEvent(new Event("rompiente:entered"));
-    };
-    if (reducedMotion.matches) revealStore();
-    else setTimeout(revealStore, 1100);
+    if (reducedMotion.matches) revealStorefront();
+    else setTimeout(revealStorefront, 1100);
   });
 }
 

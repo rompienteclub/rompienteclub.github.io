@@ -56,3 +56,9 @@ Sitio preparado para GitHub Pages en https://rompienteclub.github.io/. El catál
 Precio: en index.html, buscá la ficha por su data-code y editá el texto de .price. El mensaje de WhatsApp toma ese importe. Si el precio común cambia, actualizá también el encabezado del catálogo.
 
 Stock: cada botón tiene el talle en data-s y la cantidad en data-q. Usá disabled cuando la cantidad sea 0 y actualizá el total visible de .stock. El filtro toma la disponibilidad de los botones.
+
+## Mejoras de diciembre de 2026
+
+Ver CAMBIOS-2026-12-02.md para el detalle implementado, las exclusiones y las integraciones pendientes. El inventario se edita desde catalog-data.json y se publica ejecutando python3 scripts/catalog.py antes de subir los cambios. No usar el HTML como una segunda fuente de stock.
+
+Para revisar localmente esta versión con módulos JavaScript, iniciar python3 -m http.server 8080 en esta carpeta y abrir http://localhost:8080. Abrir directamente index.html como file:// puede bloquear los módulos en algunos navegadores. GitHub Pages los sirve normalmente.

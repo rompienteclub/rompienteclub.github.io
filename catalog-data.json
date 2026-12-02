@@ -1,0 +1,344 @@
+{
+  "updatedAt": "2026-12-02",
+  "products": [
+    {
+      "code": "R01",
+      "name": "Tidal Blue",
+      "brand": "Billabong",
+      "color": "Azules",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 2,
+        "38": 1
+      },
+      "image": "assets/r01.jpg",
+      "original": "assets/r01.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R04",
+      "name": "Night Grid",
+      "brand": "Billabong",
+      "color": "Oscuros",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 2,
+        "38": 1
+      },
+      "image": "assets/r04.jpg",
+      "original": "assets/r04.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R05",
+      "name": "Sunset Heat",
+      "brand": "Quiksilver",
+      "color": "Cálidos",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 0,
+        "36": 1,
+        "38": 1
+      },
+      "image": "assets/r05-real.jpg",
+      "original": "assets/r05.jpg",
+      "views": [
+        {
+          "src": "assets/r05.jpg",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    },
+    {
+      "code": "R06",
+      "name": "After Dark",
+      "brand": "Red Bull / Alpinestars",
+      "color": "Oscuros",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 2,
+        "38": 1
+      },
+      "image": "assets/r06-real.jpg",
+      "original": "assets/r06.jpg",
+      "views": [
+        {
+          "src": "assets/r06.jpg",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    },
+    {
+      "code": "R08",
+      "name": "Green Voltage",
+      "brand": "Monster",
+      "color": "Oscuros",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 2,
+        "38": 1
+      },
+      "image": "assets/r08-real.jpg",
+      "original": "assets/r08-v3.png",
+      "views": [
+        {
+          "src": "assets/r08-v3.png",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    },
+    {
+      "code": "R09",
+      "name": "Blue Rush",
+      "brand": "Red Bull / Alpinestars",
+      "color": "Azules",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 0,
+        "36": 2,
+        "38": 1
+      },
+      "image": "assets/r09-real.jpg",
+      "original": "assets/r09.jpg",
+      "views": [
+        {
+          "src": "assets/r09.jpg",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    },
+    {
+      "code": "R11",
+      "name": "Color Break",
+      "brand": "Billabong",
+      "color": "Multicolor",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 2,
+        "38": 0
+      },
+      "image": "assets/r11.jpg",
+      "original": "assets/r11.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R15",
+      "name": "Solar Pulse",
+      "brand": "Fox",
+      "color": "Cálidos",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 0,
+        "36": 1,
+        "38": 0
+      },
+      "image": "assets/r15.jpg",
+      "original": "assets/r15.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R17",
+      "name": "Blue Tide",
+      "brand": "Quiksilver",
+      "color": "Azules",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 0,
+        "36": 0,
+        "38": 1
+      },
+      "image": "assets/r17.jpg",
+      "original": "assets/r17.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R18",
+      "name": "Deep Swell",
+      "brand": "Billabong",
+      "color": "Azules",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 0,
+        "36": 1,
+        "38": 1
+      },
+      "image": "assets/r18.jpg",
+      "original": "assets/r18.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R19",
+      "name": "Black Coast",
+      "brand": "Australia",
+      "color": "Oscuros",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 2,
+        "38": 2
+      },
+      "image": "assets/r19-real.jpg",
+      "original": "assets/r19-v2.jpg",
+      "views": [
+        {
+          "src": "assets/r19-v2.jpg",
+          "label": "Catálogo",
+          "original": true
+        },
+        {
+          "src": "assets/r19-piscina.jpg",
+          "label": "Piscina"
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    },
+    {
+      "code": "R20",
+      "name": "White Noise",
+      "brand": "Australia",
+      "color": "Claros",
+      "price": 1800,
+      "stock": {
+        "32": 1,
+        "34": 1,
+        "36": 1,
+        "38": 1
+      },
+      "image": "assets/r20.jpg",
+      "original": "assets/r20.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R21",
+      "name": "Electric Pulse",
+      "brand": "Fox",
+      "color": "Multicolor",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 1,
+        "36": 1,
+        "38": 0
+      },
+      "image": "assets/r21.jpg",
+      "original": "assets/r21.jpg",
+      "views": [
+        {
+          "src": "assets/r21-detalle.jpg",
+          "label": "Detalle del cierre"
+        }
+      ],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R22",
+      "name": "Neon Reef",
+      "brand": "Billabong",
+      "color": "Multicolor",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 1,
+        "36": 1,
+        "38": 0
+      },
+      "image": "assets/r22.jpg",
+      "original": "assets/r22.jpg",
+      "views": [],
+      "real": false,
+      "measurements": {}
+    },
+    {
+      "code": "R23",
+      "name": "Static Black",
+      "brand": "Quiksilver",
+      "color": "Oscuros",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 2,
+        "36": 0,
+        "38": 0
+      },
+      "image": "assets/r23-piscina.jpg",
+      "original": "assets/r23-v2.jpg",
+      "views": [
+        {
+          "src": "assets/r23-v2.jpg",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    },
+    {
+      "code": "R24",
+      "name": "Grey Coast",
+      "brand": "Australia",
+      "color": "Oscuros",
+      "price": 1800,
+      "stock": {
+        "32": 0,
+        "34": 0,
+        "36": 0,
+        "38": 0
+      },
+      "image": "assets/r24-piscina.jpg",
+      "original": "assets/r24-v2.jpg",
+      "views": [
+        {
+          "src": "assets/r24-v2.jpg",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {}
+    }
+  ]
+}
