@@ -1,4 +1,4 @@
-import unittest,json,re,subprocess,tempfile,shutil
+import unittest,json,re,subprocess,tempfile,shutil,html
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 class CatalogTest(unittest.TestCase):
@@ -7,6 +7,10 @@ class CatalogTest(unittest.TestCase):
   for p in data['products']:
    a=re.search(r'<article[^>]*data-code="'+p['code']+r'".*?</article>',s,re.S)[0]
    self.assertEqual(dict((k,int(v)) for k,v in re.findall(r'data-s="(\d+)" data-q="(\d+)"',a)),p['stock'])
+   self.assertEqual(re.search(r'<img src="([^"]+)"',a)[1],p['image'])
+   views=re.search(r'data-views="([^"]+)"',a)
+   self.assertEqual(json.loads(html.unescape(views[1])) if views else [],p['views'])
+   self.assertEqual('data-front="true"' in a,p.get('front',False))
    self.assertTrue((ROOT/p['image']).exists());page=(ROOT/'modelos'/p['code'].lower()/'index.html').read_text()
    self.assertIn('og:image',page);self.assertIn(p['name'],page)
  def test_sales_reject_overselling_without_mutating_source(self):
