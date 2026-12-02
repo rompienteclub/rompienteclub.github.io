@@ -59,7 +59,8 @@
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R06",
@@ -73,17 +74,22 @@
         "36": 2,
         "38": 1
       },
-      "image": "assets/r06-real.jpg",
+      "image": "assets/r06-frente-real.jpg",
       "original": "assets/r06.jpg",
       "views": [
         {
           "src": "assets/r06.jpg",
           "label": "Catálogo",
           "original": true
+        },
+        {
+          "src": "assets/r06-real.jpg",
+          "label": "Piscina"
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R08",
@@ -107,7 +113,8 @@
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R09",
@@ -131,7 +138,8 @@
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R11",
@@ -181,11 +189,18 @@
         "36": 0,
         "38": 1
       },
-      "image": "assets/r17.jpg",
+      "image": "assets/r17-real.jpg",
       "original": "assets/r17.jpg",
-      "views": [],
-      "real": false,
-      "measurements": {}
+      "views": [
+        {
+          "src": "assets/r17.jpg",
+          "label": "Catálogo",
+          "original": true
+        }
+      ],
+      "real": true,
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R18",
@@ -231,7 +246,8 @@
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R20",
@@ -304,17 +320,22 @@
         "36": 0,
         "38": 0
       },
-      "image": "assets/r23-piscina.jpg",
+      "image": "assets/r23-frente-real.jpg",
       "original": "assets/r23-v2.jpg",
       "views": [
         {
           "src": "assets/r23-v2.jpg",
           "label": "Catálogo",
           "original": true
+        },
+        {
+          "src": "assets/r23-piscina.jpg",
+          "label": "Piscina"
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     },
     {
       "code": "R24",
@@ -328,17 +349,22 @@
         "36": 0,
         "38": 0
       },
-      "image": "assets/r24-piscina.jpg",
+      "image": "assets/r24-frente-real.jpg",
       "original": "assets/r24-v2.jpg",
       "views": [
         {
           "src": "assets/r24-v2.jpg",
           "label": "Catálogo",
           "original": true
+        },
+        {
+          "src": "assets/r24-piscina.jpg",
+          "label": "Piscina"
         }
       ],
       "real": true,
-      "measurements": {}
+      "measurements": {},
+      "front": true
     }
   ]
 }

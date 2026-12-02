@@ -525,6 +525,9 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card-actions [aria-pressed="true"] { color: #a43d14; }
 .card[data-real="true"] .ph img, #r04[data-real="true"] .ph img { width:100%; height:100%; margin:0; object-fit:cover;clip-path:none; }
 .card[data-real="true"] .ph { aspect-ratio: 4/5; }
+/* Frame the complete garment while reducing unused floor in the supplied photos. */
+.card[data-front="true"] .ph img { object-position: center 58%; }
+.photo-stage.is-front:not(.is-zoomed) img { transform: scale(1.4) translateY(-3%); }
 .order-item img { clip-path: none; object-fit: contain; }
 .order-checkout { padding:1rem 1.2rem; border-top:1px solid var(--line); display:grid; gap:.8rem; }
 .order-checkout h3, #order-suggestions h3 { font:800 1.5rem var(--display);text-transform:uppercase; }

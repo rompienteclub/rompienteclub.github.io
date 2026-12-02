@@ -122,7 +122,7 @@ function displayPhoto(index) {
   photoBrand.textContent = card.querySelector(".brand")?.textContent ?? "";
   photoBrand.hidden = !photoBrand.textContent;
   photoStage.dataset.product = card.dataset.code;
-  const views = [{ src: thumbnail.currentSrc || thumbnail.src, label: card.dataset.real === "true" ? "Foto real" : "Catálogo", original: card.dataset.real !== "true" }, ...JSON.parse(card.dataset.views || "[]")];
+  const views = [{ src: thumbnail.currentSrc || thumbnail.src, label: card.dataset.real === "true" ? "Foto real" : "Catálogo", original: card.dataset.real !== "true", front: card.dataset.front === "true" }, ...JSON.parse(card.dataset.views || "[]")];
   photoViews.replaceChildren();
   photoViews.hidden = views.length < 2;
   for (const [viewIndex, view] of views.entries()) {
@@ -135,6 +135,7 @@ function displayPhoto(index) {
       fullPhoto.src = view.src;
       fullPhoto.alt = `${card.dataset.name} · ${view.label}`;
       photoStage.classList.toggle("is-original", Boolean(view.original));
+      photoStage.classList.toggle("is-front", Boolean(view.front));
       setPhotoZoom(false);
     });
     photoViews.append(button);
@@ -142,6 +143,7 @@ function displayPhoto(index) {
   fullPhoto.alt = thumbnail.alt;
   fullPhoto.src = views[0].src;
   photoStage.classList.toggle("is-original", card.dataset.real !== "true");
+  photoStage.classList.toggle("is-front", card.dataset.front === "true");
   choosePhoto.textContent = `Ver ficha de ${card.dataset.name}`;
   photoPosition.textContent = `${photoIndex + 1} de ${cards.length}`;
   setPhotoZoom(false);
