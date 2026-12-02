@@ -2,6 +2,15 @@
 export const WIDTH = 900, HEIGHT = 420, FLOOR = 330;
 export const LEVEL_POINTS = 100;
 export const modelAtScore = (score, count) => Math.floor(score / LEVEL_POINTS) % count;
+// Gameplay needs the flat catalog artwork, even when the shop shows a lifestyle photo.
+export function gameTextureSource(card) {
+  const views = JSON.parse(card.dataset.views || '[]');
+  return views.find(view => view.original)?.src || card.querySelector('.ph img').getAttribute('src');
+}
+export function gameTextureCrop(image) {
+  const x = image.naturalWidth / 568, y = image.naturalHeight / 476;
+  return [70 * x, 100 * y, 430 * x, 330 * y];
+}
 export class SurfRun {
   constructor(random = Math.random) { this.random = random; this.reset(); }
   reset() { this.time = 0; this.score = 0; this.y = 0; this.vy = 0; this.obstacles = []; this.next = 1.8; this.over = false; this.serial = 0; this.distance = 0; this.buffer = 0; }
@@ -50,7 +59,7 @@ function setup(trigger, modal) {
   const ordered = ['R19', 'R08', ...all.map(c => c.dataset.code).filter(c => !['R19', 'R08'].includes(c))];
   const models = ordered.map(code => {
     const card = all.find(c => c.dataset.code === code);
-    return { name: card.dataset.name, src: card.querySelector('.ph img').getAttribute('src'), code };
+    return { name: card.dataset.name, src: gameTextureSource(card), code };
   });
   const images = models.map(() => new Image());
   const surfer = new Image(); surfer.src = 'assets/sticker-surfista.png';
@@ -63,6 +72,7 @@ function setup(trigger, modal) {
   surfer.addEventListener('load',prepareSurfer); 
   const run = new SurfRun();
   let mode = 'ready', raf = 0, last = 0, accumulator = 0, level = -1, best = 0, savedScroll = 0, previousOverflow = '';
+  for (const image of images) image.addEventListener('load', () => { if (modal.open) draw(); });
   try { best = Math.max(0, Number(localStorage.getItem('rompiente.surf.best')) || 0); } catch { /* Private mode is supported. */ }
   bestEl.textContent = String(best);
   function levelUpdate() {
@@ -133,7 +143,7 @@ function setup(trigger, modal) {
     ctx.save(); const body=new Path2D('M112 82 Q153 60 193 84 L212 129 L215 140 L270 151 L295 169 L300 180 L283 188 L263 176 L238 166 L225 161 L235 190 L242 219 L229 246 L211 250 L220 264 L213 274 L177 279 L171 269 L180 258 L179 240 L160 236 L149 231 L150 261 L142 269 L102 270 L98 260 L128 252 L128 224 L135 211 L145 206 L140 198 L114 193 L94 197 L69 205 L40 204 L34 191 L43 179 L82 169 L111 155 L99 147 L91 151 L88 136 L103 115 L104 94 Z');
     const board=new Path2D('M70 280 Q140 253 313 247 Q339 245 331 262 Q242 294 105 303 Q64 301 70 280 Z');ctx.clip(body);if(clean.width&&surfer.complete&&surfer.naturalWidth)ctx.drawImage(clean,0,0);ctx.restore();
     ctx.save();ctx.clip(board);if(surfer.complete&&surfer.naturalWidth)ctx.drawImage(clean,0,0);ctx.restore();
-    ctx.save();ctx.clip(pants);ctx.fillStyle='#16262e';ctx.fillRect(135,180,110,75);const cloth=images[Math.max(0,level)];if(cloth?.complete&&cloth.naturalWidth)ctx.drawImage(cloth,70,100,430,330,136,181,108,70);const shade=ctx.createLinearGradient(140,190,235,245);shade.addColorStop(0,'#ffffff20');shade.addColorStop(.5,'#00000000');shade.addColorStop(1,'#001b2b60');ctx.fillStyle=shade;ctx.fillRect(135,180,110,75);ctx.restore();
+    ctx.save();ctx.clip(pants);ctx.fillStyle='#16262e';ctx.fillRect(135,180,110,75);const cloth=images[Math.max(0,level)];if(cloth?.complete&&cloth.naturalWidth)ctx.drawImage(cloth,...gameTextureCrop(cloth),136,181,108,70);const shade=ctx.createLinearGradient(140,190,235,245);shade.addColorStop(0,'#ffffff20');shade.addColorStop(.5,'#00000000');shade.addColorStop(1,'#001b2b60');ctx.fillStyle=shade;ctx.fillRect(135,180,110,75);ctx.restore();
     ctx.strokeStyle='#062936';ctx.lineWidth=3;ctx.stroke(pants);ctx.beginPath();ctx.moveTo(192,195);ctx.quadraticCurveTo(188,212,179,231);ctx.stroke();ctx.lineWidth=1;ctx.strokeStyle='#f5eddd99';ctx.beginPath();ctx.moveTo(146,202);ctx.quadraticCurveTo(181,201,222,190);ctx.stroke();ctx.restore();
     // Spray from the rail stays at sea level; jump spray falls away below the board.
     ctx.fillStyle='#d7f8ef';for(let i=0;i<10;i++){const phase=(t*4+i*.19)%1;const x=87-phase*(48+run.speed*.035);const y=FLOOR+4-Math.sin(phase*Math.PI)*12;ctx.globalAlpha=1-phase;ctx.beginPath();ctx.ellipse(x,y,2.3,1.2,0,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
