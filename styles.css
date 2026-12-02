@@ -150,7 +150,7 @@ nav a:hover, .footer-inner a:hover { text-decoration: underline; text-underline-
 .chip[aria-pressed="true"] { background: var(--orange); }
 .chip:disabled { border-color: var(--line); color: var(--muted); background: #eee9dd; text-decoration: line-through; cursor: not-allowed; }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; align-items: start; }
 .card { overflow: visible; min-width: 0; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); scroll-margin-top: 1rem; }
 .card:target { outline: 3px solid var(--orange); outline-offset: 3px; }
 .ph {
@@ -213,8 +213,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
 .photo-stage[data-product="R04"] img { clip-path: var(--r04-top-mask); }
 .photo-stage.is-zoomed { overflow: auto; overscroll-behavior: contain; }
 .photo-stage.is-zoomed img { width: 200%; height: auto; max-width: none; }
-.card-info { display: flex; flex-direction: column; flex: 1; padding: .95rem; }
-.meta { display: flex; gap: .55rem; justify-content: space-between; align-items: end; margin-bottom: .9rem; flex: 1; }
+.card-info { display: flex; flex-direction: column; padding: .95rem; }
+.meta { display: flex; gap: .55rem; justify-content: space-between; align-items: end; margin-bottom: .9rem; }
 .code { display: block; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .06em; }
 .meta h3 { margin-top: .1rem; font: 800 clamp(1.45rem, 4vw, 2rem)/.97 var(--display); text-transform: uppercase; overflow-wrap: anywhere; }
 .price { font: 900 1.45rem/1 var(--display); white-space: nowrap; }
