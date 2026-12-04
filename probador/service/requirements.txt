@@ -1,0 +1,5 @@
+gradio==5.49.1
+spaces>=0.40,<1
+pillow>=10.4,<12
+huggingface_hub>=0.34,<1
+git+https://github.com/fashn-AI/fashn-vton-1.5.git@7c0f10af3f91ad4048fe9729c470a13ef905d25a
