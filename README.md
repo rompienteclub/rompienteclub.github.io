@@ -87,3 +87,9 @@ No se validó generación real en GPU ni un probador automático en producción.
 La entrada usa dos columnas desde 800 px y una composición vertical debajo de ese ancho. Se quitaron el marco vertical y la trama de líneas del fondo. El foco inicial va al diálogo; el botón conserva su indicador al navegar con teclado.
 
 Se deshabilitó y retiró la demo de prueba virtual de la navegación y de las dos rutas antiguas. Una prueba de inferencia con Tidal Blue no conservó el largo y dejó ropa original visible; el cliente autorizó retirarla si no ofrecía una representación fiel. Las rutas antiguas ofrecen acceso a medidas y catálogo, sin iframe, descarga de imágenes ni carga de fotos personales. Los archivos de investigación del backend quedan fuera del flujo público. La guía de talles queda enlazada en navegación y portada.
+
+## Portada y referencias de talles · 4/12/2026
+
+El cartel del 50% ocupa espacio propio encima de las fotos y no se superpone a los modelos. La entrada incorpora un balanceo suave con preferencia de movimiento reducido respetada. Las letras en la guía son orientativas: 32≈M, 34≈L, 36≈XL y 38≈XL/XXL. La correspondencia cambia por marca y no es una validación de los modelos importados; se mantienen las medidas de la prenda y la selección numérica. Fuentes consultadas: https://www.billabong.com/pages/size-chart-mens-clothing (38=XL) y https://www.quiksilver.com/pages/size-chart-mens-apparel (38=XXL).
+
+El nuevo sticker en assets/sticker-surfista-hd.png se generó a partir del original para limpiar el borde y mejorar la nitidez. Resolución real: 1318×1193 RGBA; no es 4K nativo. Se conserva el original de 350×317 y el archivo nuevo se usa en entrada y botón secreto, sin modificar los avatares del juego.

@@ -560,9 +560,11 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .presale-payment strong{white-space:nowrap}
 @media(max-width:380px){.presale-payment>div{flex-wrap:wrap;gap:.2rem}}
 
-.launch-stamp{position:absolute;right:0;top:0;z-index:2;display:grid;justify-items:center;gap:.15rem;padding:.8rem .9rem;background:var(--orange);color:var(--navy);border:2px solid var(--navy);box-shadow:4px 4px 0 var(--cream);transform:rotate(7deg);pointer-events:none}
+.launch-stamp{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem .7rem;width:fit-content;max-width:100%;margin:0 0 1.6rem auto;padding:.55rem .85rem;background:var(--orange);color:var(--navy);border:0;transform:none;pointer-events:none}
 .launch-stamp span{font-size:.875rem;font-weight:700;line-height:1.2}
-.launch-stamp strong{font:900 clamp(2.8rem,6vw,4.5rem)/.9 var(--display)}
+.launch-stamp strong{font:900 clamp(2rem,5vw,2.8rem)/1 var(--display)}
+.hero-sticker-extra{top:auto;bottom:3%;right:1%;}
+.size-reference-note{font-size:.875rem;line-height:1.5;margin-top:.75rem;color:var(--muted);}
 .hero .purchase-facts{max-width:none;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.hero .wave{animation:presale-swell 6s ease-in-out infinite alternate}.entry-surfer{animation:presale-bob 4s ease-in-out infinite alternate}}
 @keyframes presale-swell{from{transform:translateX(-2%) rotate(-2deg)}to{transform:translateX(2%) rotate(2deg)}}
@@ -626,3 +628,11 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .fit-helper label{display:grid;gap:.35rem;font-weight:700}
 .fit-helper select,.fit-helper input{width:100%;min-height:46px;border:1px solid var(--navy);padding:.6rem;background:#fffaf0;color:var(--navy);font:inherit}
 .fit-helper #size-result:not(:empty){padding:1rem;border-left:5px solid var(--orange);background:#fffaf0;line-height:1.6}
+
+/* Keep letter references secondary to the measured numeric sizes. */
+.size-alpha{display:block;font:700 .8rem/1.25 var(--body);margin-top:.25rem;}
+@media(prefers-reduced-motion:no-preference){
+ .entry-surf{animation:surf-glide 5s ease-in-out infinite;transform-origin:center 75%;}
+ .is-leaving .entry-surf{animation:none;}
+}
+@keyframes surf-glide{0%,100%{transform:translateX(-5px) rotate(-1deg)}50%{transform:translateX(5px) rotate(1deg)}}
