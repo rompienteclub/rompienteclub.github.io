@@ -24,3 +24,13 @@ export function track(name, detail={}) {
   window.dataLayer = window.dataLayer || []; window.dataLayer.push(event);
   document.dispatchEvent(new CustomEvent('rompiente:metric',{detail:event}));
 }
+
+export function compareFit(value, kind='flat', preference='same') {
+  const raw = Number(value);
+  if (!['flat','circumference'].includes(kind) || !['same','looser'].includes(preference)) return null;
+  const measure = kind === 'circumference' ? raw / 2 : raw;
+  const rec = recommendSize(measure);
+  if (!rec || rec.outside) return rec;
+  const larger = preference === 'looser' ? SIZES.find(s=>s.waist>rec.best.waist) : null;
+  return {...rec, larger, noLarger:preference==='looser' && !larger};
+}

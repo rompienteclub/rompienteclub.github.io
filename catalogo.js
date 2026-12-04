@@ -20,13 +20,15 @@ function setSize(card, size) {
 
   const { s: number, q: quantity } = size.dataset;
   card.stock.textContent = Number(quantity) > 1
-    ? `Talle ${number}: quedan ${quantity}`
-    : `Talle ${number}: queda la última`;
+    ? `Preventa · Talle ${number}: ${quantity} cupos`
+    : `Preventa · Talle ${number}: último cupo`;
 
   const { code, name } = card.element.dataset;
-  const message = `Hola, quiero el boardshort ${code} ${name}, talle ${number} (${card.price}).`;
+  const amount = Number(card.price.replace(/\D/g, ""));
+  const half = new Intl.NumberFormat('es-UY').format(amount / 2);
+  const message = `Hola, quiero reservar en preventa el boardshort ${code} ${name}, talle ${number}. Total: ${card.price} UYU. Seña para reservar (50%): $ ${half} UYU. Saldo al estar listo para entregar (50%): $ ${half} UYU. Envío no incluido. ¿Me confirman cupo y datos para pagar la seña?`;
   card.order.href = `https://wa.me/59895300711?text=${encodeURIComponent(message)}`;
-  card.order.textContent = `Pedir talle ${number} por WhatsApp`;
+  card.order.textContent = `Reservar talle ${number} con seña`;
   card.order.removeAttribute("aria-disabled");
 }
 

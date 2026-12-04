@@ -1,0 +1,64 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Probador · Rompiente Club</title><link rel="stylesheet" href="styles.css"><style>
+body{background:#092638;color:#f6efdf}.tryon-shell{width:min(100% - 2rem,74rem);margin:auto;padding:2rem 0}.tryon-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:2rem}.tryon-header a{min-height:44px;display:inline-flex;align-items:center}h1{font-size:clamp(3rem,10vw,6rem);margin:1rem 0}h1 em{color:#ff8648}.tryon-intro{max-width:52ch;margin-bottom:2rem}.tryon-panel{background:#f6efdf;color:#092638;padding:clamp(1rem,4vw,2rem);border-top:8px solid #ff8648}.tryon-panel p{margin:1rem 0}.tryon-art{width:160px;float:right;margin:0 0 1rem 1rem}iframe{width:100%;height:1100px;border:0;background:#f6efdf}#tryon-status{font-size:1.1rem}
+</style></head><body><main class="tryon-shell"><header class="tryon-header"><strong>ROMPIENTE CLUB</strong><a href="./#modelos">Volver a los modelos</a></header><h1>Probate<br><em>la próxima ola.</em></h1><p class="tryon-intro">Tu foto. Tus Boardshorts favoritos. Una vista previa con IA para ayudarte a elegir el diseño.</p><section class="tryon-panel" id="tryon-placeholder"><img class="tryon-art" src="assets/sticker-surfista.png" alt="El viejo de Rompiente surfeando"><h2>Probador en preparación</h2><p id="tryon-status" role="status">Todavía no está disponible. Mientras tanto, podés elegir tu modelo y comparar las medidas en nuestra guía de talles.</p><p>La prueba virtual será orientativa: no reemplaza la guía de medidas ni garantiza el calce.</p><a class="btn" href="./#modelos">ELEGIR MIS BOARDSHORTS</a></section><section id="external-demo" class="tryon-panel" hidden>
+<p class="section-eyebrow">Prueba experimental · Demo externa de FASHN</p>
+<h2>Probalo hoy.</h2>
+<p>La prueba se realiza en la demo oficial de FASHN, alojada por Hugging Face. Es gratuita y puede tener colas, cupos o interrupciones. Aún no validamos la fidelidad de nuestros diseños en este servicio.</p>
+<label for="demo-model"><strong>1. Elegí tus Boardshorts</strong></label>
+<select id="demo-model" style="display:block;width:100%;min-height:48px;margin:1rem 0;font:inherit"></select>
+<img id="demo-garment" alt="" width="300" height="260" style="object-fit:contain;max-width:100%;background:#fff">
+<p><a class="btn" id="demo-download" download>DESCARGAR FOTO DEL MODELO</a></p>
+<p><strong>2. Cargá las dos fotos en la demo:</strong> tu foto en <b>Person Image</b> y la que descargaste en <b>Garment Image</b>. Usá una foto tuya de frente, con ropa y las piernas visibles.</p>
+<p><strong>3. Elegí Category: bottoms y Photo Type: flat-lay.</strong> Después tocá el botón para generar la prueba. Volvé acá para elegir talle y reservar.</p>
+<p>Subí únicamente fotos propias o autorizadas de adultos. Las fotos que cargues se procesan en el servicio externo según sus políticas. El resultado puede alterar logos, estampados o largo; no determina el talle.</p>
+<p><a class="btn" href="https://huggingface.co/spaces/fashn-ai/fashn-vton-1.5" target="_blank" rel="noopener noreferrer">ABRIR DEMO OFICIAL</a></p>
+<button type="button" class="text-button" id="demo-load">Cargar la demo externa dentro de esta página</button>
+<p><a id="demo-reserve" class="btn">VOLVER AL MODELO Y RESERVAR</a></p>
+</section><iframe id="tryon-frame" title="Probador virtual de Rompiente Club" hidden referrerpolicy="no-referrer"></iframe></main><script type="module">function validSpaceUrl(value) {
+  try { const url = new URL(value); return url.protocol === 'https:' && /^[a-z0-9][a-z0-9-]*\.hf\.space$/.test(url.hostname) && !url.username && !url.password && !url.port ? url.origin : null; } catch { return null; }
+}
+
+if (typeof document !== 'undefined') {
+  try {
+    const response = await fetch('./probador-config.json', {cache: 'no-store'});
+    if (!response.ok) throw new Error('Config unavailable');
+    const config = await response.json();
+    const url = validSpaceUrl(config.spaceUrl);
+    if (config.enabled === true && url) {
+      if (config.mode === 'external-demo') {
+        // External official demo: no customer photos are uploaded by our page.
+        document.getElementById('tryon-placeholder').hidden = true;
+        document.getElementById('external-demo').hidden = false;
+        const response = await fetch('./catalog-data.json', {cache:'no-store'});
+        if (!response.ok) throw new Error('Catalog unavailable');
+        const {products} = await response.json();
+        const select = document.getElementById('demo-model');
+        const available = products.filter(p => Object.values(p.stock).some(q=>q>0));
+        for (const product of available) {
+          const option = document.createElement('option');option.value=product.code;option.textContent=product.name;select.append(option);
+        }
+        function update() {
+          const product = available.find(p=>p.code === select.value);
+          if (!product) return;
+          const path = product.original || product.image;
+          if (!/^assets\/[a-z0-9-]+\.(jpg|png|webp)$/i.test(path)) return;
+          const photo = document.getElementById('demo-garment');photo.src='./'+path;photo.alt=product.name;
+          const download = document.getElementById('demo-download');download.href='./'+path;download.download=product.name+'.'+path.split('.').pop();
+          const reserve = document.getElementById('demo-reserve');reserve.href='./?modelo='+product.code.toLowerCase()+'#'+product.code.toLowerCase();
+        }
+        select.addEventListener('change',update);update();
+        const load = document.getElementById('demo-load');
+        load.addEventListener('click',()=>{
+          const frame = document.getElementById('tryon-frame');frame.src=url;frame.hidden=false;load.hidden=true;
+        });
+      } else {
+        const frame = document.getElementById('tryon-frame');frame.src=url;frame.hidden=false;
+        document.getElementById('tryon-placeholder').hidden=true;
+      }
+    }
+  } catch {
+    document.getElementById('tryon-status').textContent='No pudimos cargar el probador. Podés seguir eligiendo desde el catálogo.';
+    document.getElementById('tryon-placeholder').hidden=false;
+  }
+}
+</script></body></html>

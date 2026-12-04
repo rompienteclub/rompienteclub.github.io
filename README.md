@@ -62,3 +62,22 @@ Stock: cada botón tiene el talle en data-s y la cantidad en data-q. Usá disabl
 Ver CAMBIOS-2026-12-02.md para el detalle implementado, las exclusiones y las integraciones pendientes. El inventario se edita desde catalog-data.json y se publica ejecutando python3 scripts/catalog.py antes de subir los cambios. No usar el HTML como una segunda fuente de stock.
 
 Para revisar localmente esta versión con módulos JavaScript, iniciar python3 -m http.server 8080 en esta carpeta y abrir http://localhost:8080. Abrir directamente index.html como file:// puede bloquear los módulos en algunos navegadores. GitHub Pages los sirve normalmente.
+
+## Preventa
+
+Todos los modelos se presentan como preventa. Se mantiene el inventario cargado: los talles sin cupo siguen deshabilitados. La seña es el 50% del total de prendas después del descuento por cantidad; el saldo es el otro 50% cuando esté listo para entregar. El envío se coordina por separado. La reserva requiere confirmación de cupo y recepción de la seña por WhatsApp; la selección del navegador no descuenta stock. No hay fecha de entrega publicada.
+
+## Entrada y ayuda de talles · lanzamiento
+
+Entrada en HTML/CSS estilo afiche: música iniciada por acción explícita,
+ola animada y oferta 3+ a $1.600 c/u (11,1% respecto de $1.800; $600 de
+ahorro por 3). La seña es el 50%; no se publican fechas de llegada.
+La comparación de talles acepta cintura en plano o contorno de una PRENDA,
+y muestra un talle mayor para comparar si el cliente busca más holgura.
+No recibe peso/altura ni altera la foto para simular un calce físico.
+El probador visible usa una demo externa con carga manual de fotos;
+el servicio propio todavía requiere alojar y validar la inferencia.
+
+Validación: pruebas Node, catálogo Python, entradas del probador y revisión
+de escritorio de la entrada con música, comparación de talles y demo externa.
+No se validó generación real en GPU ni un probador automático en producción.
