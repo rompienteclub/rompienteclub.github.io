@@ -6,6 +6,7 @@ class CatalogTest(unittest.TestCase):
   data=json.loads((ROOT/'catalog-data.json').read_text());s=(ROOT/'index.html').read_text();self.assertEqual(len(data['products']),16)
   for p in data['products']:
    a=re.search(r'<article[^>]*data-code="'+p['code']+r'".*?</article>',s,re.S)[0]
+   self.assertEqual('class="presale-badge"' in a, sum(p['stock'].values()) > 0)
    self.assertEqual(dict((k,int(v)) for k,v in re.findall(r'data-s="(\d+)" data-q="(\d+)"',a)),p['stock'])
    self.assertEqual(re.search(r'<img src="([^"]+)"',a)[1],p['image'])
    views=re.search(r'data-views="([^"]+)"',a)
