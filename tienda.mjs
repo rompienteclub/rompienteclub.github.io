@@ -14,13 +14,14 @@ function updateFavorites() {
 async function share(card) {
   const url=productUrl(card.dataset.code,location.origin);
   const data={title:card.dataset.name+' · Rompiente Club',text:'Mirá este boardshort: '+card.dataset.name,url};
-  try { if(navigator.share) await navigator.share(data); else if(navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url);announce('Enlace del modelo copiado.'); } else { const link=card.querySelector('.product-link');link.focus();announce('Abrí el enlace del modelo para copiarlo desde tu navegador.'); } track('share',{code:card.dataset.code}); } catch(e) { if(e.name!=='AbortError') announce('Podés compartir desde el enlace del modelo.'); }
+  try { if(navigator.share) await navigator.share(data); else if(navigator.clipboard?.writeText) { await navigator.clipboard.writeText(url);announce('Enlace del modelo copiado.'); } else { announce('Enlace para compartir: '+url); } track('share',{code:card.dataset.code}); } catch(e) { if(e.name!=='AbortError') announce('Podés compartir desde el enlace del modelo.'); }
 }
 for (const card of cards) {
   const actions=document.createElement('div'); actions.className='card-actions';
   const favorite=document.createElement('button');favorite.type='button';favorite.className='favorite-button';
   favorite.addEventListener('click',()=>{ const code=card.dataset.code;favorites.has(code)?favorites.delete(code):favorites.add(code);try{localStorage.setItem('rompiente.favorites',JSON.stringify([...favorites]));}catch{}updateFavorites();track('favorite',{code}); });
-  const link=document.createElement('a');link.className='product-link';link.href=productUrl(card.dataset.code,location.origin);link.textContent='Ver modelo';
+  const link=document.createElement('button');link.type='button';link.className='product-link';link.textContent='Ver modelo';link.setAttribute('aria-haspopup','dialog');link.setAttribute('aria-controls','photo-viewer');
+  link.addEventListener('click',()=>card.querySelector('.photo-trigger').click());
   const button=document.createElement('button');button.type='button';button.textContent='Compartir';button.addEventListener('click',()=>share(card));
   actions.append(favorite,link,button);card.querySelector('.card-info').append(actions);
   card.querySelectorAll('.sz .chip').forEach(b=>b.addEventListener('click',()=>track('select_size',{code:card.dataset.code,size:b.dataset.s})));

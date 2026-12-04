@@ -636,3 +636,8 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
  .is-leaving .entry-surf{animation:none;}
 }
 @keyframes surf-glide{0%,100%{transform:translateX(-5px) rotate(-1deg)}50%{transform:translateX(5px) rotate(1deg)}}
+
+/* Give both original stickers their own space below the product photos. */
+.hero-product{padding-bottom:clamp(5rem,10vw,7.5rem);}
+.hero-sticker{bottom:0;}
+.hero-sticker-extra{bottom:0;right:calc(4% + clamp(45px,13vw,110px) + 1rem);clip-path:polygon(0 0,100% 0,100% 65%,96% 65%,96% 82%,100% 82%,100% 100%,0 100%);}
