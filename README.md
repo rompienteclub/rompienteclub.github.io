@@ -75,9 +75,15 @@ ahorro por 3). La seña es el 50%; no se publican fechas de llegada.
 La comparación de talles acepta cintura en plano o contorno de una PRENDA,
 y muestra un talle mayor para comparar si el cliente busca más holgura.
 No recibe peso/altura ni altera la foto para simular un calce físico.
-El probador visible usa una demo externa con carga manual de fotos;
-el servicio propio todavía requiere alojar y validar la inferencia.
+La demo externa se retiró del sitio tras comprobar que no conserva el largo
+y el diseño de forma suficientemente fiel. El servicio propio sigue sin publicar.
 
 Validación: pruebas Node, catálogo Python, entradas del probador y revisión
 de escritorio de la entrada con música, comparación de talles y demo externa.
 No se validó generación real en GPU ni un probador automático en producción.
+
+## Entrada adaptable y retiro del probador · 4/12/2026
+
+La entrada usa dos columnas desde 800 px y una composición vertical debajo de ese ancho. Se quitaron el marco vertical y la trama de líneas del fondo. El foco inicial va al diálogo; el botón conserva su indicador al navegar con teclado.
+
+Se deshabilitó y retiró la demo de prueba virtual de la navegación y de las dos rutas antiguas. Una prueba de inferencia con Tidal Blue no conservó el largo y dejó ropa original visible; el cliente autorizó retirarla si no ofrecía una representación fiel. Las rutas antiguas ofrecen acceso a medidas y catálogo, sin iframe, descarga de imágenes ni carga de fotos personales. Los archivos de investigación del backend quedan fuera del flujo público. La guía de talles queda enlazada en navegación y portada.

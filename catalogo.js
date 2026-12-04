@@ -292,7 +292,8 @@ function revealStorefront() {
 }
 
 if (entry) {
-  entryButton.focus({ preventScroll: true });
+  entry.setAttribute("tabindex", "-1");
+  entry.focus({ preventScroll: true });
   entryButton.addEventListener("click", async () => {
     if (entryButton.disabled) return;
     entryButton.disabled = true;
