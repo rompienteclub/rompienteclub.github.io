@@ -686,3 +686,11 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
  .campaign-surfer { left:auto; right:1rem; bottom:3.4rem; width:88px; }
  .campaign-play { bottom:.75rem; }
 }
+
+/* One purchase action per card; secondary actions live inside the model. */
+.card .direct-order { display:none; }
+.card-actions { justify-content:center; border-top:0; margin-top:.15rem; }
+.card-actions .product-link { text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
+.card .presale-badge { background:none; padding:0; color:var(--muted); font-size:.75rem; }
+.photo-secondary { display:flex; flex-wrap:wrap; gap:.5rem 1rem; border-top:1px solid var(--line); padding-top:.5rem; }
+.photo-secondary [aria-pressed="true"] { color:#a43d14; }
