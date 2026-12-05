@@ -368,8 +368,28 @@ startMusic();
 // Play the product reel only while visible. Native controls remain available.
 const modelReel = document.getElementById("model-reel");
 if (modelReel && "IntersectionObserver" in window) {
+  let userPaused = false;
+  let reelVisible = false;
+  const playButton = document.getElementById('campaign-play');
+  function syncReelButton() {
+    if (!playButton) return;
+    const label = modelReel.paused ? 'Reproducir video' : 'Pausar video';
+    playButton.textContent = label;
+    playButton.setAttribute('aria-label', label);
+  }
+  modelReel.addEventListener('play', syncReelButton);
+  modelReel.addEventListener('pause', syncReelButton);
+  playButton?.addEventListener('click', () => {
+    userPaused = !modelReel.paused;
+    if (userPaused) modelReel.pause();
+    else modelReel.play().catch(syncReelButton);
+  });
+  document.addEventListener('rompiente:entered', () => {
+    if (reelVisible && !reducedMotion.matches && !userPaused) modelReel.play().catch(syncReelButton);
+  });
   const reelObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting || reducedMotion.matches) {
+    reelVisible = entry.isIntersecting;
+    if (!entry.isIntersecting || reducedMotion.matches || userPaused) {
       modelReel.pause();
       return;
     }
