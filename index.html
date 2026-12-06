@@ -15,7 +15,20 @@
 <meta property="og:image:alt" content="Tidal Blue de Rompiente Club">
 <link rel="stylesheet" href="styles.css?v=20261205-catalogo-simple"><link rel="stylesheet" href="surf-game.css?v=2">
 <meta name="twitter:card" content="summary_large_image">
-</head><body class="entry-pending">
+<style>
+/* Three approved campaign artworks. Desktop preserves composition; mobile separates live text from the image. */
+.launch-campaign{position:relative;background:#092638;color:#f6efdf;max-width:100%;overflow:hidden}
+.launch-slide[hidden]{display:none!important}.launch-slide{position:relative;max-width:1672px;margin:auto}
+.launch-art{display:block;position:relative;aspect-ratio:2/1;overflow:hidden;background:#092638}
+.launch-art img{display:block;width:100%;height:auto;max-width:none}
+.launch-copy{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.launch-controls{display:flex;align-items:center;justify-content:center;gap:1rem;padding:12px;background:#092638}
+.launch-controls[hidden]{display:none}.launch-controls button{border:0;background:transparent;color:#f6efdf;min-width:44px;min-height:44px;cursor:pointer;font:800 1.2rem var(--display)}
+.launch-dots{display:flex;gap:.5rem}.launch-dots button{border-bottom:3px solid transparent;opacity:.6}.launch-dots button[aria-pressed=true]{border-color:#ff7b35;opacity:1}
+.launch-controls button:focus-visible,.launch-art:focus-visible{outline:3px solid #ff7b35;outline-offset:-4px}.launch-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:701px){.launch-copy:focus-within{clip-path:none;white-space:normal;width:auto;height:auto;bottom:1rem;left:1rem;z-index:3;background:#092638;padding:1rem}.launch-copy:focus-within h1,.launch-copy:focus-within h2,.launch-copy:focus-within p{display:none}}
+@media(max-width:700px){.launch-art{aspect-ratio:1/1}.launch-art img{width:100%;height:100%;object-fit:cover;object-position:right top}.launch-copy{position:static;clip-path:none;width:auto;height:auto;overflow:visible;white-space:normal;padding:1.6rem 1.2rem 1rem}.launch-copy h1,.launch-copy h2{font-size:clamp(3rem,14vw,5rem);line-height:.88;letter-spacing:-.02em;margin:.6rem 0 1rem;color:#f6efdf}.launch-copy p{font-size:1rem;line-height:1.45;margin:.7rem 0}.launch-copy .launch-brand{font-size:.68rem;letter-spacing:.12em}.launch-copy .btn{margin:.6rem 0;font:900 1.4rem/1 var(--display);box-shadow:none;min-height:48px}.launch-copy .launch-reserve{font-size:.8rem;max-width:32ch;opacity:.85}.launch-controls{justify-content:flex-start;padding-left:.8rem}}
+</style></head><body class="entry-pending">
 <section class="club-entry" id="club-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
   <div class="entry-content entry-poster">
     <p class="entry-eyebrow">ROMPIENTE CLUB · URUGUAY</p>
@@ -53,28 +66,21 @@
   </div>
 </header>
 <main>
-  <section class="hero campaign-hero" id="como-quedan" aria-labelledby="hero-title">
-    <div class="shell campaign-layout">
-      <div class="campaign-copy">
-        <p class="campaign-eyebrow">Rompiente Club · Preventa abierta</p>
-        <h1 id="hero-title">El verano<br>te queda<br>bien.</h1>
-        <p class="campaign-tagline">Boardshorts largos. Espíritu de los 2000.</p>
-        <a class="btn campaign-cta" href="#modelos">VER LA COLECCIÓN</a>
-        <p class="campaign-reserve">Reservá con el 50% · Efectivo o transferencia</p>
-        <a class="hero-size-link" href="#talles">ENCONTRÁ TU TALLE</a>
-      </div>
-      <div class="campaign-media">
-        <video id="model-reel" width="720" height="1280" muted loop playsinline preload="metadata" poster="assets/reel-portada.jpg" aria-label="La colección de Boardshorts puesta, en la piscina y frente al espejo">
-          <source src="assets/reel-portada.mp4" type="video/mp4">
-          <p>Mirá nuestros <a href="https://www.instagram.com/rompienteclub/reels/" target="_blank" rel="noopener">reels en Instagram</a>.</p>
-        </video>
-        <button class="campaign-play" id="campaign-play" type="button" aria-controls="model-reel" aria-label="Reproducir video">Reproducir video</button>
-      </div>
-      <button class="campaign-surfer surf-secret" type="button" aria-label="Descubrir el secreto del viejo surfista" aria-haspopup="dialog" aria-controls="surf-game"><img src="assets/sticker-surfista-hd.png" alt="" width="1318" height="1193"></button>
-    </div>
-    <svg class="campaign-wave" aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 50Q160 -15 350 50T730 50T1100 50T1440 50V100H0Z" fill="#f6efdf"/><path d="M0 78Q190 20 370 72T740 72T1110 72T1440 72V100H0Z" fill="#092638"/></svg>
-  </section>
-
+<section class="launch-campaign" aria-label="Campaña de verano de Rompiente Club" aria-roledescription="carrusel">
+<div class="launch-slide" id="launch-slide-0" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+ <a class="launch-art" href="#modelos" aria-label="Ver la colección"><img src="campana-jeep.webp" alt="" width="1672" height="941" fetchpriority="high" decoding="async"></a>
+ <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · PREVENTA ABIERTA</p><h1 id="hero-title">El verano<br>es del club.</h1><p>Boardshorts largos. Espíritu de los 2000.</p><a class="btn" href="#modelos">VER LA COLECCIÓN</a><p class="launch-reserve">Reservá con el 50%. El resto, cuando esté listo para entregar.</p></div>
+ </div>
+<div class="launch-slide" id="launch-slide-1" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" hidden>
+ <a class="launch-art" href="#modelos" aria-label="Encontrá tu modelo"><img src="campana-costa.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></a>
+ <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · PREVENTA ABIERTA</p><h2 id="launch-title-1">Largos días<br>de verano.</h2><p>Boardshorts largos. Espíritu de los 2000.</p><a class="btn" href="#modelos">ENCONTRÁ TU MODELO</a><p class="launch-reserve">Reservá con el 50%. El resto, cuando esté listo para entregar.</p></div>
+ </div>
+<div class="launch-slide" id="launch-slide-2" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" hidden>
+ <a class="launch-art" href="#modelos" aria-label="Armar mi combo"><img src="campana-coleccion.webp" alt="" width="1672" height="941" loading="lazy" decoding="async"></a>
+ <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · PREVENTA ABIERTA</p><h2 id="launch-title-2">Armá<br>tu verano.</h2><p>3 o más Boardshorts a $1.600 c/u. Con 3 ahorrás $600 (11,1%).</p><a class="btn" href="#modelos">ARMAR MI COMBO</a><p class="launch-reserve">Reservá con el 50%. El resto, cuando esté listo para entregar.</p></div>
+ </div>
+ <div class="launch-controls" hidden><button type="button" class="launch-prev" aria-label="Imagen anterior">←</button><div class="launch-dots" role="group" aria-label="Elegir imagen"><button type="button" data-launch="0" aria-controls="launch-slide-0" aria-pressed="true" aria-label="El verano es del club"><span aria-hidden="true">01</span></button><button type="button" data-launch="1" aria-controls="launch-slide-1" aria-pressed="false" aria-label="Largos días de verano"><span aria-hidden="true">02</span></button><button type="button" data-launch="2" aria-controls="launch-slide-2" aria-pressed="false" aria-label="Armá tu verano"><span aria-hidden="true">03</span></button></div><button type="button" class="launch-next" aria-label="Imagen siguiente">→</button><span class="launch-status" role="status" aria-live="polite"></span></div>
+ </section>
   <div class="surf-strip" aria-hidden="true">
     <div class="surf-strip-track">
       <span>Boardshorts largos <i>✳&#xfe0e;</i> Surf de los 2000 <i>✳&#xfe0e;</i> Rompiente Club <i>✳&#xfe0e;</i></span>
@@ -363,6 +369,28 @@
 </div>
   </section>
 
+  <section class="hero campaign-hero" id="como-quedan" aria-labelledby="reel-title">
+    <div class="shell campaign-layout">
+      <div class="campaign-copy">
+        <p class="campaign-eyebrow">Así quedan puestos</p>
+        <h2 id="reel-title">Rompiente<br>en movimiento.</h2>
+        <p class="campaign-tagline">Boardshorts largos. Espíritu de los 2000.</p>
+        <a class="btn campaign-cta" href="#modelos">VER LOS MODELOS</a>
+        <p class="campaign-reserve">Reservá con el 50% · Efectivo o transferencia</p>
+        <a class="hero-size-link" href="#talles">ENCONTRÁ TU TALLE</a>
+      </div>
+      <div class="campaign-media">
+        <video id="model-reel" width="720" height="1280" muted loop playsinline preload="metadata" poster="assets/reel-portada.jpg" aria-label="La colección de Boardshorts puesta, en la piscina y frente al espejo">
+          <source src="assets/reel-portada.mp4" type="video/mp4">
+          <p>Mirá nuestros <a href="https://www.instagram.com/rompienteclub/reels/" target="_blank" rel="noopener">reels en Instagram</a>.</p>
+        </video>
+        <button class="campaign-play" id="campaign-play" type="button" aria-controls="model-reel" aria-label="Reproducir video">Reproducir video</button>
+      </div>
+      <button class="campaign-surfer surf-secret" type="button" aria-label="Descubrir el secreto del viejo surfista" aria-haspopup="dialog" aria-controls="surf-game"><img src="assets/sticker-surfista-hd.png" alt="" width="1318" height="1193"></button>
+    </div>
+    <svg class="campaign-wave" aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 50Q160 -15 350 50T730 50T1100 50T1440 50V100H0Z" fill="#f6efdf"/><path d="M0 78Q190 20 370 72T740 72T1110 72T1440 72V100H0Z" fill="#092638"/></svg>
+  </section>
+
   <section class="how" id="como-comprar" aria-labelledby="how-title">
     <div class="shell how-layout">
       <div>
@@ -513,5 +541,9 @@
 <p class="surf-help">Tocá el agua o usá espacio / ↑ para saltar. Cada 100 puntos, otro Boardshort. Esc para volver al catálogo.</p><p class="surf-notice" role="status" aria-live="polite"></p>
 </dialog>
 <script type="module" src="surf-game.mjs?v=20261202-Boardshorts"></script>
+
+<script>
+(()=>{const root=document.querySelector('.launch-campaign');if(!root)return;const slides=[...root.querySelectorAll('.launch-slide')],dots=[...root.querySelectorAll('[data-launch]')];let active=0;root.querySelector('.launch-controls').hidden=false;function show(i){active=(i+slides.length)%slides.length;slides.forEach((s,n)=>s.hidden=n!==active);dots.forEach((d,n)=>d.setAttribute('aria-pressed',String(n===active)));root.querySelector('.launch-status').textContent=(active+1)+' de '+slides.length+' · '+dots[active].getAttribute('aria-label');}dots.forEach((b,i)=>b.addEventListener('click',()=>show(i)));root.querySelector('.launch-prev').addEventListener('click',()=>show(active-1));root.querySelector('.launch-next').addEventListener('click',()=>show(active+1));})();
+</script>
 </body>
 </html>
