@@ -31,7 +31,7 @@
 
 /* Fill the visible viewport below the navigation, with controls inside the hero. */
 .launch-campaign{height:calc(100svh - var(--launch-header,64px));display:flex;flex-direction:column}
-.launch-stage{flex:1;min-height:0}.launch-stage .launch-slide{height:100%}
+.launch-stage{flex:1;min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}.launch-stage .launch-slide{height:100%}
 .launch-art{height:100%;aspect-ratio:auto}.launch-art img{height:100%;object-fit:cover;object-position:left top;transform:scale(1.12);transform-origin:left top}
 .launch-controls{flex:none;height:64px;padding:6px 12px}
 @media(max-width:700px){
@@ -573,13 +573,13 @@
   function headerSize(){if(header)root.style.setProperty('--launch-header',header.getBoundingClientRect().height+'px');}
   if(header&&'ResizeObserver' in window)new ResizeObserver(headerSize).observe(header);
   document.addEventListener('rompiente:entered',headerSize);window.addEventListener('resize',headerSize);headerSize();
-  let active=0, timer, moving=false, paused=false, hovered=false, focused=false, visible=false;
+  let active=0, timer, moving=false, paused=false, focused=false, visible=false;
   let entered=!document.getElementById('club-entry')||document.getElementById('club-entry').hidden;
   root.querySelector('.launch-controls').hidden=false;
   slides.forEach((slide,i)=>{slide.inert=i!==active;slide.setAttribute('aria-hidden',String(i!==active));});
   function schedule(){
     clearTimeout(timer);
-    if(entered&&visible&&!document.hidden&&!paused&&!hovered&&!focused&&!motion.matches&&!moving)
+    if(entered&&visible&&!document.hidden&&!paused&&!focused&&!motion.matches&&!moving)
       timer=setTimeout(()=>show(active+1,1,false),5000);
   }
   async function show(index,direction=1,manual=true){
@@ -605,10 +605,8 @@
   root.querySelector('.launch-prev').addEventListener('click',()=>show(active-1,-1));
   root.querySelector('.launch-next').addEventListener('click',()=>show(active+1,1));
   toggle.addEventListener('click',()=>{paused=!paused;toggle.textContent=paused?'Reanudar':'Pausar';toggle.setAttribute('aria-label',paused?'Reanudar cambio automático':'Pausar cambio automático');toggle.setAttribute('aria-pressed',String(paused));schedule();});
-  root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule();}});
-  root.addEventListener('pointerleave',()=>{hovered=false;schedule();});
-  root.addEventListener('focusin',()=>{focused=true;schedule();});
-  root.addEventListener('focusout',e=>{focused=root.contains(e.relatedTarget);schedule();});
+  root.addEventListener('focusin',e=>{focused=e.target!==toggle&&e.target.matches('a,button,input,select,textarea');schedule();});
+  root.addEventListener('focusout',e=>{focused=root.contains(e.relatedTarget)&&e.relatedTarget!==toggle&&e.relatedTarget.matches('a,button,input,select,textarea');schedule();});
   document.addEventListener('visibilitychange',schedule);
   document.addEventListener('rompiente:entered',()=>{entered=true;schedule();});
   function motionChanged(){toggle.hidden=motion.matches;schedule();}
