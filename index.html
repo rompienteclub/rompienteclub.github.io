@@ -36,6 +36,17 @@
 
 }
 @media(max-width:360px) and (orientation:portrait){.site-header .logo{font-size:1.05rem}.site-header .header-actions button{padding-inline:5px}.site-header nav a{font-size:.62rem}}
+
+/* Readable mobile campaign copy placed over the sky, separate from the photo. */
+@media(max-width:700px){
+ .launch-slide .launch-copy{inset:0 0 auto;z-index:2;width:100%;height:auto;padding:clamp(20px,5svh,48px) 24px 20px;overflow:visible;clip-path:none;white-space:normal;text-align:center;color:#f6efdf;pointer-events:none;background:linear-gradient(#09263866,transparent);text-shadow:0 2px 12px #092638aa}
+ .launch-copy .launch-brand{font:700 .65rem/1.3 var(--body);letter-spacing:.12em;margin-bottom:10px}
+ .launch-copy h1,.launch-copy h2{font:900 clamp(2.8rem,12.5vw,5rem)/.88 var(--display);letter-spacing:-.015em;margin-bottom:10px}
+ .launch-copy>p:not(.launch-brand):not(.launch-reserve){font:600 clamp(.85rem,3.5vw,1.1rem)/1.3 var(--body);max-width:30ch;margin:0 auto}
+ .launch-copy .btn{pointer-events:auto;margin-top:14px;min-height:44px;padding:10px 18px;font:900 1.1rem/1.1 var(--display);text-shadow:none}
+ .launch-copy .launch-reserve{display:none}
+}
+@media(max-width:700px) and (max-height:700px){.launch-slide .launch-copy{padding-top:16px}.launch-copy h1,.launch-copy h2{font-size:2.6rem}.launch-copy .launch-brand{display:none}.launch-copy .btn{margin-top:8px}}
 </style></head><body class="entry-pending">
 <section class="club-entry" id="club-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
   <div class="entry-content entry-poster">
@@ -77,15 +88,15 @@
 <section class="launch-campaign" aria-label="Campaña de verano de Rompiente Club" aria-roledescription="carrusel">
 <div class="launch-stage">
 <div class="launch-slide" id="launch-slide-0" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
- <a class="launch-art" href="#modelos" aria-label="Ver la colección"><picture><source media="(min-width:701px)" srcset="campana-jeep-desktop-original.webp"><img src="campana-jeep-mobile-original.webp" alt="" width="1086" height="1448" fetchpriority="high" decoding="async"></picture></a>
+ <a class="launch-art" href="#modelos" aria-label="Ver la colección"><picture><source media="(min-width:701px)" srcset="campana-jeep-desktop-original.webp"><img src="campana-jeep-mobile-nubes.webp" alt="" width="1086" height="1448" fetchpriority="high" decoding="async"></picture></a>
  <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · PREVENTA ABIERTA</p><h1 id="hero-title">El verano<br>es del club.</h1><p>Boardshorts largos. Espíritu de los 2000.</p><a class="btn" href="#modelos">VER LA COLECCIÓN</a><p class="launch-reserve">Reservá con el 50%. El resto, cuando esté listo para entregar.</p></div>
  </div>
 <div class="launch-slide" id="launch-slide-1" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" hidden>
- <a class="launch-art" href="#modelos" aria-label="Encontrá tu modelo"><picture><source media="(min-width:701px)" srcset="campana-costa-desktop-original.webp"><img src="campana-costa-mobile-original.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"></picture></a>
+ <a class="launch-art" href="#modelos" aria-label="Encontrá tu modelo"><picture><source media="(min-width:701px)" srcset="campana-costa-desktop-original.webp"><img src="campana-costa-mobile-nubes.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"></picture></a>
  <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · PREVENTA ABIERTA</p><h2 id="launch-title-1">Largos días<br>de verano.</h2><p>Boardshorts largos. Espíritu de los 2000.</p><a class="btn" href="#modelos">ENCONTRÁ TU MODELO</a><p class="launch-reserve">Reservá con el 50%. El resto, cuando esté listo para entregar.</p></div>
  </div>
 <div class="launch-slide" id="launch-slide-2" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" hidden>
- <a class="launch-art" href="#modelos" aria-label="Armar mi combo"><picture><source media="(min-width:701px)" srcset="campana-coleccion-desktop-monster.webp"><img src="campana-coleccion-mobile-monster.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"></picture></a>
+ <a class="launch-art" href="#modelos" aria-label="Armar mi combo"><picture><source media="(min-width:701px)" srcset="campana-coleccion-desktop-monster.webp"><img src="campana-coleccion-mobile-nubes.webp" alt="" width="1086" height="1448" loading="eager" decoding="async"></picture></a>
  <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · PREVENTA ABIERTA</p><h2 id="launch-title-2">Armá<br>tu verano.</h2><p>3 o más Boardshorts a $1.600 c/u. Con 3 ahorrás $600 (11,1%).</p><a class="btn" href="#modelos">ARMAR MI COMBO</a><p class="launch-reserve">Reservá con el 50%. El resto, cuando esté listo para entregar.</p></div>
  </div>
  </div>
@@ -97,6 +108,28 @@
       <span>Boardshorts largos <i>✳&#xfe0e;</i> Surf de los 2000 <i>✳&#xfe0e;</i> Rompiente Club <i>✳&#xfe0e;</i></span>
     </div>
   </div>
+  <section class="hero campaign-hero" id="como-quedan" aria-labelledby="reel-title">
+    <div class="shell campaign-layout">
+      <div class="campaign-copy">
+        <p class="campaign-eyebrow">Así quedan puestos</p>
+        <h2 id="reel-title">Rompiente<br>en movimiento.</h2>
+        <p class="campaign-tagline">Boardshorts largos. Espíritu de los 2000.</p>
+        <a class="btn campaign-cta" href="#modelos">VER LOS MODELOS</a>
+        <p class="campaign-reserve">Reservá con el 50% · Efectivo o transferencia</p>
+        <a class="hero-size-link" href="#talles">ENCONTRÁ TU TALLE</a>
+      </div>
+      <div class="campaign-media">
+        <video id="model-reel" width="720" height="1280" muted loop playsinline preload="metadata" poster="assets/reel-portada.jpg" aria-label="La colección de Boardshorts puesta, en la piscina y frente al espejo">
+          <source src="assets/reel-portada.mp4" type="video/mp4">
+          <p>Mirá nuestros <a href="https://www.instagram.com/rompienteclub/reels/" target="_blank" rel="noopener">reels en Instagram</a>.</p>
+        </video>
+        <button class="campaign-play" id="campaign-play" type="button" aria-controls="model-reel" aria-label="Reproducir video">Reproducir video</button>
+      </div>
+      <button class="campaign-surfer surf-secret" type="button" aria-label="Descubrir el secreto del viejo surfista" aria-haspopup="dialog" aria-controls="surf-game"><img src="assets/sticker-surfista-hd.png" alt="" width="1318" height="1193"></button>
+    </div>
+    <svg class="campaign-wave" aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 50Q160 -15 350 50T730 50T1100 50T1440 50V100H0Z" fill="#f6efdf"/><path d="M0 78Q190 20 370 72T740 72T1110 72T1440 72V100H0Z" fill="#092638"/></svg>
+  </section>
+
 <section class="shell catalog" id="modelos" aria-labelledby="catalog-title">
     <div class="catalog-head">
       <div class="catalog-title-group">
@@ -380,27 +413,6 @@
 </div>
   </section>
 
-  <section class="hero campaign-hero" id="como-quedan" aria-labelledby="reel-title">
-    <div class="shell campaign-layout">
-      <div class="campaign-copy">
-        <p class="campaign-eyebrow">Así quedan puestos</p>
-        <h2 id="reel-title">Rompiente<br>en movimiento.</h2>
-        <p class="campaign-tagline">Boardshorts largos. Espíritu de los 2000.</p>
-        <a class="btn campaign-cta" href="#modelos">VER LOS MODELOS</a>
-        <p class="campaign-reserve">Reservá con el 50% · Efectivo o transferencia</p>
-        <a class="hero-size-link" href="#talles">ENCONTRÁ TU TALLE</a>
-      </div>
-      <div class="campaign-media">
-        <video id="model-reel" width="720" height="1280" muted loop playsinline preload="metadata" poster="assets/reel-portada.jpg" aria-label="La colección de Boardshorts puesta, en la piscina y frente al espejo">
-          <source src="assets/reel-portada.mp4" type="video/mp4">
-          <p>Mirá nuestros <a href="https://www.instagram.com/rompienteclub/reels/" target="_blank" rel="noopener">reels en Instagram</a>.</p>
-        </video>
-        <button class="campaign-play" id="campaign-play" type="button" aria-controls="model-reel" aria-label="Reproducir video">Reproducir video</button>
-      </div>
-      <button class="campaign-surfer surf-secret" type="button" aria-label="Descubrir el secreto del viejo surfista" aria-haspopup="dialog" aria-controls="surf-game"><img src="assets/sticker-surfista-hd.png" alt="" width="1318" height="1193"></button>
-    </div>
-    <svg class="campaign-wave" aria-hidden="true" viewBox="0 0 1440 100" preserveAspectRatio="none"><path d="M0 50Q160 -15 350 50T730 50T1100 50T1440 50V100H0Z" fill="#f6efdf"/><path d="M0 78Q190 20 370 72T740 72T1110 72T1440 72V100H0Z" fill="#092638"/></svg>
-  </section>
 
   <section class="how" id="como-comprar" aria-labelledby="how-title">
     <div class="shell how-layout">
@@ -563,7 +575,7 @@
   let entered=!document.getElementById('club-entry')||document.getElementById('club-entry').hidden;
   function layout(){
     if(header)root.style.setProperty('--launch-header',header.getBoundingClientRect().height+'px');
-    root.querySelectorAll('.launch-copy a').forEach(a=>a.tabIndex=-1);
+    root.querySelectorAll('.launch-copy a').forEach(a=>a.tabIndex=window.matchMedia('(max-width:700px)').matches?0:-1);
   }
   if(header&&'ResizeObserver' in window)new ResizeObserver(layout).observe(header);
   window.addEventListener('resize',layout);layout();
