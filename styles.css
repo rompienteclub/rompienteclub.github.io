@@ -644,14 +644,16 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 
 /* A dedicated editorial section for the two real reels, without cropping. */
 .campaign-hero { position:relative; isolation:isolate; padding:clamp(2.5rem,6vw,5rem) 0; background:var(--navy); }
-.campaign-hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("campana-coleccion-mobile-nubes.webp") center 64% / cover no-repeat; opacity:.65; }
+.campaign-hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("reel-banco-instagram.jpg") center 72% / cover no-repeat; opacity:.65; }
 .campaign-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#092638fa 0%,#092638ef 35%,#0926388c 72%,#09263875 100%); }
 .campaign-layout { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:1.8rem; width:min(100% - 1.5rem,84rem); padding:0; margin-inline:auto; }
 .campaign-copy { min-width:0; }
 .campaign-eyebrow { color:var(--orange); font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:1rem; }
 .campaign-hero #reel-title { font:900 clamp(3.25rem,13vw,5.25rem)/.88 var(--display); text-transform:uppercase; letter-spacing:-.025em; max-width:none; }
 .campaign-tagline { margin-top:1.2rem; font-size:1rem; max-width:32ch; }
-.campaign-media { position:relative; min-width:0; width:min(100%,30rem); justify-self:center; background:var(--cream); border:6px solid var(--cream); box-shadow:0 24px 64px #00000040; }
+.campaign-media { position:relative; min-width:0; width:min(100%,30rem); justify-self:center; background:var(--cream); border:0; border-radius:28px 28px 12px 12px; padding:28px 10px 8px; box-shadow:0 24px 64px #00000040; }
+.campaign-media::before { content:""; position:absolute; top:8px; left:calc(50% - 20px); width:40px; height:12px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3E%3Cpath d='M1 10h6c8 0 8-9 16-9 7 0 9 7 4 7-4 0-5-4-1-4-7-3-9 6-17 6h30' fill='none' stroke='%23092638' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; }
+.campaign-media::after { content:""; position:absolute; inset:5px; border:1px solid var(--orange); border-radius:23px 23px 8px 8px; pointer-events:none; }
 .campaign-media video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; background:#061c28; }
 .campaign-video-tools { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.65rem .45rem .25rem; background:var(--cream); }
 .campaign-video-tools span { font:700 .65rem/1.2 var(--body); letter-spacing:.1em; color:var(--navy); }
@@ -701,10 +703,10 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card.is-sold-out .stock { color:#8d2c14; font-weight:900; text-transform:uppercase; }
 
 @media(max-width:51.999rem){
- .campaign-hero::before { background-position:center 65%; opacity:.45; }
+ .campaign-hero::before { background-position:center 67%; opacity:.55; }
  .campaign-hero::after { background:linear-gradient(180deg,#092638e8 0%,#092638a6 38%,#092638bd 75%,#092638f5 100%); }
  .campaign-copy,.campaign-actions { margin-inline:4px; }
- .campaign-media { border-width:5px; }
+ .campaign-media { padding:26px 9px 7px; }
  .campaign-video-tools { gap:.5rem; padding-inline:.2rem; }
  .campaign-video-tools span { font-size:.6rem; letter-spacing:.05em; }
 }
