@@ -706,3 +706,11 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card .meta h3 { height: 1.94em; font-size: clamp(1.45rem, 2.4vw, 2rem); display: flex; align-items: end; }
 .card .brand { height: 2.625rem; }
 .card .meta > div:not(:has(.brand))::after { content: ""; display: block; height: 2.625rem; margin-top: .3rem; }
+
+/* Preserve Night Grid's source proportions inside the shared photo frame. */
+#r04 .ph img { width:100%; height:auto; margin:0; flex:none; clip-path:var(--r04-top-mask); }
+.inventory-badge { position:absolute; z-index:2; pointer-events:none; font:900 1.15rem/1 var(--display); letter-spacing:.035em; }
+.inventory-last { top:.8rem; left:.8rem; padding:.65rem .85rem; background:var(--orange); color:var(--navy); border:2px solid var(--navy); box-shadow:3px 3px 0 var(--navy); }
+.inventory-sold { top:40%; left:-5%; width:110%; padding:1rem .5rem; background:var(--orange); color:var(--navy); border-block:4px solid var(--navy); font-size:clamp(2.5rem,6vw,4.5rem); text-align:center; transform:rotate(-9deg); box-shadow:0 8px 0 #09263866; }
+.card.is-sold-out .ph img { filter:grayscale(1) brightness(.65); }
+.card.is-sold-out .stock { color:#8d2c14; font-weight:900; text-transform:uppercase; }
