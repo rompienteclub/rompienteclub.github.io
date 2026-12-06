@@ -22,10 +22,6 @@ const shop=document.getElementById('photo-shop');
 let current;
 function toggleFavorite(card){const code=card.dataset.code;favorites.has(code)?favorites.delete(code):favorites.add(code);try{localStorage.setItem('rompiente.favorites',JSON.stringify([...favorites]));}catch{}updateFavorites();track('favorite',{code});}
 for (const card of cards) {
-  const actions=document.createElement('div'); actions.className='card-actions';
-  const link=document.createElement('button');link.type='button';link.className='product-link';link.textContent='Ver modelo';link.setAttribute('aria-haspopup','dialog');link.setAttribute('aria-controls','photo-viewer');
-  link.addEventListener('click',()=>card.querySelector('.photo-trigger').click());
-  actions.append(link);card.querySelector('.card-info').append(actions);
   card.querySelectorAll('.sz .chip').forEach(b=>b.addEventListener('click',()=>track('select_size',{code:card.dataset.code,size:b.dataset.s})));
 }
 updateFavorites();

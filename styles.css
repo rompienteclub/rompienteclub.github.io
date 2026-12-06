@@ -694,3 +694,15 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card .presale-badge { background:none; padding:0; color:var(--muted); font-size:.75rem; }
 .photo-secondary { display:flex; flex-wrap:wrap; gap:.5rem 1rem; border-top:1px solid var(--line); padding-top:.5rem; }
 .photo-secondary [aria-pressed="true"] { color:#a43d14; }
+
+/* Shared photo frame keeps every model name and size selector aligned. */
+.grid { align-items: stretch; }
+.card .ph, .card[data-real="true"] .ph { aspect-ratio: 4 / 5; flex: 0 0 auto; }
+.card:not([data-real="true"]) .ph img { width: 100%; height: auto; margin: 0; clip-path: var(--photo-top-mask); }
+.card:not([data-real="true"]) .ph { display: flex; align-items: center; background: var(--paper); }
+.card .card-info { flex: 1; }
+.card .meta { align-items: end; }
+.card .meta > div { flex: 1; min-width: 0; }
+.card .meta h3 { height: 1.94em; font-size: clamp(1.45rem, 2.4vw, 2rem); display: flex; align-items: end; }
+.card .brand { height: 2.625rem; }
+.card .meta > div:not(:has(.brand))::after { content: ""; display: block; height: 2.625rem; margin-top: .3rem; }
