@@ -274,8 +274,8 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .card-info { padding: 1.1rem; }
 }
 /* Motion and navigation: progressive, light, and usable on touch screens. */
-.skip-link { position: fixed; top: .6rem; left: 1rem; z-index: 100; padding: .8rem 1rem; background: var(--orange); color: var(--navy); transform: translateY(-180%); font-weight: 700; }
-.skip-link:focus { transform: none; }
+.skip-link { position: fixed; top: -6rem; left: 1rem; z-index: 100; padding: .8rem 1rem; background: var(--orange); color: var(--navy); transform: translateY(-180%); font-weight: 700; }
+.skip-link:focus { top: .6rem; transform: none; }
 .hero-copy .hero-eyebrow { margin: 0 0 1rem; max-width: none; color: var(--orange); font-size: .875rem; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; }
 nav a { position: relative; }
 nav a::after { content: ""; position: absolute; inset: auto 0 .35rem; height: 2px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform 180ms ease; }
@@ -643,17 +643,19 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .hero-sticker-extra{bottom:0;right:calc(4% + clamp(45px,13vw,110px) + 1rem);clip-path:polygon(0 0,100% 0,100% 65%,96% 65%,96% 82%,100% 82%,100% 100%,0 100%);}
 
 /* A dedicated editorial section for the two real reels, without cropping. */
-.campaign-hero { position:relative; isolation:isolate; padding:clamp(2.5rem,6vw,5rem) 0; }
-.campaign-layout { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:1.6rem; width:min(100% - 2rem,72rem); padding:0; margin-inline:auto; }
+.campaign-hero { position:relative; isolation:isolate; padding:clamp(2.5rem,6vw,5rem) 0; background:var(--navy); }
+.campaign-hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("campana-coleccion-mobile-nubes.webp") center 64% / cover no-repeat; opacity:.65; }
+.campaign-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#092638fa 0%,#092638ef 35%,#0926388c 72%,#09263875 100%); }
+.campaign-layout { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:1.8rem; width:min(100% - 1.5rem,84rem); padding:0; margin-inline:auto; }
 .campaign-copy { min-width:0; }
 .campaign-eyebrow { color:var(--orange); font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:1rem; }
 .campaign-hero #reel-title { font:900 clamp(3.25rem,13vw,5.25rem)/.88 var(--display); text-transform:uppercase; letter-spacing:-.025em; max-width:none; }
 .campaign-tagline { margin-top:1.2rem; font-size:1rem; max-width:32ch; }
-.campaign-media { position:relative; min-width:0; width:min(100%,24rem); justify-self:center; background:#061c28; }
+.campaign-media { position:relative; min-width:0; width:min(100%,30rem); justify-self:center; background:var(--cream); border:6px solid var(--cream); box-shadow:0 24px 64px #00000040; }
 .campaign-media video { display:block; width:100%; height:auto; aspect-ratio:9/16; object-fit:contain; background:#061c28; }
-.campaign-video-tools { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.7rem 0; background:var(--navy); }
-.campaign-video-tools span { font:700 .65rem/1.2 var(--body); letter-spacing:.1em; color:var(--cream); }
-.campaign-play { position:static; min-height:44px; padding:.55rem .8rem; border:1px solid var(--cream); color:var(--cream); background:transparent; font:700 .8rem/1.2 var(--body); cursor:pointer; }
+.campaign-video-tools { display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.65rem .45rem .25rem; background:var(--cream); }
+.campaign-video-tools span { font:700 .65rem/1.2 var(--body); letter-spacing:.1em; color:var(--navy); }
+.campaign-play { position:static; min-height:44px; padding:.55rem .8rem; border:1px solid var(--navy); color:var(--navy); background:transparent; font:700 .8rem/1.2 var(--body); cursor:pointer; }
 .campaign-actions { position:relative; padding-right:5.5rem; align-self:start; }
 .campaign-hero .campaign-cta { width:fit-content; margin:0; box-shadow:none; font:900 1.4rem/1 var(--display); min-height:50px; }
 .campaign-reserve { font-size:.85rem; line-height:1.5; margin-top:1rem; max-width:32ch; }
@@ -661,9 +663,9 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .campaign-surfer { position:absolute; right:0; bottom:0; width:4.5rem; border:0; padding:0; background:none; cursor:pointer; transform:rotate(-5deg); }
 .campaign-surfer img { display:block; width:100%; height:auto; }
 @media(min-width:52rem){
- .campaign-layout { grid-template-columns:minmax(0,1fr) minmax(0,.8fr); column-gap:clamp(3rem,8vw,8rem); row-gap:1.75rem; align-items:center; }
+ .campaign-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:clamp(2rem,6vw,6rem); row-gap:1.75rem; align-items:center; }
  .campaign-copy { grid-column:1; grid-row:1; align-self:end; }
- .campaign-media { grid-column:2; grid-row:1/3; width:min(100%,22rem); }
+ .campaign-media { grid-column:2; grid-row:1/3; width:min(100%,30rem); }
  .campaign-actions { grid-column:1; grid-row:2; padding-right:6rem; }
  .campaign-hero #reel-title { font-size:clamp(4rem,6.5vw,6.5rem); }
  .campaign-tagline { font-size:1.1rem; }
@@ -697,3 +699,12 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .inventory-sold { top:40%; left:-5%; width:110%; padding:1rem .5rem; background:var(--orange); color:var(--navy); border-block:4px solid var(--navy); font-size:clamp(2.5rem,6vw,4.5rem); text-align:center; transform:rotate(-9deg); box-shadow:0 8px 0 #09263866; }
 .card.is-sold-out .ph img { filter:grayscale(1) brightness(.65); }
 .card.is-sold-out .stock { color:#8d2c14; font-weight:900; text-transform:uppercase; }
+
+@media(max-width:51.999rem){
+ .campaign-hero::before { background-position:center 65%; opacity:.45; }
+ .campaign-hero::after { background:linear-gradient(180deg,#092638e8 0%,#092638a6 38%,#092638bd 75%,#092638f5 100%); }
+ .campaign-copy,.campaign-actions { margin-inline:4px; }
+ .campaign-media { border-width:5px; }
+ .campaign-video-tools { gap:.5rem; padding-inline:.2rem; }
+ .campaign-video-tools span { font-size:.6rem; letter-spacing:.05em; }
+}
