@@ -354,7 +354,6 @@ html:has(dialog[open]) { overflow: hidden; }
 .order-count { display: inline-grid; place-items: center; min-width: 1.45rem; min-height: 1.45rem; margin-left: .3rem; background: var(--orange); color: var(--navy); border-radius: 50%; font-variant-numeric: tabular-nums; }
 #snd { gap: .4rem; }
 .hero-copy .hero-buy-note { margin-top: 1rem; margin-bottom: 0; max-width: 36ch; color: #d8d5c9; font-size: .875rem; }
-.catalog-help { margin-top: -1rem; margin-bottom: 1.5rem; max-width: 56ch; color: var(--muted); font-size: .9rem; }
 .row { display: grid; gap: .5rem; }
 .btn:disabled { background: transparent; border-color: var(--line); color: var(--muted); cursor: not-allowed; }
 .row .direct-order { min-height: 44px; border-color: var(--navy); background: transparent; font-size: .875rem; }
@@ -490,7 +489,6 @@ body.entry-pending { overflow: hidden; }
 .quantity-offer { display: grid; gap: .3rem; margin-block: -.5rem 1rem; padding: 1rem 1.1rem; border: 1px solid var(--navy); background: var(--navy); color: var(--cream); }
 .quantity-offer strong { color: var(--orange); font: 800 clamp(1.65rem, 5vw, 2.2rem)/1 var(--display); text-transform: uppercase; }
 .quantity-offer p { font-size: .9rem; }
-.quantity-offer + .catalog-help { margin-top: 0; }
 .order-summary .order-promo { margin: 0 0 .9rem; padding: .7rem .8rem; background: var(--navy); color: var(--cream); font-size: .875rem; }
 @media (prefers-reduced-motion: no-preference) {
   .club-entry.is-leaving { animation: entry-away 1100ms ease-in forwards; }
@@ -516,11 +514,8 @@ body.entry-pending { overflow: hidden; }
 /* Shopping improvements use the existing type, colors and original stickers. */
 .purchase-facts { font-size: .95rem; }
 .catalog-tools { position: sticky; top: 0; z-index: 12; background: var(--cream); padding: .7rem; box-shadow: 0 4px 12px #0926380d; }
-.extra-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .5rem; }
-.extra-filters label { display: grid; font-size: .875rem; gap: .2rem; }
 select,input { font: inherit; color: var(--navy); background: var(--paper); border: 1px solid var(--navy); border-radius: 0; min-height: 44px; padding: .45rem .6rem; max-width: 100%; }
 select { appearance: none; padding-right: 2rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7 5 5 5-5' stroke='%23092638' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .5rem center; background-size: 1rem; }
-.extra-filters .text-button { margin: 0; padding: .4rem; }
 .card-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem; margin-top: .5rem; border-top: 1px solid var(--line); }
 .card-actions button,.card-actions a { display:inline-flex;align-items:center;min-height:44px;padding:.4rem .3rem;border:0;background:none;color:var(--navy);font:700 .875rem var(--body);text-decoration:none;cursor:pointer; }
 .card-actions [aria-pressed="true"] { color: #a43d14; }
@@ -550,7 +545,7 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 #size-helper { display:grid;gap:.65rem;padding:1rem;border:1px solid var(--line);margin-bottom:1rem; }
 #entry-fallback { color:var(--cream);margin-top:.75rem; }
 .card { scroll-margin-top: 12rem; }
-@media(max-width:38rem){.catalog-tools { gap:.5rem;padding:.6rem .3rem; } .extra-filters { gap:.35rem; } .extra-filters label { flex:1 1 40%; } .extra-filters select { width:100%; } .extra-filters .chip { font-size:.875rem; } .filter-results { flex-basis:100%; } .photo-stage { height:40dvh; } }
+@media(max-width:38rem){.catalog-tools { gap:.5rem;padding:.6rem .3rem; } .filter-results { flex-basis:100%; } .photo-stage { height:40dvh; } }
 
 /* Preventa: condiciones visibles sin alterar el catálogo ni el juego. */
 .presale-badge{align-self:flex-start;margin:0 0 .75rem;padding:.3rem .55rem;background:var(--orange,#ff8648);color:#092638;font-size:.875rem;font-weight:800;line-height:1.4;display:inline-block}

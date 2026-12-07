@@ -49,34 +49,23 @@ const cards = Array.from(document.querySelectorAll(".card"), (element) => {
   return card;
 });
 
-const brandFilter = document.getElementById('brand-filter');
-const colorFilter = document.getElementById('color-filter');
-const favoriteFilter = document.getElementById('favorites-filter');
-for (const [select, values] of [[brandFilter, cards.map(c => c.element.querySelector('.brand')?.textContent || 'Australia')], [colorFilter, cards.map(c => c.element.dataset.color)]]) {
-  for (const value of [...new Set(values)].sort()) { const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option); }
-}
 function applyFilters() {
   const number = filters.querySelector('[aria-pressed="true"]')?.dataset.filter || 'all';
   let visible = 0;
   for (const card of cards) {
     const size = card.sizes.find(b => b.dataset.s === number && !b.disabled && Number(b.dataset.q) > 0);
-    const brand = card.element.querySelector('.brand')?.textContent || 'Australia';
-    card.element.hidden = (number !== 'all' && !size) || (brandFilter.value !== 'all' && brandFilter.value !== brand) || (colorFilter.value !== 'all' && colorFilter.value !== card.element.dataset.color) || (favoriteFilter.getAttribute('aria-pressed') === 'true' && card.element.dataset.favorite !== 'true');
+    card.element.hidden = number !== 'all' && !size;
     visible += Number(!card.element.hidden);
   }
   results.textContent = visible + (visible === 1 ? ' modelo' : ' modelos') + (number === 'all' ? '' : ' · talle ' + number);
   document.getElementById('catalog-empty').hidden = visible !== 0;
-  document.dispatchEvent(new CustomEvent('rompiente:filter', { detail: { size: number, brand: brandFilter.value, color: colorFilter.value, visible } }));
+  document.dispatchEvent(new CustomEvent('rompiente:filter', { detail: { size: number, visible } }));
 }
 for (const filter of filterButtons) filter.addEventListener('click', () => {
   for (const button of filterButtons) button.setAttribute('aria-pressed', String(button === filter));
   for (const card of cards) setSize(card, card.sizes.find(b => b.dataset.s === filter.dataset.filter && !b.disabled));
   applyFilters();
 });
-for (const select of [brandFilter, colorFilter]) select.addEventListener('change', applyFilters);
-favoriteFilter.addEventListener('click', () => { favoriteFilter.setAttribute('aria-pressed', String(favoriteFilter.getAttribute('aria-pressed') !== 'true')); applyFilters(); });
-document.addEventListener('rompiente:favorites', applyFilters);
-document.getElementById('clear-filters').addEventListener('click', () => { brandFilter.value = 'all'; colorFilter.value = 'all'; favoriteFilter.setAttribute('aria-pressed','false'); filterButtons[0].click(); });
 const grid = document.querySelector('.grid');
 for (const card of [...cards].sort((a,b) => Number(a.element.classList.contains('is-sold-out')) - Number(b.element.classList.contains('is-sold-out')))) grid.append(card.element);
 filters.hidden = false;

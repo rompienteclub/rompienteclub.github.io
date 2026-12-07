@@ -7,11 +7,8 @@ const notice = document.getElementById('shop-notice');
 let noticeTimer;
 function announce(message) { notice.textContent=message;notice.classList.add('is-visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('is-visible'),4000); }
 function updateFavorites() {
-  for (const card of cards) { const on=favorites.has(card.dataset.code); card.dataset.favorite=String(on);  }
   const favorite=shop?.querySelector('.favorite-button');
   if(favorite && current){const on=favorites.has(current.dataset.code);favorite.setAttribute('aria-pressed',String(on));favorite.textContent=on?'♥ Guardado':'♡ Guardar';}
-  document.getElementById('favorite-count').textContent=String(favorites.size);
-  document.dispatchEvent(new Event('rompiente:favorites'));
 }
 async function share(card) {
   const url=productUrl(card.dataset.code,location.origin);
@@ -67,7 +64,8 @@ helper.addEventListener('submit',event=>{
 function openDeepLink() {
   const code=new URLSearchParams(location.search).get('modelo') || location.hash.slice(1);
   const target=cards.find(c=>c.id===code?.toLowerCase());if(!target)return;
-  document.getElementById('clear-filters').click();target.scrollIntoView({block:'center',behavior:'instant'});target.querySelector('.photo-trigger').click();
+  document.querySelector('.size-filters [data-filter="all"]').click();
+  target.scrollIntoView({block:'center',behavior:'instant'});target.querySelector('.photo-trigger').click();
 }
 document.addEventListener('rompiente:entered',openDeepLink);
 window.addEventListener('hashchange',()=>{if(!document.body.classList.contains('entry-pending'))openDeepLink();});
