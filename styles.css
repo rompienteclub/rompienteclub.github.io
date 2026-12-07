@@ -704,3 +704,21 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
  .campaign-video-tools { gap:.5rem; padding-inline:.2rem; }
  .campaign-video-tools span { font-size:.6rem; letter-spacing:.05em; }
 }
+
+/* Show the purchase action once a size is selected. */
+.card:not(:has(.sz .chip[aria-pressed="true"])) .row,
+#photo-shop:not(:has(.sz .chip[aria-pressed="true"])) > .btn {
+  display: none;
+}
+
+/* The photo stamp is the only visible sold-out label. */
+.card.is-sold-out .presale-badge {
+  display: none;
+}
+.card.is-sold-out .stock {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
