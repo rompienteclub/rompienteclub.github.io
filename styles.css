@@ -694,7 +694,6 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .inventory-badge { position:absolute; z-index:2; pointer-events:none; font:900 1.15rem/1 var(--display); letter-spacing:.035em; }
 .inventory-last { top:.8rem; left:.8rem; padding:.65rem .85rem; background:var(--orange); color:var(--navy); border:2px solid var(--navy); box-shadow:3px 3px 0 var(--navy); }
 .inventory-sold { top:40%; left:-5%; width:110%; padding:1rem .5rem; background:var(--orange); color:var(--navy); border-block:4px solid var(--navy); font-size:clamp(2.5rem,6vw,4.5rem); text-align:center; transform:rotate(-9deg); box-shadow:0 8px 0 #09263866; }
-.card.is-sold-out .ph img { filter:grayscale(1) brightness(.65); }
 .card.is-sold-out .stock { color:#8d2c14; font-weight:900; text-transform:uppercase; }
 
 @media(max-width:51.999rem){

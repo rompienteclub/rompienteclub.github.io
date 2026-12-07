@@ -114,7 +114,7 @@ function setupOrder() {
       const soldOut = !Object.values(order.products.get(card.dataset.code).stock).some(quantity => quantity > 0);
       const full = size && order.quantity(card.dataset.code, size) >= order.limit(card.dataset.code, size);
       button.disabled = !size || full;
-      button.textContent = soldOut ? 'Agotado' : full ? 'Ya sumaste las disponibles' : size ? `Sumar talle ${size} al pedido` : 'Elegí un talle para sumar';
+      button.textContent = soldOut ? 'Agotado' : full ? 'Ya sumaste las disponibles' : size ? `Sumar talle ${size} al pedido` : 'Elegí un talle';
     }
   }
   function makeButton(label, action, code, size) {
