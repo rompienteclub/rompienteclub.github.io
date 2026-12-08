@@ -70,6 +70,14 @@ const grid = document.querySelector('.grid');
 for (const card of [...cards].sort((a,b) => Number(a.element.classList.contains('is-sold-out')) - Number(b.element.classList.contains('is-sold-out')))) grid.append(card.element);
 filters.hidden = false;
 applyFilters();
+document.addEventListener('rompiente:stock', () => {
+  for (const card of cards) {
+    card.total = card.element.dataset.stockLabel || card.total;
+    setSize(card, card.sizes.find(button => button.getAttribute('aria-pressed') === 'true' && !button.disabled));
+  }
+  for (const card of [...cards].sort((a,b) => Number(a.element.classList.contains('is-sold-out')) - Number(b.element.classList.contains('is-sold-out')))) grid.append(card.element);
+  applyFilters();
+});
 
 for (const link of document.querySelectorAll(".hero-photos a")) {
   link.addEventListener("click", () => {

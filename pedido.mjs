@@ -1,4 +1,5 @@
 import {whatsappUrl, cleanText, track} from './compras-core.mjs?v=20261204-fit';
+import {initialInventory, reconcileOrderStock} from './inventario.mjs?v=20261208-drive';
 const money = (value) => `$ ${new Intl.NumberFormat('es-UY').format(value)}`;
 
 // Stock and prices always come from the current catalog, never saved browser data.
@@ -47,7 +48,7 @@ export class Order {
   }
 }
 
-if (typeof document !== 'undefined') setupOrder();
+if (typeof document !== 'undefined') { await initialInventory; setupOrder(); }
 
 function setupOrder() {
   const key = 'rompiente.order.v1';
@@ -232,6 +233,11 @@ function setupOrder() {
       const fresh = new Order(products, data?.items);
       order.items = fresh.items; render();
     } catch { /* Keep this visit's selection if another tab writes invalid data. */ }
+  });
+  document.addEventListener('rompiente:stock', event => {
+    const adjusted = reconcileOrderStock(order, event.detail.inventory);
+    persist(); render();
+    if (adjusted) announce('Actualizamos tu pedido porque cambió la disponibilidad de un talle.');
   });
   render();
 }

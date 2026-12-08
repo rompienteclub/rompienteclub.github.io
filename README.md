@@ -1,5 +1,15 @@
 # Rompiente Club
 
+## Inventario conectado a Google Sheets · 8/12/2026
+
+La pestaña `inventario` de la planilla del negocio alimenta las cantidades de la web por código (R01, R04, etc.) y talle (32, 34, 36, 38). Solo esa pestaña está publicada; `gastos` y `ventas` conservan su privacidad. Editar `ventas` por sí solo no descuenta unidades: el stock que se toma es el de `inventario`.
+
+`inventario.mjs` consulta el CSV al abrir la web, cada minuto mientras está visible y al volver a la pestaña. Google puede tardar unos minutos en republicar una edición. Actualiza talles, filtros, sellos, visor y cantidades del pedido, recalculando el descuento y la seña si cambió una selección. No consume créditos de IA ni necesita tener ChatGPT abierto. No confirma reservas ni bloquea stock: el cupo se confirma por WhatsApp.
+
+Las filas faltantes conservan el stock anterior: R23 continúa con una unidad talle 34 y R24 agotado hasta incorporarlos a la planilla. Una celda vacía, cantidad negativa, código duplicado o total inconsistente invalida la lectura sin borrar cantidades. En una falla de Google se conserva el último stock de esa visita y se reintenta. `catalog-data.json` y el HTML son el respaldo de carga, no se reescriben por cada cambio del Sheet.
+
+Verificación: `node --test tests/inventario.test.mjs tests/shop.test.mjs tests/surf-game.test.mjs`.
+
 ## Abrir esta versión
 
 Extraé el ZIP completo y abrí index.html. Los archivos styles.css, catalogo.js, pedido.mjs y la carpeta assets deben quedar junto al HTML. No hace falta instalar nada.

@@ -1,4 +1,6 @@
 import {compareFit,productUrl,track} from './compras-core.mjs?v=20261204-fit';
+import {initialInventory} from './inventario.mjs?v=20261208-drive';
+await initialInventory;
 const cards = [...document.querySelectorAll('.card')];
 const viewer = document.getElementById('photo-viewer');
 let favorites = new Set();
@@ -18,17 +20,21 @@ async function share(card) {
 const shop=document.getElementById('photo-shop');
 let current;
 function toggleFavorite(card){const code=card.dataset.code;favorites.has(code)?favorites.delete(code):favorites.add(code);try{localStorage.setItem('rompiente.favorites',JSON.stringify([...favorites]));}catch{}updateFavorites();track('favorite',{code});}
+function updateInventoryBadges() {
 for (const card of cards) {
   const units=[...card.querySelectorAll('.sz .chip')].reduce((sum,b)=>sum+Number(b.dataset.q||0),0);
-  if(units===0 || (card.dataset.code==='R23' && units===1)) {
+  card.querySelector('.inventory-badge')?.remove();
+  if(units===0 || units===1) {
     const badge=document.createElement('span');
     badge.className='inventory-badge '+(units===0?'inventory-sold':'inventory-last');
     badge.textContent=units===0?'AGOTADO':'ÚLTIMA UNIDAD';
     badge.setAttribute('aria-hidden','true');
     card.querySelector('.ph').append(badge);
   }
-  card.querySelectorAll('.sz .chip').forEach(b=>b.addEventListener('click',()=>track('select_size',{code:card.dataset.code,size:b.dataset.s})));
 }
+}
+updateInventoryBadges();
+for (const card of cards) card.querySelectorAll('.sz .chip').forEach(b=>b.addEventListener('click',()=>track('select_size',{code:card.dataset.code,size:b.dataset.s})));
 updateFavorites();
 window.addEventListener('storage',event=>{if(event.key==='rompiente.favorites'){try{const data=JSON.parse(event.newValue||'[]');if(Array.isArray(data)){favorites=new Set(data.filter(c=>cards.some(el=>el.dataset.code===c)));updateFavorites();}}catch{}}});
 function renderPhotoShop() {
@@ -71,4 +77,5 @@ document.addEventListener('rompiente:entered',openDeepLink);
 window.addEventListener('hashchange',()=>{if(!document.body.classList.contains('entry-pending'))openDeepLink();});
 document.addEventListener('rompiente:filter',e=>track('filter',e.detail));
 document.addEventListener('rompiente:added',e=>{track('add_to_cart',e.detail);renderPhotoShop();});
+document.addEventListener('rompiente:stock',()=>{updateInventoryBadges();renderPhotoShop();});
 track('page_view');
