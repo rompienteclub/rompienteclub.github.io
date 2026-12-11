@@ -79,6 +79,17 @@
  .launch-copy .launch-reserve{display:none}
 }
 @media(max-width:700px) and (max-height:700px){.launch-slide .launch-copy{padding-top:16px}.launch-copy h1,.launch-copy h2{font-size:2.6rem}.launch-copy .launch-brand{display:none}.launch-copy .btn{margin-top:8px}}
+
+/* Arrival countdown: fixed Uruguay deadline, compact on desktop and mobile. */
+.drop-countdown{background:var(--navy);color:var(--cream);border-bottom:1px solid #f6efdf26}
+.drop-countdown-inner{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,56px);padding-block:14px}
+.drop-countdown-title{font:900 clamp(1.15rem,2.5vw,1.5rem)/1 var(--display);letter-spacing:.04em}
+.drop-countdown-clock{display:flex;gap:clamp(12px,3vw,24px);font-variant-numeric:tabular-nums}
+.drop-countdown-unit{display:grid;justify-items:center;gap:3px;min-width:2.2ch}
+.drop-countdown-unit strong{font:900 1.8rem/1 var(--display);font-variant-numeric:tabular-nums;color:var(--orange)}
+.drop-countdown-unit span{font:500 .6rem/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.drop-countdown-date{font:500 .7rem/1.4 var(--body);text-align:center}
+@media(max-width:700px){.drop-countdown-inner{flex-wrap:wrap;gap:10px 22px;padding-block:12px}.drop-countdown-title{font-size:1.1rem}.drop-countdown-unit strong{font-size:1.55rem}.drop-countdown-clock{gap:16px}.drop-countdown-date{flex-basis:100%;font-size:.65rem}}
 </style></head><body class="entry-pending">
 <section class="club-entry" id="club-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
   <div class="entry-content entry-poster">
@@ -116,6 +127,18 @@
     </div>
   </div>
 </header>
+<section class="drop-countdown" id="drop-countdown" aria-labelledby="drop-countdown-title" hidden>
+  <div class="shell drop-countdown-inner">
+    <h2 class="drop-countdown-title" id="drop-countdown-title">El drop llega en</h2>
+    <div class="drop-countdown-clock" role="timer" aria-live="off" aria-label="Tiempo restante hasta el lunes 14 de diciembre a las 18 horas de Uruguay">
+      <div class="drop-countdown-unit"><strong data-drop-unit="days">00</strong><span>Días</span></div>
+      <div class="drop-countdown-unit"><strong data-drop-unit="hours">00</strong><span>Horas</span></div>
+      <div class="drop-countdown-unit"><strong data-drop-unit="minutes">00</strong><span>Min</span></div>
+      <div class="drop-countdown-unit"><strong data-drop-unit="seconds">00</strong><span>Seg</span></div>
+    </div>
+    <p class="drop-countdown-date"><time datetime="2026-12-14T18:00:00-03:00">Lunes 14/12 · 18:00 h</time><br>Hora de Uruguay</p>
+  </div>
+</section>
 <main>
 <section class="launch-campaign" aria-label="Campaña de verano de Rompiente Club" aria-roledescription="carrusel">
 <div class="launch-stage">
@@ -597,6 +620,30 @@
 
 <script>
 (()=>{
+  const root=document.getElementById('drop-countdown');
+  if(!root)return;
+  const deadline=Date.parse('2026-12-14T18:00:00-03:00');
+  const fields=Object.fromEntries([...root.querySelectorAll('[data-drop-unit]')].map(el=>[el.dataset.dropUnit,el]));
+  let timer;
+  function update(){
+    clearTimeout(timer);
+    const remaining=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+    const wasHidden=root.hidden;
+    root.hidden=remaining===0;
+    if(wasHidden!==root.hidden)window.dispatchEvent(new Event('resize'));
+    if(!remaining)return;
+    const values={days:Math.floor(remaining/86400),hours:Math.floor(remaining%86400/3600),minutes:Math.floor(remaining%3600/60),seconds:remaining%60};
+    for(const [unit,value] of Object.entries(values))fields[unit].textContent=String(value).padStart(2,'0');
+    if(!document.hidden)timer=setTimeout(update,1000);
+  }
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('pageshow',update);
+  update();
+})();
+</script>
+
+<script>
+(()=>{
   const root=document.querySelector('.launch-campaign');if(!root)return;
   const slides=[...root.querySelectorAll('.launch-slide')];
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),portrait=window.matchMedia('(max-width:700px) and (orientation:portrait)');
@@ -604,7 +651,7 @@
   let active=0,timer,moving=false,focused=false,visible=false;
   let entered=!document.getElementById('club-entry')||document.getElementById('club-entry').hidden;
   function layout(){
-    if(header)root.style.setProperty('--launch-header',header.getBoundingClientRect().height+'px');
+    if(header){const countdown=document.getElementById('drop-countdown');root.style.setProperty('--launch-header',(header.getBoundingClientRect().height+(countdown&&!countdown.hidden?countdown.getBoundingClientRect().height:0))+'px');}
     root.querySelectorAll('.launch-copy a').forEach(a=>a.tabIndex=window.matchMedia('(max-width:700px)').matches?0:-1);
   }
   if(header&&'ResizeObserver' in window)new ResizeObserver(layout).observe(header);
