@@ -1,6 +1,8 @@
 // Only the published inventory tab is read. The private workbook is never shared.
 export const INVENTORY_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRGwqY6zs7DTahgQkXCqKnFmmdQCpQhHSYaSlIWLt_25gVruklnKmnpEH3w0ej8WaqL6sRHMZob88cM/pub?gid=384467127&single=true&output=csv';
 const SIZES = ['32', '34', '36', '38'];
+const REFRESH_MS = 15000;
+const MIN_ATTEMPT_MS = 10000;
 
 function csvRows(text) {
   if (typeof text !== 'string' || text.length > 100000) throw new Error('Inventario inválido');
@@ -71,14 +73,14 @@ function startInventory() {
   let pending, lastAttempt = 0, lastSnapshot = '';
   async function refresh() {
     if (pending) return pending;
-    if (Date.now() - lastAttempt < 15000) return;
+    if (Date.now() - lastAttempt < MIN_ATTEMPT_MS) return;
     lastAttempt = Date.now();
     pending = (async () => {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 8000);
       try {
         const url = new URL(INVENTORY_URL);
-        url.searchParams.set('_', String(Math.floor(Date.now() / 60000)));
+        url.searchParams.set('_', String(Date.now()));
         const response = await fetch(url, { signal: controller.signal, credentials: 'omit', cache: 'no-store' });
         if (!response.ok) throw new Error('Inventario no disponible');
         const inventory = parseInventory(await response.text(), knownCodes);
@@ -119,9 +121,10 @@ function startInventory() {
     return pending;
   }
   const ready = refresh();
-  setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MS);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   window.addEventListener('focus', refresh);
+  window.addEventListener('online', refresh);
   return ready;
 }
 
