@@ -103,7 +103,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 #rc-room-host{flex:1;min-height:0;position:relative;background:#39362f}#rc-room-host iframe{display:block;width:100%;height:100%;border:0;background:#f5f0e5}
 #rc-room-status{position:absolute;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%);width:min(90%,400px);margin:0;padding:18px;text-align:center;background:#f5f0e5;color:#142c31;font-size:14px;box-shadow:0 4px 24px #0003;pointer-events:none}#rc-room-status[hidden]{display:none}
 @media(max-width:700px){.rc-view-switch{width:100%}.rc-view-tab{flex:1;padding:10px 12px;white-space:normal}.catalog-head{flex-wrap:wrap}.rc-room-heading{gap:6px;padding-left:10px;padding-right:10px}.rc-room-title{gap:7px}.rc-room-title img{width:32px;height:32px}.rc-room-title h3{font-size:16px}.rc-room-title span{font-size:9px}.rc-room-tools{gap:6px}.rc-room-full{display:none}.rc-room-close{padding:0 9px;font-size:11px}}
-</style></head><body class="entry-pending">
+</style><style id="rc-instant-room">.rc-room-panel.rc-prewarm:not([open]){display:flex!important;flex-direction:column;visibility:hidden;pointer-events:none;inset:0;z-index:-1;overflow:hidden}.rc-room-panel.rc-prewarm:not([open]) iframe{visibility:hidden}.rc-room-panel[open] iframe{visibility:visible}.rc-room-panel #rc-room-status{display:none!important}#surf-room-entry[aria-busy=true]{cursor:progress}.rc-room-feedback{display:block;font-size:12px;line-height:1.4;color:#142c31;margin:4px 0 0;max-width:280px}.rc-room-feedback[hidden]{display:none}</style></head><body class="entry-pending">
 <section class="club-entry" id="club-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
   <div class="entry-content entry-poster">
     <p class="entry-eyebrow">ROMPIENTE CLUB · URUGUAY</p>
@@ -711,35 +711,45 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 const catalog=document.getElementById('modelos'),panel=document.getElementById('surf-room'),host=document.getElementById('rc-room-host'),status=document.getElementById('rc-room-status');
 if(!catalog||!panel||!host||!status||typeof panel.showModal!=='function')return;
 const tabs=[...catalog.querySelectorAll('.rc-view-tab')],entry=document.getElementById('surf-room-entry'),closeButton=panel.querySelector('.rc-room-close');
-let frame=null,timer=0,mode='catalog',previousHash='#modelos';
+let frame=null,timer=0,mode='catalog',ready=false,wanted=false;
+const feedback=document.createElement('span');feedback.className='rc-room-feedback';feedback.setAttribute('role','status');feedback.hidden=true;entry.parentElement.after(feedback);
 const validTarget=id=>id==='modelos'||/^r\d{2}$/.test(id);
 const setHash=hash=>{if(location.hash!==hash)location.hash=hash};
 function setTabs(){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.rcView===mode)))}
-function openRoom(){
- if(mode==='room')return;
- mode='room';setTabs();document.documentElement.classList.add('rc-room-open');
- panel.showModal();status.hidden=false;status.textContent='Cargando la experiencia…';
+function setBusy(b){entry.setAttribute('aria-busy',String(b))}
+function cleanup(){clearTimeout(timer);host.replaceChildren();frame=null;ready=false;panel.classList.remove('rc-prewarm')}
+function unavailable(){const pending=wanted;wanted=false;setBusy(false);if(mode==='room')closeRoom('modelos',true,true);cleanup();if(pending){feedback.textContent='El visor no está disponible ahora. Podés seguir comprando o volver a intentar.';feedback.hidden=false;if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')}}
+function warm(){
+ if(frame)return;feedback.hidden=true;panel.classList.add('rc-prewarm');
  frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/?embed=1';
- const current=frame;frame.addEventListener('error',()=>{if(frame===current){status.hidden=false;status.textContent='No pudimos abrir el visor. Volvé al catálogo e intentá nuevamente.'}});
- host.replaceChildren(frame);clearTimeout(timer);timer=setTimeout(()=>{if(frame===current&&!status.hidden)status.textContent='El visor está demorando. Podés volver al catálogo o abrirlo por separado.'},12000);
+ const current=frame;frame.addEventListener('error',()=>{if(frame===current)unavailable()});host.replaceChildren(frame);
+ timer=setTimeout(()=>{if(frame===current&&!ready)unavailable()},25000);
 }
+function openRoom(){
+ if(mode==='room'||!ready||!wanted)return;
+ wanted=false;setBusy(false);mode='room';setTabs();document.documentElement.classList.add('rc-room-open');
+ panel.showModal();panel.classList.remove('rc-prewarm');setHash('#surf-room');
+}
+function requestRoom(){if(mode==='room')return;wanted=true;feedback.hidden=true;setBusy(!ready);warm();openRoom()}
 function closeRoom(id='modelos',focus=true,changeHash=true){
- if(mode!=='room')return;
- mode='catalog';clearTimeout(timer);if(panel.open)panel.close();host.replaceChildren();frame=null;status.hidden=true;
- document.documentElement.classList.remove('rc-room-open');setTabs();
+ wanted=false;setBusy(false);if(mode!=='room')return;
+ mode='catalog';if(panel.open)panel.close();cleanup();document.documentElement.classList.remove('rc-room-open');setTabs();
  if(changeHash)setHash('#'+id);
  if(focus)requestAnimationFrame(()=>{const target=document.getElementById(id);if(id==='modelos'){entry?.focus({preventScroll:true});catalog.scrollIntoView({block:'start'});}else if(target){target.scrollIntoView({block:'start'});const el=target.querySelector('h3')||target;el.setAttribute('tabindex','-1');el.focus({preventScroll:true});}});
 }
-entry?.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();previousHash=location.hash||'#modelos';setHash('#surf-room');openRoom()});
+entry.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();requestRoom()});
+entry.addEventListener('pointerenter',warm,{once:true});entry.addEventListener('focus',warm,{once:true});
 closeButton.addEventListener('click',()=>closeRoom());
-panel.addEventListener('cancel',e=>{e.preventDefault();closeRoom()});
-panel.addEventListener('close',()=>{if(mode==='room')closeRoom()});
-function route(){const h=location.hash;if(h==='#surf-room'){openRoom();return}if(mode==='room'){const id=h.slice(1).toLowerCase();closeRoom(validTarget(id)?id:'modelos',validTarget(id),false);}}
+panel.addEventListener('cancel',e=>{e.preventDefault();closeRoom()});panel.addEventListener('close',()=>{if(mode==='room')closeRoom()});
+function route(){const h=location.hash;if(h==='#surf-room'){requestRoom();return}if(mode==='room'){const id=h.slice(1).toLowerCase();closeRoom(validTarget(id)?id:'modelos',validTarget(id),false)}else if(wanted){wanted=false;setBusy(false)}}
 window.addEventListener('hashchange',route);
 window.addEventListener('message',e=>{if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow||!e.data||e.data.type!=='rompiente-room')return;
- if(e.data.action==='resize'||e.data.action==='ready'){status.hidden=true;clearTimeout(timer);}
- else if(e.data.action==='catalog'){const id=String(e.data.id||'modelos').toLowerCase();if(validTarget(id)&&document.getElementById(id))closeRoom(id);}
+ if(e.data.action==='ready'){ready=true;clearTimeout(timer);openRoom()}
+ else if(e.data.action==='unavailable')unavailable();
+ else if(e.data.action==='catalog'&&mode==='room'){const id=String(e.data.id||'modelos').toLowerCase();if(validTarget(id)&&document.getElementById(id))closeRoom(id)}
 });
+const connection=navigator.connection;const allowWarm=!connection?.saveData&&!/^(slow-2g|2g|3g)$/.test(connection?.effectiveType||'');
+if(allowWarm&&'IntersectionObserver'in window){const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){io.disconnect();const idle=window.requestIdleCallback||((f)=>setTimeout(f,250));idle(()=>{if(!document.hidden)warm()},{timeout:1800})}},{rootMargin:'500px'});io.observe(catalog)}
 route();
 })();
 </script></body>
