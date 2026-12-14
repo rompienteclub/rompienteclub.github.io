@@ -130,13 +130,13 @@
 <section class="drop-countdown" id="drop-countdown" aria-labelledby="drop-countdown-title" hidden>
   <div class="shell drop-countdown-inner">
     <h2 class="drop-countdown-title" id="drop-countdown-title">El drop llega en</h2>
-    <div class="drop-countdown-clock" role="timer" aria-live="off" aria-label="Tiempo restante hasta el lunes 14 de diciembre a las 18 horas de Uruguay">
+    <div class="drop-countdown-clock" role="timer" aria-live="off" aria-label="Tiempo restante hasta el martes 15 de diciembre a las 18 horas de Uruguay">
       <div class="drop-countdown-unit"><strong data-drop-unit="days">00</strong><span>Días</span></div>
       <div class="drop-countdown-unit"><strong data-drop-unit="hours">00</strong><span>Horas</span></div>
       <div class="drop-countdown-unit"><strong data-drop-unit="minutes">00</strong><span>Min</span></div>
       <div class="drop-countdown-unit"><strong data-drop-unit="seconds">00</strong><span>Seg</span></div>
     </div>
-    <p class="drop-countdown-date"><time datetime="2026-12-14T18:00:00-03:00">Lunes 14/12 · 18:00 h</time><br>Hora de Uruguay</p>
+    <p class="drop-countdown-date"><time datetime="2026-12-15T18:00:00-03:00">Martes 15/12 · 18:00 h</time><br>Hora de Uruguay</p>
   </div>
 </section>
 <main>
@@ -622,7 +622,7 @@
 (()=>{
   const root=document.getElementById('drop-countdown');
   if(!root)return;
-  const deadline=Date.parse('2026-12-14T18:00:00-03:00');
+  const deadline=Date.parse('2026-12-15T18:00:00-03:00');
   const fields=Object.fromEntries([...root.querySelectorAll('[data-drop-unit]')].map(el=>[el.dataset.dropUnit,el]));
   let timer;
   function update(){
