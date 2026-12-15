@@ -218,13 +218,13 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
       </div>
       <div class="rc-view-switch" role="group" aria-label="Elegí cómo ver la colección">
   <button class="rc-view-tab" type="button" data-rc-view="catalog" aria-pressed="true">Catálogo <small>Modelos y talles</small></button>
-  <a class="rc-view-tab" id="surf-room-entry" href="surf-room/" data-rc-view="room" aria-pressed="false">The Surf Room <small>Experiencia 360°</small></a>
+  <a class="rc-view-tab" id="surf-room-entry" href="surf-room/preview-v72.html" data-rc-view="room" aria-pressed="false">The Surf Room <small>Experiencia 360°</small></a>
 </div>
     </div>
 <dialog id="surf-room" class="rc-room-panel" aria-labelledby="rc-room-title">
   <div class="rc-room-heading">
     <div class="rc-room-title"><img src="assets/logo.png" alt="" width="38" height="38"><div><h3 id="rc-room-title">The Surf Room</h3><span>ROMPIENTE CLUB / DROP 01</span></div></div>
-    <div class="rc-room-tools"><a href="surf-room/" class="rc-room-full">Abrir por separado ↗</a><button class="rc-room-close" type="button" data-rc-view="catalog" autofocus>← Volver al catálogo</button></div>
+    <div class="rc-room-tools"><a href="surf-room/preview-v72.html" class="rc-room-full">Abrir por separado ↗</a><button class="rc-room-close" type="button" data-rc-view="catalog" autofocus>← Volver al catálogo</button></div>
   </div>
   <div id="rc-room-host"></div>
   <p id="rc-room-status" role="status">Cargando la experiencia…</p>
@@ -728,7 +728,7 @@ function cleanup(){clearTimeout(timer);host.replaceChildren();frame=null;ready=f
 function unavailable(){const pending=wanted||mode==='room';wanted=false;setBusy(false);if(mode==='room')closeRoom('modelos',true,true);cleanup();if(pending){feedback.textContent='El visor no está disponible ahora. Podés seguir comprando o volver a intentar.';feedback.hidden=false;if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')}}
 function warm(){
  if(frame)return;feedback.hidden=true;panel.classList.add('rc-prewarm');
- frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/?embed=1&v=72';
+ frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/preview-v72.html?embed=1&v=72';
  const current=frame;frame.addEventListener('error',()=>{if(frame===current)unavailable()});host.replaceChildren(frame);
  timer=setTimeout(()=>{if(frame===current&&!ready)unavailable()},25000);
 }
