@@ -710,18 +710,18 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 (()=>{'use strict';
 const catalog=document.getElementById('modelos'),panel=document.getElementById('surf-room'),host=document.getElementById('rc-room-host'),status=document.getElementById('rc-room-status');
 if(!catalog||!panel||!host||!status||typeof panel.showModal!=='function')return;
-const tabs=[...catalog.querySelectorAll('.rc-view-tab')],entry=document.getElementById('surf-room-entry'),closeButton=panel.querySelector('.rc-room-close');
+const tabs=[...catalog.querySelectorAll('.rc-view-tab')],entry=document.getElementById('surf-room-entry'),closeButton=panel.querySelector('.rc-room-close'),catalogTab=tabs.find(t=>t.dataset.rcView==='catalog');
 let frame=null,timer=0,mode='catalog',ready=false,wanted=false;
 const feedback=document.createElement('span');feedback.className='rc-room-feedback';feedback.setAttribute('role','status');feedback.hidden=true;entry.parentElement.after(feedback);
 const validTarget=id=>id==='modelos'||/^r\d{2}$/.test(id);
 const setHash=hash=>{if(location.hash!==hash)location.hash=hash};
 function setTabs(){tabs.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.rcView===mode)))}
-function setBusy(b){entry.setAttribute('aria-busy',String(b))}
+function setBusy(b){entry.setAttribute('aria-busy',String(b));entry.querySelector('small').textContent=b?'Preparando el visor…':'Experiencia 360°'}
 function cleanup(){clearTimeout(timer);host.replaceChildren();frame=null;ready=false;panel.classList.remove('rc-prewarm')}
-function unavailable(){const pending=wanted;wanted=false;setBusy(false);if(mode==='room')closeRoom('modelos',true,true);cleanup();if(pending){feedback.textContent='El visor no está disponible ahora. Podés seguir comprando o volver a intentar.';feedback.hidden=false;if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')}}
+function unavailable(){const pending=wanted||mode==='room';wanted=false;setBusy(false);if(mode==='room')closeRoom('modelos',true,true);cleanup();if(pending){feedback.textContent='El visor no está disponible ahora. Podés seguir comprando o volver a intentar.';feedback.hidden=false;if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')}}
 function warm(){
  if(frame)return;feedback.hidden=true;panel.classList.add('rc-prewarm');
- frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/?embed=1';
+ frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/?embed=1&v=72';
  const current=frame;frame.addEventListener('error',()=>{if(frame===current)unavailable()});host.replaceChildren(frame);
  timer=setTimeout(()=>{if(frame===current&&!ready)unavailable()},25000);
 }
@@ -739,6 +739,8 @@ function closeRoom(id='modelos',focus=true,changeHash=true){
 }
 entry.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();requestRoom()});
 entry.addEventListener('pointerenter',warm,{once:true});entry.addEventListener('focus',warm,{once:true});
+catalogTab?.addEventListener('click',()=>{if(mode==='room'){closeRoom();return}wanted=false;setBusy(false);feedback.hidden=true;if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')});
+document.addEventListener('click',e=>{if(mode!=='catalog'||!wanted||entry.contains(e.target))return;const actionable=e.target.closest('a,button,input,select,textarea,[role=button]');if(actionable){wanted=false;setBusy(false);if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')}},true);
 closeButton.addEventListener('click',()=>closeRoom());
 panel.addEventListener('cancel',e=>{e.preventDefault();closeRoom()});panel.addEventListener('close',()=>{if(mode==='room')closeRoom()});
 function route(){const h=location.hash;if(h==='#surf-room'){requestRoom();return}if(mode==='room'){const id=h.slice(1).toLowerCase();closeRoom(validTarget(id)?id:'modelos',validTarget(id),false)}else if(wanted){wanted=false;setBusy(false)}}
