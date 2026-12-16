@@ -30,7 +30,7 @@ test('zero quantities are valid and header order can change', () => {
   assert.deepEqual(stock.get('R01'), {'32':0,'34':0,'36':0,'38':0});
 });
 
-test('a stock drop clamps a saved cart and recalculates discount, deposit and balance', () => {
+test('a stock drop clamps a saved cart and recalculates the discounted total', () => {
   const products = [
     {code:'R01',name:'Tidal Blue',price:1800,stock:{'32':2,'34':1}},
     {code:'R23',name:'Static Black',price:1800,stock:{'34':1}},
@@ -47,8 +47,6 @@ test('a stock drop clamps a saved cart and recalculates discount, deposit and ba
   assert.equal(order.quantity('R01','34'),0);
   assert.equal(order.quantity('R23','34'),1);
   assert.equal(order.total,3600);
-  assert.equal(order.deposit,1800);
-  assert.equal(order.balance,1800);
   assert.equal(order.change('R01','34',1),false);
   assert.equal(reconcileOrderStock(order,update),false);
   reconcileOrderStock(order,new Map([['R01',{'32':2,'34':1}]]));

@@ -104,11 +104,11 @@ function startInventory() {
           }
           const units = Object.values(stock).reduce((a, b) => a + b, 0);
           card.classList.toggle('is-sold-out', units === 0);
-          const label = units === 0 ? 'Agotado' : units === 1 ? 'Último cupo en preventa' : `${units} cupos en preventa`;
+          const label = units === 0 ? 'Agotado' : units === 1 ? 'Última unidad disponible' : `${units} unidades disponibles`;
           card.dataset.stockLabel = label;
           card.querySelector('.stock').textContent = label;
-          const badge = card.querySelector('.presale-badge');
-          if (badge) badge.textContent = units === 0 ? 'Agotado' : 'En preventa · Seña 50%';
+          const badge = card.querySelector('.availability-badge');
+          if (badge) badge.textContent = units === 0 ? 'Agotado' : 'Disponible para entrega';
         }
         lastSnapshot = snapshot;
         // Always notify on first successful read; listeners keep selections and totals in sync.

@@ -1,5 +1,5 @@
 import {whatsappUrl, cleanText, track} from './compras-core.mjs?v=20261204-fit';
-import {initialInventory, reconcileOrderStock} from './inventario.mjs?v=20261208-drive';
+import {initialInventory, reconcileOrderStock} from './inventario.mjs?v=20261216-entrega';
 const money = (value) => `$ ${new Intl.NumberFormat('es-UY').format(value)}`;
 
 // Stock and prices always come from the current catalog, never saved browser data.
@@ -36,15 +36,13 @@ export class Order {
   unitPrice(product) { return this.hasBundle ? 1600 : product.price; }
   get subtotal() { return this.lines.reduce((sum, item) => sum + item.quantity * item.product.price, 0); }
   get total() { return this.lines.reduce((sum, item) => sum + item.quantity * this.unitPrice(item.product), 0); }
-  get deposit() { return Math.round(this.total / 2); }
-  get balance() { return this.total - this.deposit; }
   get savings() { return this.subtotal - this.total; }
   save() { return Array.from(this.items.values()); }
   message() {
-    return ['Hola, quiero reservar este pedido en preventa de Rompiente Club:', '',
+    return ['Hola, quiero hacer este pedido de Rompiente Club:', '',
       ...this.lines.map(({ product, size, quantity }) => `${quantity} × ${product.code} ${product.name} · talle ${size} · ${money(this.unitPrice(product))} c/u · ${money(this.unitPrice(product) * quantity)}`),
       ...(this.hasBundle ? ['', 'Precio por cantidad: todas las prendas a $ 1.600 c/u.'] : []),
-      '', `Total de prendas: ${money(this.total)} UYU.`, `Seña para reservar (50%): ${money(this.deposit)} UYU.`, `Saldo al estar listo para entregar (50%): ${money(this.balance)} UYU.`, 'Envío no incluido. ¿Me confirman cupo y datos para pagar la seña?'].join('\n');
+      '', `Total de prendas: ${money(this.total)} UYU.`, 'Envío no incluido. ¿Me confirman disponibilidad y coordinamos el pago y la entrega?'].join('\n');
   }
 }
 
@@ -92,7 +90,7 @@ function setupOrder() {
     if (!order.units) { event.preventDefault(); return; }
     if (delivery.value === 'Envío' && !zone.value.trim()) { event.preventDefault(); zone.setCustomValidity('Indicá tu localidad o barrio para coordinar el envío.'); zone.reportValidity();zone.focus();return; }
     if(!reference) reference='RC-' + Date.now().toString(36).toUpperCase() + '-' + crypto.getRandomValues(new Uint16Array(1))[0].toString(36).toUpperCase();
-    document.getElementById('order-reference').textContent='Selección ' + reference + ' preparada. Enviá el mensaje por WhatsApp; la reserva queda confirmada al verificar el cupo y recibir la seña del 50%.';
+    document.getElementById('order-reference').textContent='Selección ' + reference + ' preparada. Enviá el mensaje por WhatsApp; te confirmamos el stock y coordinamos el pago y la entrega.';
     updateMessage(); track('whatsapp_intent',{units:order.units,payment:payment.value,delivery:delivery.value});
   });
   zone.addEventListener('input',()=>zone.setCustomValidity(''));
@@ -147,8 +145,6 @@ function setupOrder() {
     document.querySelector('.order-bar-count').textContent = count;
     document.querySelector('.order-bar-total').textContent = money(order.total) + (order.hasBundle ? ' · Ahorrás ' + money(order.savings) : '');
     document.getElementById('order-total').textContent = `${money(order.total)} UYU`;
-    document.getElementById('order-deposit').textContent = `${money(order.deposit)} UYU`;
-    document.getElementById('order-balance').textContent = `${money(order.balance)} UYU`;
     drawer.querySelector('.order-promo').textContent = order.hasBundle
       ? `Precio por cantidad aplicado: todos a $ 1.600. Ahorrás ${money(order.savings)}.`
       : `Sumá ${3 - order.units} ${3 - order.units === 1 ? 'Boardshort más' : 'Boardshorts más'} y todos quedan a $ 1.600 cada uno.`;

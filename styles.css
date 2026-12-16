@@ -547,13 +547,8 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card { scroll-margin-top: 12rem; }
 @media(max-width:38rem){.catalog-tools { gap:.5rem;padding:.6rem .3rem; } .filter-results { flex-basis:100%; } .photo-stage { height:40dvh; } }
 
-/* Preventa: condiciones visibles sin alterar el catálogo ni el juego. */
-.presale-badge{align-self:flex-start;margin:0 0 .75rem;padding:.3rem .55rem;background:var(--orange,#ff8648);color:#092638;font-size:.875rem;font-weight:800;line-height:1.4;display:inline-block}
-.presale-payment{margin:.75rem 0;padding:1rem;background:#092638;color:#fffaf0;border-radius:2px}
-.presale-payment>div{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;font-size:1rem;line-height:1.5}
-.presale-payment>div+div{margin-top:.6rem;padding-top:.6rem;border-top:1px solid #ffffff40}
-.presale-payment strong{white-space:nowrap}
-@media(max-width:380px){.presale-payment>div{flex-wrap:wrap;gap:.2rem}}
+/* Availability badge on product cards. */
+.availability-badge{align-self:flex-start;margin:0 0 .75rem;padding:.3rem .55rem;background:var(--orange,#ff8648);color:#092638;font-size:.875rem;font-weight:800;line-height:1.4;display:inline-block}
 
 .launch-stamp{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.25rem .7rem;width:fit-content;max-width:100%;margin:0 0 1.6rem auto;padding:.55rem .85rem;background:var(--orange);color:var(--navy);border:0;transform:none;pointer-events:none}
 .launch-stamp span{font-size:.875rem;font-weight:700;line-height:1.2}
@@ -561,9 +556,9 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .hero-sticker-extra{top:auto;bottom:3%;right:1%;}
 .size-reference-note{font-size:.875rem;line-height:1.5;margin-top:.75rem;color:var(--muted);}
 .hero .purchase-facts{max-width:none;font-weight:700}
-@media(prefers-reduced-motion:no-preference){.hero .wave{animation:presale-swell 6s ease-in-out infinite alternate}.entry-surfer{animation:presale-bob 4s ease-in-out infinite alternate}}
-@keyframes presale-swell{from{transform:translateX(-2%) rotate(-2deg)}to{transform:translateX(2%) rotate(2deg)}}
-@keyframes presale-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
+@media(prefers-reduced-motion:no-preference){.hero .wave{animation:launch-swell 6s ease-in-out infinite alternate}.entry-surfer{animation:launch-bob 4s ease-in-out infinite alternate}}
+@keyframes launch-swell{from{transform:translateX(-2%) rotate(-2deg)}to{transform:translateX(2%) rotate(2deg)}}
+@keyframes launch-bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
 
 /* Launch entry: horizontal on desktop, vertical on phones; no frame or grid lines. */
 .club-entry{background:var(--navy);align-items:center;padding:clamp(1rem,3vw,3rem);}
@@ -655,7 +650,7 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .campaign-play { position:static; min-height:44px; padding:.55rem .8rem; border:1px solid var(--navy); color:var(--navy); background:transparent; font:700 .8rem/1.2 var(--body); cursor:pointer; }
 .campaign-actions { position:relative; padding-right:5.5rem; align-self:start; }
 .campaign-hero .campaign-cta { width:fit-content; margin:0; box-shadow:none; font:900 1.4rem/1 var(--display); min-height:50px; }
-.campaign-reserve { font-size:.85rem; line-height:1.5; margin-top:1rem; max-width:32ch; }
+.campaign-availability { font-size:.85rem; line-height:1.5; margin-top:1rem; max-width:32ch; }
 .campaign-hero .hero-size-link { display:inline-flex; margin-top:1rem; font-size:.95rem; }
 .campaign-surfer { position:absolute; right:0; bottom:0; width:4.5rem; border:0; padding:0; background:none; cursor:pointer; transform:rotate(-5deg); }
 .campaign-surfer img { display:block; width:100%; height:auto; }
@@ -673,7 +668,7 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card .direct-order { display:none; }
 .card-actions { justify-content:center; border-top:0; margin-top:.15rem; }
 .card-actions .product-link { text-decoration:underline; text-underline-offset:.2em; font-weight:600; }
-.card .presale-badge { background:none; padding:0; color:var(--muted); font-size:.75rem; }
+.card .availability-badge { background:none; padding:0; color:var(--muted); font-size:.75rem; }
 .photo-secondary { display:flex; flex-wrap:wrap; gap:.5rem 1rem; border-top:1px solid var(--line); padding-top:.5rem; }
 .photo-secondary [aria-pressed="true"] { color:#a43d14; }
 
@@ -712,7 +707,7 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 }
 
 /* The photo stamp is the only visible sold-out label. */
-.card.is-sold-out .presale-badge {
+.card.is-sold-out .availability-badge {
   display: none;
 }
 .card.is-sold-out .stock {

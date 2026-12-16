@@ -1,5 +1,5 @@
 import {compareFit,productUrl,track} from './compras-core.mjs?v=20261204-fit';
-import {initialInventory} from './inventario.mjs?v=20261208-drive';
+import {initialInventory} from './inventario.mjs?v=20261216-entrega';
 await initialInventory;
 const cards = [...document.querySelectorAll('.card')];
 const viewer = document.getElementById('photo-viewer');
@@ -49,7 +49,7 @@ function renderPhotoShop() {
   add.addEventListener('click',()=>{ document.dispatchEvent(new CustomEvent('rompiente:add',{detail:{code:current.dataset.code,size}})); });
   const guide=document.createElement('button');guide.type='button';guide.className='text-button';guide.textContent='Medidas y ayuda con el talle';guide.addEventListener('click',()=>{viewer.close();current.querySelector('.size-guide-link').click();});
   const shareButton=document.createElement('button');shareButton.type='button';shareButton.className='text-button';shareButton.textContent='Compartir este modelo';shareButton.addEventListener('click',()=>share(current));
-  const note=document.createElement('p');note.textContent='En preventa: reservá con el 50% y pagá el resto cuando esté listo para entregar. Guía general de talles: consultanos si necesitás medidas exactas.';
+  const note=document.createElement('p');note.textContent='Guía general de talles. Consultanos si necesitás medidas exactas.';
   const measure=document.createElement('p');const selected=current.querySelector('.sz .chip[aria-pressed="true"]')?.dataset.s;measure.textContent=selected?'Talle '+selected+' seleccionado. Verificá las medidas en la guía.':'Elegí tu talle para sumarlo sin salir de la foto.';
   const favorite=document.createElement('button');favorite.type='button';favorite.className='text-button favorite-button';favorite.setAttribute('aria-pressed',String(favorites.has(current.dataset.code)));favorite.textContent=favorites.has(current.dataset.code)?'♥ Guardado':'♡ Guardar';favorite.addEventListener('click',()=>toggleFavorite(current));
   const secondary=document.createElement('div');secondary.className='photo-secondary';secondary.append(favorite,shareButton);
@@ -62,7 +62,7 @@ helper.addEventListener('submit',event=>{
   const rec=compareFit(document.getElementById('waist-measure').value,document.getElementById('measure-type').value,document.getElementById('fit-preference').value);
   const target=document.getElementById('size-result');
   if(!rec){target.textContent='Ingresá una medida válida en centímetros.';return;}
-  if(rec.outside){target.textContent='Esa medida queda fuera de la guía general. Consultanos antes de reservar para revisar el modelo y su calce.';return;}
+  if(rec.outside){target.textContent='Esa medida queda fuera de la guía general. Consultanos antes de comprar para revisar el modelo y su calce.';return;}
   const describe=s=>'talle '+s.size+': '+String(s.waist).replace('.',',')+' cm de cintura en plano ('+String(s.waist*2).replace('.',',')+' cm de contorno) y '+s.length+' cm de largo lateral';
   target.textContent='La medida más cercana es el '+describe(rec.best)+'. '+(rec.larger?'Para comparar una opción más suelta, mirá también el '+describe(rec.larger)+'. ':rec.noLarger?'No tenemos una opción mayor en esta guía. ':rec.alternate?'Compará también el talle '+rec.alternate.size+'. ':'')+'Medí el largo desde la cintura por el lateral y comparalo con tu prenda. Puede haber variaciones de 1–3 cm; confirmá las medidas del modelo si estás entre talles.';
 });
