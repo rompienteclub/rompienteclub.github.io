@@ -634,7 +634,7 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 
 /* A dedicated editorial section for the two real reels, without cropping. */
 .campaign-hero { position:relative; isolation:isolate; padding:clamp(2.5rem,6vw,5rem) 0; background:var(--navy); }
-.campaign-hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("reel-banco-instagram.jpg") center 72% / cover no-repeat; opacity:.65; }
+.campaign-hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("assets/produccion-playa/grupo-en-los-medanos.webp") center 72% / cover no-repeat; opacity:.65; }
 .campaign-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#092638fa 0%,#092638ef 35%,#0926388c 72%,#09263875 100%); }
 .campaign-layout { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:1.8rem; width:min(100% - 1.5rem,84rem); padding:0; margin-inline:auto; }
 .campaign-copy { min-width:0; }
