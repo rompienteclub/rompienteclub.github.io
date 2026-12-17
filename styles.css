@@ -339,6 +339,28 @@ html:has(dialog[open]) { overflow: hidden; }
   .production-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 
+/* View the original image without cropping or scaling past its intrinsic size. */
+.production-viewer { width:min(97vw,100rem); height:min(96dvh,68rem); max-width:none; max-height:none; margin:auto; padding:clamp(.65rem,2vw,1.25rem); border:1px solid #f6efdf55; background:var(--navy); color:var(--cream); overflow:hidden; }
+.production-viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:clamp(.5rem,1.5vw,1rem); }
+.production-viewer::backdrop { background:#061923e8; }
+.production-viewer-header,.production-viewer-footer { display:flex; align-items:center; gap:.5rem; }
+.production-viewer-header { justify-content:space-between; }
+.production-viewer-header h2 { font:900 clamp(1.4rem,4vw,2.3rem)/.95 var(--display); text-transform:uppercase; }
+.production-viewer-photo { position:relative; min-width:0; min-height:0; overflow:hidden; }
+.production-viewer-photo img { position:absolute; inset:0; display:block; width:auto; height:auto; max-width:100%; max-height:100%; margin:auto; object-fit:contain; }
+.production-viewer button,.production-viewer-original { display:inline-grid; place-items:center; min-height:44px; padding:.25rem .6rem; color:inherit; }
+.production-viewer button { min-width:44px; border:1px solid #f6efdf99; background:transparent; cursor:pointer; }
+.production-viewer button:hover { background:var(--cream); color:var(--navy); }
+.production-viewer-prev,.production-viewer-next { font-size:1.5rem; line-height:1; }
+.production-viewer-count { min-width:2.4rem; text-align:center; font-variant-numeric:tabular-nums; }
+.production-viewer-original { margin-inline-start:auto; text-underline-offset:.25em; }
+.production-viewer :focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
+@media (max-width:700px) and (orientation:portrait) {
+  .production-viewer { height:max-content; }
+  .production-viewer[open] { grid-template-rows:auto auto auto; }
+  .production-viewer-photo { aspect-ratio:3/2; }
+}
+
 .lookbook { border-bottom: 1px solid var(--line); overflow: hidden; scroll-margin-top: 1rem; }
 .lookbook-layout { display: grid; gap: 2.5rem; padding-block: clamp(2.75rem, 7vw, 5rem); align-items: center; }
 .lookbook-copy { position: relative; }
