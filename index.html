@@ -12,13 +12,13 @@
 <meta property="og:title" content="Rompiente Club · Boardshorts largos en Uruguay">
 <meta property="og:description" content="Surf de los 2000. Encontrá tu modelo y talle en el catálogo y coordiná la entrega por WhatsApp.">
 <meta property="og:url" content="https://rompienteclub.github.io/">
-<meta property="og:image" content="https://rompienteclub.github.io/assets/r01.jpg">
+<meta property="og:image" content="https://rompienteclub.github.io/assets/r01-foto-patio.webp?v=20261217-portadas">
 <meta property="og:image:alt" content="Boardshort largo Tidal Blue de Rompiente Club">
-<link rel="stylesheet" href="styles.css?v=20261216-entrega"><link rel="stylesheet" href="surf-game.css?v=2">
+<link rel="stylesheet" href="styles.css?v=20261216-entrega"><link rel="stylesheet" href="catalogo-fotos-v73.css?v=20261217-portadas"><link rel="stylesheet" href="surf-game.css?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rompiente Club · Boardshorts largos en Uruguay">
 <meta name="twitter:description" content="Surf de los 2000. Encontrá tu modelo y talle en el catálogo y coordiná la entrega por WhatsApp.">
-<meta name="twitter:image" content="https://rompienteclub.github.io/assets/r01.jpg">
+<meta name="twitter:image" content="https://rompienteclub.github.io/assets/r01-foto-patio.webp?v=20261217-portadas">
 <meta name="twitter:image:alt" content="Boardshort largo Tidal Blue de Rompiente Club">
 <script type="application/ld+json">
 {
@@ -119,24 +119,38 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 </section>
 <div id="storefront" inert>
 <a class="skip-link" href="#modelos">Ir al catálogo</a>
-<header class="site-header">
+<header class="site-header shop-header">
+  <div class="shop-announcement"><a href="#modelos">3 o más boardshorts a $1.600 c/u</a></div>
   <div class="shell header-inner">
-    <a class="logo" href="#" aria-label="Rompiente Club, inicio">
-      <img src="assets/logo.png" alt="" width="48" height="48">
-      <span>Rompiente Club</span>
-    </a>
-    <nav aria-label="Principal">
-      <a href="#modelos">Modelos</a>
-      <a href="#como-comprar">Cómo comprar</a>
-      <a href="#talles">Encontrá tu talle</a>
-      <a href="https://instagram.com/rompienteclub" target="_blank" rel="noopener">Instagram</a>
+    <button type="button" class="shop-menu-toggle shop-icon" aria-controls="shop-menu" aria-label="Abrir menú"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h13"/></svg><span>Menú</span></button>
+    <a class="logo" href="#" aria-label="Rompiente Club, inicio"><img src="assets/logo.png" alt="" width="48" height="48"><span>Rompiente Club</span></a>
+    <nav class="shop-nav" aria-label="Principal">
+      <a href="#modelos">Boardshorts</a>
+      <a href="#surf-room">Surf Room 360°</a>
+      <a href="#talles">Guía de talles</a>
+      <a href="#como-comprar">Contacto</a>
     </nav>
     <div class="header-actions">
+      <button type="button" class="shop-search-toggle shop-icon" aria-controls="shop-menu" aria-label="Buscar modelos"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 5 5"/></svg></button>
       <button id="snd" class="sound-toggle" type="button" hidden aria-pressed="false" aria-label="Activar música"><span aria-hidden="true">♫</span><span class="sound-label">Música</span></button>
-      <button class="order-open" type="button" hidden aria-haspopup="dialog" aria-controls="order-drawer">Mi pedido <span class="order-count">0</span></button>
+      <button class="order-open shop-bag" type="button" hidden aria-haspopup="dialog" aria-controls="order-drawer" aria-label="Mi pedido"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16l1 14H3z"/><path d="M8 8V5a4 4 0 0 1 8 0v3"/></svg><span class="order-count">0</span></button>
     </div>
   </div>
 </header>
+<dialog id="shop-menu" class="shop-menu" aria-labelledby="shop-menu-title">
+  <div class="shop-menu-head"><h2 id="shop-menu-title">Rompiente Club</h2><button class="shop-menu-close shop-icon" type="button" aria-label="Cerrar menú">×</button></div>
+  <label class="shop-menu-search" for="shop-query">Buscar en la colección</label>
+  <div class="shop-menu-field"><input id="shop-query" type="search" placeholder="Nombre, marca o color" autocomplete="off"><button class="shop-clear" type="button" hidden aria-label="Borrar búsqueda">×</button></div>
+  <ul id="shop-search-results" class="shop-search-results" hidden></ul>
+  <nav aria-label="Menú de la tienda" class="shop-menu-links">
+    <a href="#modelos">Todos los boardshorts <span>↗</span></a>
+    <a href="#surf-room">Surf Room 360° <span>↗</span></a>
+    <a href="#talles">Guía de talles <span>↗</span></a>
+    <a href="#como-comprar">Cómo comprar <span>↗</span></a>
+    <a href="https://instagram.com/rompienteclub" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+  </nav>
+  <div class="shop-menu-footer"><a href="https://wa.me/59895300711" target="_blank" rel="noopener">WhatsApp · 095 300 711</a></div>
+</dialog>
 <main>
 <section class="launch-campaign" aria-label="Campaña de verano de Rompiente Club" aria-roledescription="carrusel">
 <div class="launch-stage">
@@ -191,8 +205,8 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 <section class="shell catalog" id="modelos" aria-labelledby="catalog-title">
     <div class="catalog-head">
       <div class="catalog-title-group">
-        <h2 id="catalog-title">Boardshorts largos</h2>
-        <img class="catalog-sticker" src="assets/sticker-ola-shaka.png" alt="" width="350" height="320" loading="lazy">
+        <p class="shop-collection-label">Colección · Verano 26/27</p><h2 id="catalog-title">Boardshorts</h2>
+        
       </div>
       <div class="rc-view-switch" role="group" aria-label="Elegí cómo ver la colección">
   <button class="rc-view-tab" type="button" data-rc-view="catalog" aria-pressed="true">Catálogo <small>Modelos y talles</small></button>
@@ -217,11 +231,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 <p class="filter-results" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"></p></div><p id="catalog-empty" hidden>No encontramos modelos con esos filtros. Probá otro talle o seleccioná «Todos».</p>
     <div class="quantity-offer"><strong>3 o más, todos a $1.600.</strong><p>Con 1 o 2 prendas, $1.800 cada una. Combiná modelos y talles en tu pedido.</p></div>
     <div class="grid">
-      <article class="card" id="r01" data-color="Azules" data-code="R01" data-name="Tidal Blue" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r01-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r01.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Tidal Blue" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r01-foto-patio.webp" alt="Boardshort Tidal Blue" loading="lazy" width="576" height="481" style="--photo-width:91.24%;--photo-center-x:-44.44%;--photo-center-y:-54.58%"></button>
+      <article class="card" id="r01" data-color="Azules" data-code="R01" data-name="Tidal Blue" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r01_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r01_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r01_03_lateral.jpg&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r01_04_frente_alt.jpg&quot;,&quot;label&quot;:&quot;Otra pose&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Tidal Blue" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r01-foto-patio.webp?v=20261217-portadas" alt="Boardshort Tidal Blue" loading="lazy" width="1372" height="1146" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R01</span><h3>Tidal Blue</h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R01</span><h3><button class="product-title-link" type="button">Tidal Blue</button></h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Tidal Blue">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -233,11 +247,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r04" data-color="Oscuros" data-code="R04" data-name="Night Grid" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r04-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r04.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Night Grid" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r04-foto-patio.webp" alt="Boardshort Night Grid" loading="lazy" width="576" height="480" style="--photo-width:100.52%;--photo-center-x:-47.92%;--photo-center-y:-51.46%"></button>
+      <article class="card" id="r04" data-color="Oscuros" data-code="R04" data-name="Night Grid" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r04_01_frente.webp&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r04_02_espalda.webp&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r04_03_lateral.webp&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r04_04_frente_alt.webp&quot;,&quot;label&quot;:&quot;Otra pose&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Night Grid" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r04-foto-patio.webp?v=20261217-portadas" alt="Boardshort Night Grid" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R04</span><h3>Night Grid</h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R04</span><h3><button class="product-title-link" type="button">Night Grid</button></h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Night Grid">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -249,11 +263,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r05" data-color="Cálidos" data-code="R05" data-name="Sunset Heat" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r05-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r05-real.jpg&quot;,&quot;label&quot;:&quot;Otra foto&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r05.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Sunset Heat" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r05-foto-patio.webp" alt="Boardshort Sunset Heat" loading="lazy" width="576" height="480" style="--photo-width:112.28%;--photo-center-x:-47.74%;--photo-center-y:-50.21%"></button>
+      <article class="card" id="r05" data-color="Cálidos" data-code="R05" data-name="Sunset Heat" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r05_01_frente.webp&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r05_02_espalda.webp&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r05_03_lateral.webp&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Sunset Heat" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r05-foto-patio.webp?v=20261217-portadas" alt="Boardshort Sunset Heat" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R05</span><h3>Sunset Heat</h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R05</span><h3><button class="product-title-link" type="button">Sunset Heat</button></h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Sunset Heat">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -265,11 +279,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r06" data-color="Oscuros" data-code="R06" data-name="After Dark" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r06-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r06-frente-real.jpg&quot;,&quot;label&quot;:&quot;Otra foto&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r06.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true},{&quot;src&quot;:&quot;assets/r06-real.jpg&quot;,&quot;label&quot;:&quot;Piscina&quot;}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de After Dark" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r06-foto-patio.webp" alt="Boardshort After Dark" loading="lazy" width="576" height="479" style="--photo-width:100.73%;--photo-center-x:-48.44%;--photo-center-y:-56.46%"></button>
+      <article class="card" id="r06" data-color="Oscuros" data-code="R06" data-name="After Dark" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r06_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r06_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r06_03_lateral.jpg&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r06_04_detalle.jpg&quot;,&quot;label&quot;:&quot;Detalle&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto After Dark" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r06-foto-patio.webp?v=20261217-portadas" alt="Boardshort After Dark" loading="lazy" width="1376" height="1143" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R06</span><h3>After Dark</h3><p class="brand">Red Bull / Alpinestars</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R06</span><h3><button class="product-title-link" type="button">After Dark</button></h3><p class="brand">Red Bull / Alpinestars</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de After Dark">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -281,11 +295,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r08" data-color="Oscuros" data-code="R08" data-name="Green Voltage" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r08-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r08-real.jpg&quot;,&quot;label&quot;:&quot;Otra foto&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r08-v3.png&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Green Voltage" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r08-foto-patio.webp" alt="Boardshort Green Voltage" loading="lazy" width="576" height="480" style="--photo-width:89.72%;--photo-center-x:-47.92%;--photo-center-y:-50.42%"></button>
+      <article class="card" id="r08" data-color="Oscuros" data-code="R08" data-name="Green Voltage" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r08_01_frente.webp&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r08_02_espalda.webp&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r08_03_lateral_1.webp&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r08_04_lateral_2.webp&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Green Voltage" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r08-foto-patio.webp?v=20261217-portadas" alt="Boardshort Green Voltage" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R08</span><h3>Green Voltage</h3><p class="brand">Monster</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R08</span><h3><button class="product-title-link" type="button">Green Voltage</button></h3><p class="brand">Monster</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Green Voltage">
             <button class="chip" data-s="32" data-q="1" aria-pressed="false">32</button>
@@ -297,11 +311,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r09" data-color="Azules" data-code="R09" data-name="Blue Rush" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r09-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r09-real.jpg&quot;,&quot;label&quot;:&quot;Otra foto&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r09.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Blue Rush" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r09-foto-patio.webp" alt="Boardshort Blue Rush" loading="lazy" width="576" height="480" style="--photo-width:86.88%;--photo-center-x:-47.57%;--photo-center-y:-50.21%"></button>
+      <article class="card" id="r09" data-color="Azules" data-code="R09" data-name="Blue Rush" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r09_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r09_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r09_03_lateral.jpg&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Blue Rush" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r09-foto-patio.webp?v=20261217-portadas" alt="Boardshort Blue Rush" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R09</span><h3>Blue Rush</h3><p class="brand">Red Bull / Alpinestars</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R09</span><h3><button class="product-title-link" type="button">Blue Rush</button></h3><p class="brand">Red Bull / Alpinestars</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Blue Rush">
             <button class="chip" data-s="32" data-q="1" aria-pressed="false">32</button>
@@ -313,11 +327,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r11" data-color="Multicolor" data-code="R11" data-name="Color Break" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r11-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r11.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Color Break" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r11-foto-patio.webp" alt="Boardshort Color Break" loading="lazy" width="576" height="478" style="--photo-width:98.61%;--photo-center-x:-48.09%;--photo-center-y:-54.58%"></button>
+      <article class="card" id="r11" data-color="Multicolor" data-code="R11" data-name="Color Break" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r11_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r11_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r11_03_lateral.jpg&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Color Break" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r11-foto-patio.webp?v=20261217-portadas" alt="Boardshort Color Break" loading="lazy" width="1377" height="1142" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R11</span><h3>Color Break</h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R11</span><h3><button class="product-title-link" type="button">Color Break</button></h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Color Break">
             <button class="chip" data-s="32" data-q="1" aria-pressed="false">32</button>
@@ -329,11 +343,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r15" data-color="Cálidos" data-code="R15" data-name="Solar Pulse" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r15-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r15.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Solar Pulse" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r15-foto-patio.webp" alt="Boardshort Solar Pulse" loading="lazy" width="576" height="482" style="--photo-width:127.47%;--photo-center-x:-46.35%;--photo-center-y:-67.92%"></button>
+      <article class="card" id="r15" data-color="Cálidos" data-code="R15" data-name="Solar Pulse" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r15_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r15_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r15_03_lateral_1.jpg&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r15_04_lateral_2.jpg&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Solar Pulse" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r15-foto-patio.webp?v=20261217-portadas" alt="Boardshort Solar Pulse" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R15</span><h3>Solar Pulse</h3><p class="brand">Fox</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R15</span><h3><button class="product-title-link" type="button">Solar Pulse</button></h3><p class="brand">Fox</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Solar Pulse">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -345,11 +359,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card is-sold-out" id="r17" data-color="Azules" data-code="R17" data-name="Blue Tide" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r17-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r17-real.jpg&quot;,&quot;label&quot;:&quot;Otra foto&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r17.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Blue Tide" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r17-foto-patio.webp" alt="Boardshort Blue Tide" loading="lazy" width="576" height="481" style="--photo-width:112.14%;--photo-center-x:-46.18%;--photo-center-y:-64.17%"></button>
+      <article class="card is-sold-out" id="r17" data-color="Azules" data-code="R17" data-name="Blue Tide" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r17_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r17_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r17_03_lateral_1.jpg&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r17_04_lateral_2.jpg&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Blue Tide" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r17-foto-patio.webp?v=20261217-portadas" alt="Boardshort Blue Tide" loading="lazy" width="1372" height="1146" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Agotado</p>
-          <div class="meta"><div><span class="code">R17</span><h3>Blue Tide</h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R17</span><h3><button class="product-title-link" type="button">Blue Tide</button></h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Blue Tide">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -361,11 +375,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r18" data-color="Azules" data-code="R18" data-name="Deep Swell" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r18-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r18.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Deep Swell" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r18-foto-patio.webp" alt="Boardshort Deep Swell" loading="lazy" width="576" height="480" style="--photo-width:106.67%;--photo-center-x:-46.53%;--photo-center-y:-48.33%"></button>
+      <article class="card" id="r18" data-color="Azules" data-code="R18" data-name="Deep Swell" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r18_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r18_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r18_03_lateral_1.jpg&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r18_04_lateral_2.jpg&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Deep Swell" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r18-foto-patio.webp?v=20261217-portadas" alt="Boardshort Deep Swell" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R18</span><h3>Deep Swell</h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R18</span><h3><button class="product-title-link" type="button">Deep Swell</button></h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Deep Swell">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -377,11 +391,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r19" data-color="Oscuros" data-code="R19" data-name="Black Coast" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r19-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r19-real.jpg&quot;,&quot;label&quot;:&quot;Otra foto&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r19-v2.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true},{&quot;src&quot;:&quot;assets/r19-piscina.jpg&quot;,&quot;label&quot;:&quot;Piscina&quot;}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Black Coast" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r19-foto-patio.webp" alt="Boardshort Black Coast" loading="lazy" width="564" height="480" style="--photo-width:98.95%;--photo-center-x:-43.23%;--photo-center-y:-50.42%"></button>
+      <article class="card" id="r19" data-color="Oscuros" data-code="R19" data-name="Black Coast" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r19_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r19_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r19_03_lateral_1.jpg&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r19_04_lateral_2.jpg&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Black Coast" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r19-foto-patio.webp?v=20261217-portadas" alt="Boardshort Black Coast" loading="lazy" width="1360" height="1157" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R19</span><h3>Black Coast</h3></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R19</span><h3><button class="product-title-link" type="button">Black Coast</button></h3></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Black Coast">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -393,11 +407,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r20" data-color="Claros" data-code="R20" data-name="White Noise" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r20.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de White Noise" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r20-foto-patio.webp" alt="Boardshort White Noise" loading="lazy" width="576" height="480" style="--photo-width:97.1%;--photo-center-x:-48.78%;--photo-center-y:-50%"></button>
+      <article class="card" id="r20" data-color="Claros" data-code="R20" data-name="White Noise" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r20_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r20_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r20_03_lateral_1.jpg&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r20_04_lateral_2.jpg&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto White Noise" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r20-foto-patio.webp?v=20261217-portadas" alt="Boardshort White Noise" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R20</span><h3>White Noise</h3></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R20</span><h3><button class="product-title-link" type="button">White Noise</button></h3></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de White Noise">
             <button class="chip" data-s="32" data-q="1" aria-pressed="false">32</button>
@@ -409,11 +423,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r21" data-color="Multicolor" data-code="R21" data-name="Electric Pulse" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r21-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r21.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true},{&quot;src&quot;:&quot;assets/r21-detalle.jpg&quot;,&quot;label&quot;:&quot;Detalle del cierre&quot;}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Electric Pulse" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r21-foto-patio.webp" alt="Boardshort Electric Pulse" loading="lazy" width="576" height="480" style="--photo-width:111.63%;--photo-center-x:-45.66%;--photo-center-y:-47.92%"></button>
+      <article class="card" id="r21" data-color="Multicolor" data-code="R21" data-name="Electric Pulse" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r21_01_frente.jpg&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r21_02_espalda.jpg&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r21_03_lateral_1.jpg&quot;,&quot;label&quot;:&quot;Perfil 1&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r21_04_lateral_2.jpg&quot;,&quot;label&quot;:&quot;Perfil 2&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Electric Pulse" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r21-foto-patio.webp?v=20261217-portadas" alt="Boardshort Electric Pulse" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R21</span><h3>Electric Pulse</h3><p class="brand">Fox</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R21</span><h3><button class="product-title-link" type="button">Electric Pulse</button></h3><p class="brand">Fox</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Electric Pulse">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -425,11 +439,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r22" data-color="Multicolor" data-code="R22" data-name="Neon Reef" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/r22-foto-real.webp&quot;,&quot;label&quot;:&quot;Foto anterior&quot;,&quot;front&quot;:true},{&quot;src&quot;:&quot;assets/r22.jpg&quot;,&quot;label&quot;:&quot;Catálogo&quot;,&quot;original&quot;:true}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Neon Reef" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r22-foto-patio.webp" alt="Boardshort Neon Reef" loading="lazy" width="576" height="480" style="--photo-width:96%;--photo-center-x:-51.39%;--photo-center-y:-52.71%"></button>
+      <article class="card" id="r22" data-color="Multicolor" data-code="R22" data-name="Neon Reef" data-real="true" data-views="[{&quot;src&quot;:&quot;assets/modelaje-v73/r22_01_frente.webp&quot;,&quot;label&quot;:&quot;Frente puesto&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r22_02_espalda.webp&quot;,&quot;label&quot;:&quot;Espalda puesta&quot;,&quot;model&quot;:true},{&quot;src&quot;:&quot;assets/modelaje-v73/r22_03_lateral.webp&quot;,&quot;label&quot;:&quot;Perfil&quot;,&quot;model&quot;:true}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Neon Reef" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r22-foto-patio.webp?v=20261217-portadas" alt="Boardshort Neon Reef" loading="lazy" width="1374" height="1145" class="approved-cover"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R22</span><h3>Neon Reef</h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R22</span><h3><button class="product-title-link" type="button">Neon Reef</button></h3><p class="brand">Billabong</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Neon Reef">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -441,11 +455,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card" id="r23" data-color="Oscuros" data-code="R23" data-name="Static Black" data-real="true" data-front="true" data-views="[{&quot;src&quot;: &quot;assets/r23-v2.jpg&quot;, &quot;label&quot;: &quot;Catálogo&quot;, &quot;original&quot;: true}, {&quot;src&quot;: &quot;assets/r23-piscina.jpg&quot;, &quot;label&quot;: &quot;Piscina&quot;}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Static Black" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r23-frente-real.jpg" alt="Boardshort Static Black" loading="lazy" width="1152" height="2048" style="--photo-width:88.71%;--photo-center-x:-47.18%;--photo-center-y:-56.59%"></button>
+      <article class="card" id="r23" data-color="Oscuros" data-code="R23" data-name="Static Black" data-real="true" data-front="true" data-views="[{&quot;src&quot;:&quot;assets/r23-piscina.jpg&quot;,&quot;label&quot;:&quot;Foto del producto&quot;,&quot;model&quot;:false}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Static Black" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r23-frente-real.jpg" alt="Boardshort Static Black" loading="lazy" width="1152" height="2048" style="--photo-width:88.71%;--photo-center-x:-47.18%;--photo-center-y:-56.59%"></button>
         <div class="card-info">
           <p class="availability-badge">Disponible para entrega</p>
-          <div class="meta"><div><span class="code">R23</span><h3>Static Black</h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R23</span><h3><button class="product-title-link" type="button">Static Black</button></h3><p class="brand">Quiksilver</p></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Static Black">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -457,11 +471,11 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
           <div class="row"><a class="btn dis" aria-disabled="true">Elegí un talle</a></div>
         </div>
       </article>
-      <article class="card is-sold-out" id="r24" data-color="Oscuros" data-code="R24" data-name="Grey Coast" data-real="true" data-front="true" data-views="[{&quot;src&quot;: &quot;assets/r24-v2.jpg&quot;, &quot;label&quot;: &quot;Catálogo&quot;, &quot;original&quot;: true}, {&quot;src&quot;: &quot;assets/r24-piscina.jpg&quot;, &quot;label&quot;: &quot;Piscina&quot;}]">
-        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ampliar foto de Grey Coast" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r24-frente-real.jpg" alt="Boardshort Grey Coast" loading="lazy" width="1152" height="2048" style="--photo-width:85.94%;--photo-center-x:-52.42%;--photo-center-y:-56.36%"></button>
+      <article class="card is-sold-out" id="r24" data-color="Oscuros" data-code="R24" data-name="Grey Coast" data-real="true" data-front="true" data-views="[{&quot;src&quot;:&quot;assets/r24-piscina.jpg&quot;,&quot;label&quot;:&quot;Foto del producto&quot;,&quot;model&quot;:false}]">
+        <button class="ph photo-trigger catalog-photo-centered" type="button" aria-label="Ver producto Grey Coast" aria-haspopup="dialog" aria-controls="photo-viewer"><img src="assets/r24-frente-real.jpg" alt="Boardshort Grey Coast" loading="lazy" width="1152" height="2048" style="--photo-width:85.94%;--photo-center-x:-52.42%;--photo-center-y:-56.36%"></button>
         <div class="card-info">
           <p class="availability-badge">Agotado</p>
-          <div class="meta"><div><span class="code">R24</span><h3>Grey Coast</h3></div><span class="price">$&nbsp;1.800</span></div>
+          <div class="meta"><div><span class="code">R24</span><h3><button class="product-title-link" type="button">Grey Coast</button></h3></div><span class="price">$&nbsp;1.800</span></div>
           <div class="size-heading"><span>Talle</span><button class="size-guide-link" type="button" aria-haspopup="dialog" aria-controls="size-guide">Guía de talles</button></div>
           <div class="sz" role="group" aria-label="Talle de Grey Coast">
             <button class="chip" data-s="32" data-q="0" aria-pressed="false" disabled>32</button>
@@ -592,31 +606,41 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
     <p class="size-reference-note">* Las letras son una referencia orientativa y varían según marca y modelo. Elegí por las medidas en centímetros.</p>
   </div>
 </dialog>
-<dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-title">
-  <div class="photo-head">
-    <div><h2 id="photo-title"></h2><p class="photo-brand" hidden></p></div>
-    <button class="photo-close" type="button" aria-label="Cerrar foto" autofocus>×</button>
+<dialog class="photo-viewer product-detail" id="photo-viewer" aria-labelledby="photo-title">
+  <div class="detail-top">
+    <button class="photo-close" type="button" aria-label="Volver al catálogo" autofocus>← <span>Volver al catálogo</span></button>
+    <a class="detail-brand" href="#modelos">ROMPIENTE CLUB</a>
+    <button class="order-open detail-bag" type="button" hidden aria-label="Mi pedido" aria-controls="order-drawer">Mi pedido <span class="order-count">0</span></button>
+    <nav class="detail-product-nav" aria-label="Navegar entre modelos">
+      <button type="button" class="product-prev">← <span>Short anterior</span></button>
+      <span class="product-position" role="status" aria-live="polite"></span>
+      <button type="button" class="product-next"><span>Short siguiente</span> →</button>
+    </nav>
   </div>
-  <div class="photo-stage" role="region" aria-label="Foto del producto">
-    <img id="photo-full" alt="" width="568" height="476">
-  </div>
-  <div class="photo-views" role="group" aria-label="Vistas de este modelo" hidden></div>
-  <div class="photo-pagination" aria-label="Recorrer modelos">
-    <button class="photo-prev" type="button" aria-controls="photo-full">Anterior</button>
-    <p class="photo-position" role="status"></p>
-    <button class="photo-next" type="button" aria-controls="photo-full">Siguiente</button>
-  </div>
-  <div class="photo-shop" id="photo-shop"></div>
-  <div class="photo-tools">
-    <button class="photo-zoom" type="button" aria-controls="photo-full" aria-pressed="false">Ampliar 2×</button>
-    <button class="photo-choose btn" type="button">Elegir este modelo</button>
+  <div class="detail-layout">
+    <section class="detail-gallery" aria-label="Fotos de este boardshort">
+      <div class="photo-views" role="group" aria-label="Vistas de este modelo"></div>
+      <div class="detail-media">
+        <div class="photo-stage" role="region" aria-label="Foto del producto"><img id="photo-full" alt="" width="568" height="476"></div>
+        <button class="photo-prev gallery-arrow" type="button" aria-label="Foto anterior" aria-controls="photo-full">‹</button>
+        <button class="photo-next gallery-arrow" type="button" aria-label="Foto siguiente" aria-controls="photo-full">›</button>
+        <button class="photo-zoom" type="button" aria-controls="photo-full" aria-pressed="false" aria-label="Ampliar foto"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5M7 10h6M10 7v6"/></svg><span>Ampliar</span></button>
+        <div class="photo-pagination"><span class="photo-view-label"></span><p class="photo-position" role="status"></p></div>
+      </div>
+    </section>
+    <section class="detail-information">
+      <div class="photo-head"><p class="photo-brand" hidden></p><h2 id="photo-title"></h2></div>
+      <div class="photo-shop" id="photo-shop"></div>
+      <div class="detail-meta"><details><summary>Sobre el producto</summary><p>Boardshort largo de estilo surf de los 2000. Consultanos por medidas específicas del modelo.</p></details><details><summary>Pago y entrega</summary><p>Agregá tu talle al pedido y coordiná por WhatsApp. Aceptamos efectivo o transferencia.</p></details></div>
+      <div class="photo-tools"><button class="photo-choose text-button" type="button">Volver al catálogo</button></div>
+    </section>
   </div>
 </dialog>
 </div>
 <audio id="aud" data-src="assets/sumo-mix-00.mp3" data-playlist="[&quot;assets/sumo-mix-00.mp3&quot;, &quot;assets/sumo-mix-01.mp3&quot;, &quot;assets/sumo-mix-02.mp3&quot;, &quot;assets/sumo-mix-03.mp3&quot;, &quot;assets/sumo-mix-04.mp3&quot;, &quot;assets/sumo-mix-05.mp3&quot;, &quot;assets/sumo-mix-06.mp3&quot;, &quot;assets/sumo-mix-07.mp3&quot;, &quot;assets/sumo-mix-08.mp3&quot;, &quot;assets/sumo-mix-09.mp3&quot;, &quot;assets/sumo-mix-10.mp3&quot;, &quot;assets/sumo-mix-11.mp3&quot;]" data-title="Sumo · Reggae mix por DJ Tannat" preload="none"></audio>
-<script src="catalogo.js?v=20261216-entrega" defer></script>
+<script src="catalogo-fotos-v73.js?v=4" defer></script>
 <script type="module" src="pedido.mjs?v=20261216-entrega"></script>
-<script type="module" src="tienda.mjs?v=20261216-entrega"></script>
+<script type="module" src="tienda-fotos-v73.mjs?v=3"></script>
 <dialog class="surf-game" id="surf-game" aria-labelledby="surf-title">
 <header class="surf-head"><div><p>ROMPIENTE CLUB · SECRET SPOT</p><h2 id="surf-title">La ola del viejo.</h2></div><button class="surf-close" type="button" aria-label="Cerrar juego">×</button></header>
 <div class="surf-stats"><p>Puntos<strong class="surf-score">0000</strong></p><p>Tu récord<strong class="surf-best">0</strong></p><p>Ritmo<strong class="surf-pace">1.0×</strong></p><button class="surf-pause" type="button" disabled>Pausar</button></div>

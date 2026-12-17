@@ -188,3 +188,6 @@
  #modelos .card .inventory-sold{padding:.65rem .4rem;border-block-width:3px}
 }
 
+
+/* Approved high-resolution cover photographs, without the legacy crop transforms. */
+#modelos .card .catalog-photo-centered img.approved-cover{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;transform:none;margin:0}
