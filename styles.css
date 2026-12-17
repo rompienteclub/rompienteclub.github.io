@@ -348,12 +348,12 @@ html:has(dialog[open]) { overflow: hidden; }
 .production-viewer-header h2 { font:900 clamp(1.4rem,4vw,2.3rem)/.95 var(--display); text-transform:uppercase; }
 .production-viewer-photo { position:relative; min-width:0; min-height:0; overflow:hidden; }
 .production-viewer-photo img { position:absolute; inset:0; display:block; width:auto; height:auto; max-width:100%; max-height:100%; margin:auto; object-fit:contain; }
-.production-viewer button,.production-viewer-original { display:inline-grid; place-items:center; min-height:44px; padding:.25rem .6rem; color:inherit; }
+.production-viewer-footer { justify-content:center; }
+.production-viewer button { display:inline-grid; place-items:center; min-height:44px; padding:.25rem .6rem; color:inherit; }
 .production-viewer button { min-width:44px; border:1px solid #f6efdf99; background:transparent; cursor:pointer; }
 .production-viewer button:hover { background:var(--cream); color:var(--navy); }
 .production-viewer-prev,.production-viewer-next { font-size:1.5rem; line-height:1; }
 .production-viewer-count { min-width:2.4rem; text-align:center; font-variant-numeric:tabular-nums; }
-.production-viewer-original { margin-inline-start:auto; text-underline-offset:.25em; }
 .production-viewer :focus-visible { outline:2px solid var(--orange); outline-offset:2px; }
 @media (max-width:700px) and (orientation:portrait) {
   .production-viewer { height:max-content; }
