@@ -326,6 +326,19 @@ html:has(dialog[open]) { overflow: hidden; }
 
 .hero-film-link { display: block; width: fit-content; min-height: 44px; margin-top: .9rem; padding-block: .55rem; font-size: .875rem; font-weight: 700; text-underline-offset: .3em; text-decoration-color: var(--orange); }
 .hero-film-link:hover { color: var(--orange); }
+/* Keep the production photographs at their natural aspect ratio. */
+.production-gallery { width:min(100% - 2rem,73.125rem); padding-block:0 clamp(2.5rem,7vw,5rem); scroll-margin-top:8rem; }
+.production-gallery h2 { font:900 clamp(2.45rem,8vw,4.75rem)/.95 var(--display); text-transform:uppercase; }
+.production-gallery p { margin-block:.55rem 1.2rem; color:var(--muted); font-size:.9rem; }
+.production-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.5rem,2vw,1rem); }
+.production-grid a { display:block; }
+.production-grid a:first-child { grid-column:1/-1; }
+.production-grid a:focus-visible { outline:3px solid var(--navy); outline-offset:3px; }
+.production-grid img { display:block; width:100%; height:auto; }
+@media (min-width:56rem) {
+  .production-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+
 .lookbook { border-bottom: 1px solid var(--line); overflow: hidden; scroll-margin-top: 1rem; }
 .lookbook-layout { display: grid; gap: 2.5rem; padding-block: clamp(2.75rem, 7vw, 5rem); align-items: center; }
 .lookbook-copy { position: relative; }
@@ -634,8 +647,6 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 
 /* A dedicated editorial section for the two real reels, without cropping. */
 .campaign-hero { position:relative; isolation:isolate; padding:clamp(2.5rem,6vw,5rem) 0; background:var(--navy); }
-.campaign-hero::before { content:""; position:absolute; inset:0; z-index:-2; background:url("assets/produccion-playa/grupo-en-los-medanos.webp") center 72% / cover no-repeat; opacity:.65; }
-.campaign-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,#092638fa 0%,#092638ef 35%,#0926388c 72%,#09263875 100%); }
 .campaign-layout { position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:1.8rem; width:min(100% - 1.5rem,84rem); padding:0; margin-inline:auto; }
 .campaign-copy { min-width:0; }
 .campaign-eyebrow { color:var(--orange); font-size:.8rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; margin-bottom:1rem; }
@@ -692,8 +703,6 @@ select { appearance: none; padding-right: 2rem; background-image: url("data:imag
 .card.is-sold-out .stock { color:#8d2c14; font-weight:900; text-transform:uppercase; }
 
 @media(max-width:51.999rem){
- .campaign-hero::before { background-position:center 67%; opacity:.55; }
- .campaign-hero::after { background:linear-gradient(180deg,#092638e8 0%,#092638a6 38%,#092638bd 75%,#092638f5 100%); }
  .campaign-copy,.campaign-actions { margin-inline:4px; }
  .campaign-media { padding:26px 9px 7px; }
  .campaign-video-tools { gap:.5rem; padding-inline:.2rem; }
