@@ -158,3 +158,9 @@
 #photo-viewer .photo-stage:not(.is-zoomed){grid-template:minmax(0,1fr)/minmax(0,1fr)}
 #photo-viewer .photo-stage img{min-width:0;min-height:0}
 #photo-viewer .photo-stage.is-zoomed img{min-width:200%}
+
+/* Legible promotion and one-line navigation above the product gallery. */
+#modelos .quantity-offer{background:#e9ede3;color:#102f3d}
+#modelos .quantity-offer strong{color:#102f3d!important}
+#modelos .quantity-offer p{color:#405766!important;opacity:1}
+#photo-viewer .photo-close{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap;max-width:none!important;width:auto!important;height:auto!important;line-height:1.2}
