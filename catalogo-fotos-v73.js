@@ -291,17 +291,11 @@ const audio = document.getElementById("aud");
 const sound = document.getElementById("snd");
 const musicStatus = document.getElementById("music-status");
 const musicVolume = document.getElementById("music-volume");
-const entry = document.getElementById("club-entry");
-const entryButton = document.getElementById("entry-button");
-const entryStatus = document.getElementById("entry-status");
-const storefront = document.getElementById("storefront");
-let entryUnlocked = !entry;
 const musicSources = JSON.parse(audio.dataset.playlist || JSON.stringify([audio.dataset.src]));
 let musicIndex = 0;
-let musicWanted = true;
+let musicWanted = false;
 let musicStarting = null;
 try {
-  musicWanted = localStorage.getItem("rompiente.music") !== "off";
   const volume = Number(localStorage.getItem("rompiente.volume") ?? 35);
   musicVolume.value = String(Number.isFinite(volume) ? Math.max(0, Math.min(100, volume)) : 35);
 } catch { /* Music still works when browser storage is unavailable. */ }
@@ -314,18 +308,16 @@ function updateSoundButton() {
   musicStatus.textContent = `${title} · ${audio.paused ? "en pausa" : "sonando"}`;
 }
 
-function startMusic(fromEntry = false) {
-  if (!entryUnlocked && !fromEntry) return Promise.resolve(false);
+function startMusic() {
   if (!musicWanted || document.hidden) return Promise.resolve(false);
   if (musicStarting) return musicStarting;
   if (!audio.paused) return Promise.resolve(true);
   const reel = document.getElementById("model-reel");
   if (reel && !reel.paused && !reel.muted && reel.volume > 0) return Promise.resolve(false);
   if (!audio.hasAttribute("src")) {
-    audio.src = `${musicSources[musicIndex]}#t=20`; // Initial entry only; following tracks play in full.
+    audio.src = musicSources[musicIndex];
     audio.volume = Number(musicVolume.value) / 100;
   }
-  // A blocked autoplay attempt is retried on the next real user interaction.
   musicStarting = audio.play().then(() => true).catch(() => false).finally(() => {
     musicStarting = null;
     if (!musicWanted) audio.pause();
@@ -334,60 +326,17 @@ function startMusic(fromEntry = false) {
   return musicStarting;
 }
 
-function revealStorefront() {
-  entryUnlocked = true; storefront.inert = false; entry.hidden = true; document.body.classList.remove('entry-pending');
-  const title = document.getElementById('hero-title'); title.setAttribute('tabindex','-1'); title.focus({preventScroll:true});
-  document.dispatchEvent(new Event('rompiente:entered'));
-}
-
-if (entry) {
-  entry.setAttribute("tabindex", "-1");
-  entry.focus({ preventScroll: true });
-  entryButton.addEventListener("click", async () => {
-    if (entryButton.disabled) return;
-    entryButton.disabled = true;
-    entryButton.textContent = "Entrando al club…";
-    entryStatus.textContent = "Preparando la música.";
-    // This explicit click starts every visit with audible playback when permitted.
-    musicWanted = true;
-    if (Number(musicVolume.value) === 0) musicVolume.value = "35";
-    audio.volume = Number(musicVolume.value) / 100;
-    const playing = await Promise.race([startMusic(true), new Promise(resolve => setTimeout(() => resolve(false), 4500))]);
-    if (!playing) {
-      entryButton.disabled = false;
-      entryButton.textContent = "Reintentar con música";
-      entryStatus.textContent = "No pudimos iniciar la música. Tocá el botón para reintentar.";
-      if (!document.getElementById('entry-fallback')) {
-        const fallback = document.createElement('button'); fallback.id = 'entry-fallback'; fallback.type = 'button'; fallback.className = 'text-button'; fallback.textContent = 'Entrar y activar la música después';
-        fallback.addEventListener('click', () => { musicWanted = false; audio.pause(); revealStorefront(); }); entryStatus.after(fallback);
-      }
-      return;
-    }
-    try { localStorage.setItem("rompiente.music", "on"); } catch { /* Playback does not depend on storage. */ }
-    entryStatus.textContent = "Bienvenido al club.";
-    entry.classList.add("is-leaving");
-    if (reducedMotion.matches) revealStorefront();
-    else setTimeout(revealStorefront, 1100);
-  });
-}
-
 sound.addEventListener("click", () => {
-  musicWanted = audio.paused;
-  try {
-    localStorage.setItem("rompiente.music", musicWanted ? "on" : "off");
-  } catch { /* The explicit choice is retained for this visit. */ }
-  if (musicWanted) startMusic();
-  else audio.pause();
+  musicWanted = !musicWanted;
+  if (musicWanted) {
+    startMusic().then(playing => {
+      if (!playing) musicWanted = false;
+    });
+  } else {
+    audio.pause();
+  }
 });
 
-function unlockMusic(event) {
-  if (!event.isTrusted || event.target.closest("#snd, video, #music-volume")) return;
-  if (event.type === "keydown" && (event.ctrlKey || event.metaKey || event.altKey || event.key.length > 1 && !["Enter", " "].includes(event.key))) return;
-  startMusic();
-}
-for (const eventName of ["click", "keydown"]) {
-  document.addEventListener(eventName, unlockMusic);
-}
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     audio.pause();
@@ -412,13 +361,11 @@ musicVolume.addEventListener("input", () => {
 window.addEventListener("pagehide", () => audio.pause());
 sound.hidden = false;
 updateSoundButton();
-startMusic();
 
 // Play the product reel only while visible. Native controls remain available.
 const modelReel = document.getElementById("model-reel");
 if (modelReel && "IntersectionObserver" in window) {
   let userPaused = false;
-  let reelVisible = false;
   const playButton = document.getElementById('campaign-play');
   function syncReelButton() {
     if (!playButton) return;
@@ -433,16 +380,12 @@ if (modelReel && "IntersectionObserver" in window) {
     if (userPaused) modelReel.pause();
     else modelReel.play().catch(syncReelButton);
   });
-  document.addEventListener('rompiente:entered', () => {
-    if (reelVisible && !reducedMotion.matches && !userPaused) modelReel.play().catch(syncReelButton);
-  });
   const reelObserver = new IntersectionObserver(([entry]) => {
-    reelVisible = entry.isIntersecting;
     if (!entry.isIntersecting || reducedMotion.matches || userPaused) {
       modelReel.pause();
       return;
     }
-    if (!entryUnlocked || document.querySelector("dialog[open]")) return;
+    if (document.querySelector("dialog[open]")) return;
     modelReel.play().catch(() => {});
   }, { threshold: 0.4 });
   reelObserver.observe(modelReel);

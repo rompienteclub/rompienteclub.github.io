@@ -48,27 +48,32 @@
 }
 </script>
 <style>
-/* Campaign photographs and captions share the slide grid. */
-.launch-campaign{position:relative;isolation:isolate;width:100%;height:min(max(530px,calc(100svh - var(--launch-header,64px))),calc(62vw + 126px),930px);overflow:hidden;color:#f6efdf;background:#092638}
-.launch-stage{display:grid;grid-template:minmax(0,1fr) / minmax(0,1fr);width:100%;height:100%;overflow:hidden}
-.launch-stage .launch-slide{display:grid;grid-area:1/1;grid-template-rows:minmax(0,1fr) auto;width:100%;min-width:0;min-height:0;overflow:hidden;background:#092638}
-.launch-slide[hidden]{display:none!important}
-.launch-art{display:block;min-height:0;overflow:hidden}
-.launch-art picture,.launch-art img{display:block;width:100%;height:100%}
-.launch-art img{max-width:none;object-fit:cover;object-position:center 43%}
-@media(min-width:701px){#launch-slide-1 .launch-art img{object-position:center top}}
-.launch-art:focus-visible{outline:3px solid #ff8648;outline-offset:-5px}
-.launch-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 24px;width:min(100%,1200px);margin-inline:auto;padding:16px 28px 20px}
-.launch-copy .launch-brand{grid-column:1;font:700 .67rem/1.3 var(--body);letter-spacing:.12em}
-.launch-copy h1,.launch-copy h2{grid-column:1;color:inherit;font:900 clamp(2.6rem,4vw,4rem)/.95 var(--display);letter-spacing:-.015em}
+/* Keep the campaign copy stable while the visitor browses the photographs. */
+.launch-campaign{display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:min(max(530px,calc(100svh - var(--launch-header,64px))),calc(62vw + 126px),930px);color:#f6efdf;background:#092638}
+.launch-stage{position:relative;min-height:0;overflow:hidden}
+.launch-slide,.launch-slide picture,.launch-slide img{display:block;width:100%;height:100%}
+.launch-slide[hidden]{display:none}
+.launch-slide img{max-width:none;object-fit:cover;object-position:center 43%}
+@media(min-width:701px){#launch-slide-1 img{object-position:center top}}
+.launch-controls{position:absolute;inset:auto 0 12px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
+.launch-controls[hidden]{display:none}
+.launch-controls button,.launch-count{display:grid;place-items:center;color:#f6efdf;background:#092638;border:1px solid #f6efdf99;border-radius:4px}
+.launch-controls button{width:44px;height:44px;cursor:pointer;pointer-events:auto}
+.launch-controls button:hover{background:#f6efdf;color:#092638}
+.launch-controls button:focus-visible{outline:2px solid #ff8648;outline-offset:2px}
+.launch-count{min-width:52px;height:30px;font:700 .8rem/1 var(--body);font-variant-numeric:tabular-nums}
+.launch-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 24px;width:min(100%,1200px);margin-inline:auto;padding:16px 88px 20px 28px}
+.launch-copy .launch-brand{grid-column:1;font:700 .68rem/1.3 var(--body);letter-spacing:.12em}
+.launch-copy h1{grid-column:1;color:inherit;font:900 clamp(2.6rem,4vw,4rem)/.95 var(--display);letter-spacing:-.015em}
 .launch-copy>p:not(.launch-brand){grid-column:1;font:600 .95rem/1.3 var(--body)}
 .launch-copy .btn{grid-area:1 / 2 / span 3;justify-self:end;min-height:44px;padding:10px 18px;font:900 1.1rem/1.1 var(--display)}
 @media(max-width:700px){
- .launch-campaign{height:auto}
- .launch-stage .launch-slide{grid-template-rows:auto 1fr}
- .launch-art{aspect-ratio:3/2}
- .launch-copy{grid-template-columns:minmax(0,1fr);justify-items:center;gap:7px;text-align:center;padding:16px 16px 20px}
- .launch-copy h1,.launch-copy h2{font-size:clamp(2.15rem,8.5vw,3.4rem)}
+ .launch-campaign{height:auto;grid-template-rows:auto 1fr}
+ .launch-stage{display:grid}
+ .launch-slide{aspect-ratio:3/2}
+ .launch-controls{position:static;gap:6px;justify-self:center;padding-top:8px}
+ .launch-copy{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;text-align:center;padding:10px 16px 20px}
+ .launch-copy h1{font-size:clamp(2.15rem,8.5vw,3.4rem)}
  .launch-copy>p:not(.launch-brand){font-size:.9rem}
  .launch-copy .btn{grid-area:auto;justify-self:center;margin-top:4px}
 }
@@ -104,24 +109,8 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 #surf-room.rc-room-panel:not([open]):not(.rc-prewarm){display:none!important}
 #surf-room #rc-room-host{flex:1 1 0!important;min-height:0!important;width:100%!important;overflow:hidden!important}
 #surf-room #rc-room-host>iframe{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important}
-</style></head><body class="entry-pending">
-<section class="club-entry" id="club-entry" role="dialog" aria-modal="true" aria-labelledby="entry-title" aria-describedby="entry-description">
-  <div class="entry-content entry-poster">
-    <p class="entry-eyebrow">ROMPIENTE CLUB · URUGUAY</p>
-    <h2 id="entry-title">Ya llegaron<br><em>los Boardshorts.</em></h2>
-    <div class="entry-surf"><img class="entry-surfer" src="assets/sticker-surfista-hd.png" alt="El viejo de Rompiente surfeando una ola" width="1318" height="1193" fetchpriority="high"></div>
-    <div class="entry-offer"><span class="entry-discount">11,1% OFF</span><p>3 O MÁS<br>BOARDSHORTS</p></div>
-    <p class="entry-price">$1.600 <span>C/U</span></p>
-    <p class="entry-saving">CON 3 AHORRÁS $600</p>
-    <p id="entry-description">Disponibles para entrega. Coordiná envío o retiro por WhatsApp.</p>
-    <button class="btn entry-button" id="entry-button" type="button">ELEGIR MIS BOARDSHORTS</button>
-    <p class="entry-music-note">Entrá con música. Bienvenido al club.</p>
-    <p class="entry-status" id="entry-status" role="status" aria-live="polite"></p>
-    <noscript><p>Activá JavaScript para entrar con música y armar tu pedido.</p></noscript>
-  </div>
-  <div class="entry-wave" aria-hidden="true"><svg viewBox="0 0 1440 230" preserveAspectRatio="none"><path d="M0 90C180 0 300 180 480 90S780 0 960 90 1260 180 1440 90V230H0Z"/><path class="entry-foam" d="M0 90C180 0 300 180 480 90S780 0 960 90 1260 180 1440 90"/></svg></div>
-</section>
-<div id="storefront" inert>
+</style></head><body>
+<div id="storefront">
 <a class="skip-link" href="#modelos">Ir al catálogo</a>
 <header class="site-header shop-header">
   <div class="shop-announcement"><a href="#modelos">3 o más boardshorts a $1.600 c/u</a></div>
@@ -156,23 +145,24 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
   <div class="shop-menu-footer"><a href="https://wa.me/59895300711" target="_blank" rel="noopener">WhatsApp · 095 300 711</a></div>
 </dialog>
 <main>
-<section class="launch-campaign" aria-label="Campaña de verano de Rompiente Club" aria-roledescription="carrusel">
-<div class="launch-stage">
-<div class="launch-slide" id="launch-slide-0" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
- <a class="launch-art" href="#modelos" aria-label="Ver la colección"><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/grupo-en-la-orilla.webp"><img src="assets/produccion-playa/dos-en-la-orilla.webp" alt="Boardshorts de Rompiente Club en la orilla del mar" width="1518" height="1015" fetchpriority="high" decoding="async"></picture></a>
- <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · DISPONIBLES PARA ENTREGA</p><h1 id="hero-title">El verano es del club.</h1><p>Boardshorts largos en Uruguay. Espíritu de los 2000.</p><a class="btn" href="#modelos">VER LA COLECCIÓN</a></div>
- </div>
-<div class="launch-slide" id="launch-slide-1" role="group" aria-roledescription="diapositiva" aria-label="2 de 3" hidden>
- <a class="launch-art" href="#modelos" aria-label="Encontrá tu modelo"><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/hacia-el-mar.webp"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Boardshorts y tablas de surf en la playa" width="1294" height="865" loading="eager" decoding="async"></picture></a>
- <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · DISPONIBLES PARA ENTREGA</p><h2 id="launch-title-1">Largos días de verano.</h2><p>Boardshorts largos. Espíritu de los 2000.</p><a class="btn" href="#modelos">ENCONTRÁ TU MODELO</a></div>
- </div>
-<div class="launch-slide" id="launch-slide-2" role="group" aria-roledescription="diapositiva" aria-label="3 de 3" hidden>
- <a class="launch-art" href="#modelos" aria-label="Armar mi combo"><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/detalle-estampados.webp"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="Distintos estampados de Boardshorts en la playa" width="1616" height="1080" loading="eager" decoding="async"></picture></a>
- <div class="launch-copy"><p class="launch-brand">ROMPIENTE CLUB · DISPONIBLES PARA ENTREGA</p><h2 id="launch-title-2">Armá tu verano.</h2><p>3 o más Boardshorts a $1.600 c/u. Con 3 ahorrás $600 (11,1%).</p><a class="btn" href="#modelos">ARMAR MI COMBO</a></div>
- </div>
- </div>
-
- </section>
+<section class="launch-campaign" aria-labelledby="hero-title">
+  <div class="launch-stage" id="launch-stage">
+    <div class="launch-slide" id="launch-slide-0"><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/grupo-en-la-orilla.webp"><img src="assets/produccion-playa/dos-en-la-orilla.webp" alt="Boardshorts de Rompiente Club en la orilla del mar" width="1518" height="1015" fetchpriority="high" decoding="async"></picture></div>
+    <div class="launch-slide" id="launch-slide-1" hidden><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/hacia-el-mar.webp"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Boardshorts y tablas de surf en la playa" width="1294" height="865" fetchpriority="low" decoding="async"></picture></div>
+    <div class="launch-slide" id="launch-slide-2" hidden><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/detalle-estampados.webp"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="Distintos estampados de Boardshorts en la playa" width="1616" height="1080" fetchpriority="low" decoding="async"></picture></div>
+    <div class="launch-controls" role="group" aria-label="Fotos de la campaña" hidden>
+      <button type="button" value="-1" aria-label="Foto anterior" aria-controls="launch-stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+      <span class="launch-count" aria-live="polite" aria-atomic="true">1 / 3</span>
+      <button type="button" value="1" aria-label="Foto siguiente" aria-controls="launch-stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="launch-copy">
+    <p class="launch-brand">DISPONIBLES PARA ENTREGA</p>
+    <h1 id="hero-title">El verano es del club.</h1>
+    <p>Boardshorts largos en Uruguay. Espíritu de los 2000.</p>
+    <a class="btn" href="#modelos">VER LA COLECCIÓN</a>
+  </div>
+</section>
   <div class="surf-strip" aria-hidden="true">
     <div class="surf-strip-track">
       <span>Boardshorts largos <i>✳&#xfe0e;</i> Surf de los 2000 <i>✳&#xfe0e;</i> Rompiente Club <i>✳&#xfe0e;</i></span>
@@ -642,9 +632,9 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 </dialog>
 </div>
 <audio id="aud" data-src="assets/sumo-mix-00.mp3" data-playlist="[&quot;assets/sumo-mix-00.mp3&quot;, &quot;assets/sumo-mix-01.mp3&quot;, &quot;assets/sumo-mix-02.mp3&quot;, &quot;assets/sumo-mix-03.mp3&quot;, &quot;assets/sumo-mix-04.mp3&quot;, &quot;assets/sumo-mix-05.mp3&quot;, &quot;assets/sumo-mix-06.mp3&quot;, &quot;assets/sumo-mix-07.mp3&quot;, &quot;assets/sumo-mix-08.mp3&quot;, &quot;assets/sumo-mix-09.mp3&quot;, &quot;assets/sumo-mix-10.mp3&quot;, &quot;assets/sumo-mix-11.mp3&quot;]" data-title="Sumo · Reggae mix por DJ Tannat" preload="none"></audio>
-<script src="catalogo-fotos-v73.js?v=4" defer></script>
+<script src="catalogo-fotos-v73.js?v=20261217-inicio" defer></script>
 <script type="module" src="pedido.mjs?v=20261216-entrega"></script>
-<script type="module" src="tienda-fotos-v73.mjs?v=3"></script>
+<script type="module" src="tienda-fotos-v73.mjs?v=20261217-inicio"></script>
 <dialog class="surf-game" id="surf-game" aria-labelledby="surf-title">
 <header class="surf-head"><div><p>ROMPIENTE CLUB · SECRET SPOT</p><h2 id="surf-title">La ola del viejo.</h2></div><button class="surf-close" type="button" aria-label="Cerrar juego">×</button></header>
 <div class="surf-stats"><p>Puntos<strong class="surf-score">0000</strong></p><p>Tu récord<strong class="surf-best">0</strong></p><p>Ritmo<strong class="surf-pace">1.0×</strong></p><button class="surf-pause" type="button" disabled>Pausar</button></div>
@@ -655,41 +645,31 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 <script type="module" src="surf-game.mjs?v=20261202-Boardshorts"></script>
 
 <script>
-(()=>{
-  const root=document.querySelector('.launch-campaign');if(!root)return;
-  const slides=[...root.querySelectorAll('.launch-slide')];
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),portrait=window.matchMedia('(max-width:700px) and (orientation:portrait)');
-  const header=document.querySelector('.site-header');
-  let active=0,timer,moving=false,focused=false,visible=false;
-  let entered=!document.getElementById('club-entry')||document.getElementById('club-entry').hidden;
-  function layout(){
-    if(header)root.style.setProperty('--launch-header',header.getBoundingClientRect().height+'px');
+(() => {
+  const campaign = document.querySelector('.launch-campaign');
+  const slides = Array.from(campaign.querySelectorAll('.launch-slide'));
+  const controls = campaign.querySelector('.launch-controls');
+  const count = controls.querySelector('.launch-count');
+  const header = document.querySelector('.site-header');
+  let active = 0;
+
+  function updateHeight() {
+    campaign.style.setProperty('--launch-header', header.getBoundingClientRect().height + 'px');
   }
-  if(header&&'ResizeObserver' in window)new ResizeObserver(layout).observe(header);
-  window.addEventListener('resize',layout);layout();
-  slides.forEach((s,i)=>{s.inert=i!==active;s.setAttribute('aria-hidden',String(i!==active));});
-  function schedule(){clearTimeout(timer);if(entered&&visible&&!document.hidden&&!focused&&!moving)timer=setTimeout(advance,5000);}
-  async function advance(){
-    clearTimeout(timer);if(moving)return;moving=true;
-    const old=slides[active],incoming=slides[(active+1)%slides.length];
-    incoming.hidden=false;incoming.inert=false;incoming.setAttribute('aria-hidden','false');
-    old.inert=true;old.setAttribute('aria-hidden','true');active=(active+1)%slides.length;
-    if(!motion.matches&&typeof incoming.animate==='function'){
-      const options={duration:650,easing:'cubic-bezier(.22,.61,.36,1)'};
-      const out=old.animate([{transform:'translateX(0)'},{transform:'translateX(-100%)'}],options);
-      const into=incoming.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],options);
-      await Promise.race([Promise.allSettled([out.finished,into.finished]),new Promise(resolve=>setTimeout(resolve,900))]);
-      out.cancel();into.cancel();
-    }
-    old.hidden=true;moving=false;schedule();
-  }
-  root.addEventListener('focusin',e=>{focused=e.target.matches('a,button,input,select,textarea');schedule();});
-  root.addEventListener('focusout',e=>{focused=root.contains(e.relatedTarget)&&e.relatedTarget.matches('a,button,input,select,textarea');schedule();});
-  document.addEventListener('visibilitychange',schedule);
-  document.addEventListener('rompiente:entered',()=>{entered=true;layout();schedule();});
-  motion.addEventListener('change',schedule);portrait.addEventListener('change',layout);
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;schedule();},{threshold:.25}).observe(root);
-  else{visible=true;schedule();}
+
+  updateHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeight).observe(header);
+  else window.addEventListener('resize', updateHeight);
+
+  controls.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      slides[active].hidden = true;
+      active = (active + Number(button.value) + slides.length) % slides.length;
+      slides[active].hidden = false;
+      count.textContent = (active + 1) + ' / ' + slides.length;
+    });
+  });
+  controls.hidden = false;
 })();
 </script>
 <script id="rc-unified-catalog-script">
@@ -707,7 +687,7 @@ function cleanup(){clearTimeout(timer);host.replaceChildren();frame=null;ready=f
 function unavailable(){const pending=wanted||mode==='room';wanted=false;setBusy(false);if(mode==='room')closeRoom('modelos',true,true);cleanup();if(pending){feedback.textContent='El visor no está disponible ahora. Podés seguir comprando o volver a intentar.';feedback.hidden=false;if(location.hash==='#surf-room')history.replaceState(null,'','#modelos')}}
 function warm(){
  if(frame)return;feedback.hidden=true;panel.classList.add('rc-prewarm');
- frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/preview-v72.html?v=20261216-entrega?embed=1&v=72';
+ frame=document.createElement('iframe');frame.title='The Surf Room: explorá los boardshorts en 360 grados';frame.src='surf-room/preview-v72.html?embed=1&v=20261216-entrega';
  const current=frame;frame.addEventListener('error',()=>{if(frame===current)unavailable()});host.replaceChildren(frame);
  timer=setTimeout(()=>{if(frame===current&&!ready)unavailable()},25000);
 }

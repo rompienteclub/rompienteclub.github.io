@@ -68,15 +68,15 @@ helper.addEventListener('submit',event=>{
 });
 
 function openDeepLink() {
-  const code=new URLSearchParams(location.search).get('modelo') || location.hash.slice(1);
+  const code=location.hash.slice(1) || new URLSearchParams(location.search).get('modelo');
   const target=cards.find(c=>c.id===code?.toLowerCase());if(!target)return;
   document.querySelector('.size-filters [data-filter="all"]').click();
   target.scrollIntoView({block:'center',behavior:'instant'});target.querySelector('.photo-trigger').click();
 }
-document.addEventListener('rompiente:entered',openDeepLink);
-window.addEventListener('hashchange',()=>{if(!document.body.classList.contains('entry-pending'))openDeepLink();});
+window.addEventListener('hashchange', openDeepLink);
 document.addEventListener('rompiente:filter',e=>track('filter',e.detail));
 document.addEventListener('rompiente:added',e=>{track('add_to_cart',e.detail);renderPhotoShop();});
 document.addEventListener('rompiente:stock',()=>{updateInventoryBadges();renderPhotoShop();});
 if(viewer.open){current=cards.find(c=>c.dataset.code===viewer.querySelector('.photo-stage').dataset.product);renderPhotoShop();}
 track('page_view');
+openDeepLink();
