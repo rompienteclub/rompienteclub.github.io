@@ -188,8 +188,3 @@
  #modelos .card .inventory-sold{padding:.65rem .4rem;border-block-width:3px}
 }
 
-/* Frame the original camera photos without fabricating texture or altering the garment. */
-#modelos .card .catalog-photo-centered img[data-hd-cover="true"]{image-rendering:auto}
-#modelos .card .catalog-photo-centered:has(img[data-hd-cover="true"]){background:#bcb7ac}
-#photo-viewer .photo-stage.is-hd-cover:not(.is-zoomed){container-type:size}
-#photo-viewer .photo-stage.is-hd-cover:not(.is-zoomed) img{position:absolute;inset:50% auto auto 50%;width:var(--photo-width);width:calc(min(100cqw,120cqh) * var(--hd-scale));height:auto;max-width:none;max-height:none;transform:translate(var(--photo-center-x),var(--photo-center-y))!important;object-fit:initial}

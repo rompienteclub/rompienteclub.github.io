@@ -163,13 +163,6 @@ function displayView(index) {
   fullPhoto.alt = photoProduct.dataset.name + " — " + view.label;
   photoStage.classList.toggle("is-model", Boolean(view.model));
   photoStage.classList.toggle("is-cover", photoIndex===0);
-  const cover=photoProduct.querySelector(".photo-trigger img");
-  const isHD=photoIndex===0 && cover.dataset.hdCover==="true";
-  photoStage.classList.toggle("is-hd-cover",isHD);
-  for(const prop of ["--photo-width","--photo-center-x","--photo-center-y","--hd-scale"]){
-    if(isHD) fullPhoto.style.setProperty(prop,cover.style.getPropertyValue(prop));
-    else fullPhoto.style.removeProperty(prop);
-  }
   photoStage.classList.remove("is-original","is-front");
   photoViews.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===photoIndex));b.setAttribute("aria-current",String(i===photoIndex))});
   photoLabel.textContent = view.label;
