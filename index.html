@@ -54,7 +54,10 @@
 .launch-slide,.launch-slide picture,.launch-slide img{display:block;width:100%;height:100%}
 .launch-slide[hidden]{display:none}
 .launch-slide img{max-width:none;object-fit:cover;object-position:center 43%}
-@media(min-width:701px){#launch-slide-1 img{object-position:center top}}
+#launch-slide-1 picture{overflow:hidden}
+#launch-slide-1 img{object-position:center 58%;transform:scale(1.16);transform-origin:54% 68%}
+@media(min-width:701px) and (min-aspect-ratio:21/9){#launch-slide-1 img{object-position:center 66%}}
+@media(max-width:700px){#launch-slide-1 img{transform:scale(1.31)}}
 .launch-controls{position:absolute;inset:auto 0 12px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
 .launch-controls[hidden]{display:none}
 .launch-controls button,.launch-count{display:grid;place-items:center;color:#f6efdf;background:#092638;border:1px solid #f6efdf99;border-radius:4px}
@@ -148,7 +151,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 <section class="launch-campaign" aria-labelledby="hero-title">
   <div class="launch-stage" id="launch-stage">
     <div class="launch-slide" id="launch-slide-0"><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/grupo-en-la-orilla.webp"><img src="assets/produccion-playa/dos-en-la-orilla.webp" alt="Boardshorts de Rompiente Club en la orilla del mar" width="1518" height="1015" fetchpriority="high" decoding="async"></picture></div>
-    <div class="launch-slide" id="launch-slide-1" hidden><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/hacia-el-mar.webp"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Boardshorts y tablas de surf en la playa" width="1294" height="865" fetchpriority="low" decoding="async"></picture></div>
+    <div class="launch-slide" id="launch-slide-1" hidden><picture><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Tres modelos de Boardshorts junto a una tabla amarilla, con el mar de fondo" width="1294" height="865" fetchpriority="low" decoding="async"></picture></div>
     <div class="launch-slide" id="launch-slide-2" hidden><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/detalle-estampados.webp"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="Distintos estampados de Boardshorts en la playa" width="1616" height="1080" fetchpriority="low" decoding="async"></picture></div>
     <div class="launch-controls" role="group" aria-label="Fotos de la campaña" hidden>
       <button type="button" value="-1" aria-label="Foto anterior" aria-controls="launch-stage"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
