@@ -1,7 +1,7 @@
 /* Rompiente Club · photographic store. Existing campaign, stock and order logic stay intact. */
-:root{--shop-paper:#fbfaf7;--shop-ink:#142d36;--shop-line:#e0ddd4;--shop-muted:#5f6967}
+:root{--shop-paper:var(--cream);--shop-ink:var(--navy);--shop-line:var(--line);--shop-muted:var(--muted)}
 .shop-header{background:var(--shop-paper);color:var(--shop-ink);border-bottom:1px solid var(--shop-line)}
-.shop-announcement{background:#0b2939;color:#fff6e7;text-align:center;font:600 11px/1.2 var(--body);letter-spacing:.04em;padding:8px 12px}
+.shop-announcement{background:var(--navy);color:var(--cream);text-align:center;font:600 11px/1.2 var(--body);letter-spacing:.04em;padding:8px 12px}
 .shop-announcement a{text-decoration:none}
 .shop-header .header-inner{width:min(100% - 40px,86rem);display:grid!important;grid-template-columns:auto 1fr auto!important;align-items:center;gap:24px!important;padding:12px 0!important;min-height:64px}
 .shop-header .logo{grid-column:1;grid-row:1;gap:9px;font:900 1.55rem/.9 var(--display);white-space:nowrap}
@@ -10,7 +10,7 @@
 .shop-header .shop-nav a{white-space:nowrap;font:600 .86rem/1.2 var(--body);min-height:44px;text-transform:none}
 .shop-header .header-actions{grid-column:3!important;grid-row:1!important;display:flex;gap:8px!important;align-items:center;justify-self:end;margin:0!important;padding:0!important}
 .shop-icon,.shop-bag,.detail-bag{min-width:42px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:none!important;border:none!important;box-shadow:none!important;color:var(--shop-ink);padding:7px!important;cursor:pointer;line-height:1}
-.shop-bag{position:relative}.shop-bag .order-count{font:700 11px/1 var(--body);position:absolute;top:2px;right:0;background:#0b2939;color:#fff;padding:3px 5px;border-radius:12px;min-width:15px}
+.shop-bag{position:relative}.shop-bag .order-count{font:700 11px/1 var(--body);position:absolute;top:2px;right:0;background:var(--orange);color:var(--navy);padding:3px 5px;border-radius:12px;min-width:15px}
 .shop-header .sound-toggle{min-width:36px;min-height:44px!important;border:0;background:transparent;box-shadow:none;font-size:1.05rem;padding:6px!important}
 .shop-header .sound-label{display:none}
 .shop-menu-toggle{display:none}
@@ -74,8 +74,8 @@
 #modelos .card .brand{display:block;font-size:.76rem;font-weight:400;color:var(--shop-muted);height:auto;min-height:0;margin:.3rem 0 0}
 #modelos .card .meta>div:not(:has(.brand))::after{display:none}
 #modelos .card .availability-badge,#modelos .card .size-heading,#modelos .card .sz,#modelos .card .stock,#modelos .card .row,#modelos .card .card-actions{display:none!important}
-#modelos .card .inventory-badge{inset:8px auto auto 8px;display:block;width:auto;transform:none;background:#fbfaf7;color:#162d37;border:0;box-shadow:none;font:700 .68rem/1 var(--body);letter-spacing:.035em;padding:8px 10px}
-#modelos .card.is-sold-out .inventory-badge{background:#142d36;color:#fff}
+
+
 @media(max-width:1100px){#modelos .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){#modelos.catalog{width:calc(100% - 24px);padding:40px 0}
  #modelos .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 10px}
@@ -117,7 +117,7 @@
 #photo-viewer #photo-title{font:900 clamp(2.7rem,3.5vw,4.3rem)/.95 var(--display);letter-spacing:-.02em;text-transform:uppercase}
 #photo-viewer .photo-shop{padding:0;border:0;display:grid;gap:11px}
 .detail-price{font:700 1.55rem/1.15 var(--body);letter-spacing:-.02em}
-#photo-viewer .detail-offer{font-weight:700;color:#33524d;background:#e9eee4;padding:8px 11px;font-size:.83rem;margin-bottom:13px}
+#photo-viewer .detail-offer{font-weight:700;color:var(--orange);background:var(--navy);padding:8px 11px;font-size:.83rem;margin-bottom:13px}
 .detail-size-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #photo-viewer .detail-size-label{font-size:.87rem;font-weight:700}
 #photo-viewer .text-button{font-size:.8rem;text-decoration:underline;text-underline-offset:3px;padding:0;background:none;box-shadow:none;border:0;min-height:30px;color:var(--shop-ink)}
@@ -125,7 +125,7 @@
 #photo-viewer .photo-shop .chip{min-height:48px;background:transparent;border:1px solid #a9aca3;box-shadow:none;color:var(--shop-ink);border-radius:0}
 #photo-viewer .photo-shop .chip[aria-pressed="true"]{background:var(--shop-ink);border-color:var(--shop-ink);color:#fff}
 #photo-viewer .photo-shop .chip:disabled{opacity:.42;text-decoration:line-through}
-#photo-viewer #photo-shop>.btn{display:flex!important;width:100%;min-height:54px;background:var(--shop-ink);color:#fffdf4;border:0;box-shadow:none;border-radius:2px;font:700 .9rem/1.2 var(--body);cursor:pointer;margin-top:5px}
+#photo-viewer #photo-shop>.btn{display:flex!important;width:100%;min-height:54px;background:var(--orange);color:var(--navy);border:2px solid var(--navy);box-shadow:3px 3px 0 var(--navy);border-radius:2px;font:700 .9rem/1.2 var(--body);cursor:pointer;margin-top:5px}
 #photo-viewer #photo-shop>.btn:disabled{background:#d9d9d2;color:#5a625d;cursor:not-allowed}
 #photo-viewer .detail-stock{color:#52645b;font-size:.81rem}
 #photo-viewer .photo-secondary{border:0;padding:0;margin:2px 0 10px}
@@ -160,7 +160,36 @@
 #photo-viewer .photo-stage.is-zoomed img{min-width:200%}
 
 /* Legible promotion and one-line navigation above the product gallery. */
-#modelos .quantity-offer{background:#e9ede3;color:#102f3d}
-#modelos .quantity-offer strong{color:#102f3d!important}
-#modelos .quantity-offer p{color:#405766!important;opacity:1}
+#modelos .quantity-offer{background:var(--navy);color:var(--cream);border:1px solid var(--navy)}
+#modelos .quantity-offer strong{color:var(--orange)!important;font-size:clamp(1.3rem,2.5vw,1.85rem)}
+#modelos .quantity-offer p{color:var(--cream)!important;opacity:1}
 #photo-viewer .photo-close{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:6px;white-space:nowrap;max-width:none!important;width:auto!important;height:auto!important;line-height:1.2}
+
+/* Original Rompiente palette and original inventory stamps. */
+#modelos .rc-view-tab[aria-pressed="true"]{background:var(--navy);color:var(--cream);border-color:var(--navy)}
+#modelos .size-filters .chip[aria-pressed="true"]{background:var(--orange);color:var(--navy);border-color:var(--navy)}
+#modelos .card .inventory-last{font-size:clamp(.85rem,1.3vw,1.15rem)}
+#modelos .card .inventory-sold{font-size:clamp(2rem,4vw,4.5rem)}
+#photo-viewer .detail-stock-last,#photo-viewer .detail-stock-sold{color:var(--navy);font-weight:800;background:var(--orange);padding:.5rem .7rem;width:fit-content}
+#photo-viewer .detail-top{display:grid;grid-template-columns:1fr auto 1fr;row-gap:6px}
+#photo-viewer .detail-top > .photo-close{justify-self:start}
+#photo-viewer .detail-top > .detail-bag{justify-self:end}
+#photo-viewer .detail-product-nav{grid-column:1/-1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:8px}
+#photo-viewer .detail-product-nav button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 13px;font:800 .84rem/1.1 var(--body);color:var(--navy);background:var(--orange);border:1px solid var(--navy);box-shadow:2px 2px 0 var(--navy);cursor:pointer;border-radius:2px}
+#photo-viewer .detail-product-nav .product-prev{justify-self:start}
+#photo-viewer .detail-product-nav .product-next{justify-self:end}
+#photo-viewer .detail-product-nav button:disabled{opacity:.35;box-shadow:none;cursor:default}
+#photo-viewer .product-position{font:700 .8rem/1 var(--body);color:var(--muted);white-space:nowrap}
+@media(max-width:760px){
+ #photo-viewer .detail-top{gap:4px;padding:5px 10px}
+ #photo-viewer .detail-product-nav{padding-top:4px;gap:5px}
+ #photo-viewer .detail-product-nav button{font-size:.75rem;min-height:36px;padding:5px 8px;gap:4px}
+ #modelos .card .inventory-last{top:.5rem;left:.5rem;padding:.4rem .5rem}
+ #modelos .card .inventory-sold{padding:.65rem .4rem;border-block-width:3px}
+}
+
+/* Frame the original camera photos without fabricating texture or altering the garment. */
+#modelos .card .catalog-photo-centered img[data-hd-cover="true"]{image-rendering:auto}
+#modelos .card .catalog-photo-centered:has(img[data-hd-cover="true"]){background:#bcb7ac}
+#photo-viewer .photo-stage.is-hd-cover:not(.is-zoomed){container-type:size}
+#photo-viewer .photo-stage.is-hd-cover:not(.is-zoomed) img{position:absolute;inset:50% auto auto 50%;width:var(--photo-width);width:calc(min(100cqw,120cqh) * var(--hd-scale));height:auto;max-width:none;max-height:none;transform:translate(var(--photo-center-x),var(--photo-center-y))!important;object-fit:initial}

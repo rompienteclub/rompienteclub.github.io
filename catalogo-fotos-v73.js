@@ -109,6 +109,38 @@ const photoViews = photoViewer.querySelector(".photo-views");
 const choosePhoto = photoViewer.querySelector(".photo-choose");
 const photoLabel = photoViewer.querySelector(".photo-view-label");
 let photoTrigger, photoProduct, views = [], photoIndex = 0, pressedBackdrop = false;
+const prevProduct=photoViewer.querySelector('.product-prev');
+const nextProduct=photoViewer.querySelector('.product-next');
+const productPosition=photoViewer.querySelector('.product-position');
+function productSequence(){
+  const ordered=[...grid.querySelectorAll('.card')];
+  const shown=ordered.filter(c=>!c.hidden);
+  return shown.includes(photoProduct)?shown:ordered;
+}
+function updateProductNav(){
+  if(!photoProduct)return;
+  const sequence=productSequence(),i=sequence.indexOf(photoProduct),n=sequence.length;
+  const previous=sequence[(i-1+n)%n],next=sequence[(i+1)%n];
+  productPosition.textContent=(i+1)+' / '+n;
+  prevProduct.disabled=nextProduct.disabled=n<2;
+  prevProduct.setAttribute('aria-label','Short anterior: '+(previous?.dataset.name||''));
+  nextProduct.setAttribute('aria-label','Short siguiente: '+(next?.dataset.name||''));
+  prevProduct.title=previous?.dataset.name||'';
+  nextProduct.title=next?.dataset.name||'';
+}
+function switchProduct(direction){
+  if(!photoProduct)return;
+  const sequence=productSequence(),n=sequence.length;
+  if(n<2)return;
+  const card=sequence[(sequence.indexOf(photoProduct)+direction+n)%n];
+  photoTrigger=card.querySelector('.photo-trigger');
+  displayProduct(card);
+  photoViewer.scrollTop=0;
+}
+prevProduct.addEventListener('click',()=>switchProduct(-1));
+nextProduct.addEventListener('click',()=>switchProduct(1));
+document.addEventListener('rompiente:filter',()=>{if(photoViewer.open)updateProductNav()});
+
 
 function setPhotoZoom(zoomed) {
   photoStage.classList.toggle("is-zoomed", zoomed);
@@ -131,6 +163,13 @@ function displayView(index) {
   fullPhoto.alt = photoProduct.dataset.name + " — " + view.label;
   photoStage.classList.toggle("is-model", Boolean(view.model));
   photoStage.classList.toggle("is-cover", photoIndex===0);
+  const cover=photoProduct.querySelector(".photo-trigger img");
+  const isHD=photoIndex===0 && cover.dataset.hdCover==="true";
+  photoStage.classList.toggle("is-hd-cover",isHD);
+  for(const prop of ["--photo-width","--photo-center-x","--photo-center-y","--hd-scale"]){
+    if(isHD) fullPhoto.style.setProperty(prop,cover.style.getPropertyValue(prop));
+    else fullPhoto.style.removeProperty(prop);
+  }
   photoStage.classList.remove("is-original","is-front");
   photoViews.querySelectorAll("button").forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===photoIndex));b.setAttribute("aria-current",String(i===photoIndex))});
   photoLabel.textContent = view.label;
@@ -159,6 +198,7 @@ function displayProduct(card) {
   }
   previousPhoto.hidden=nextPhoto.hidden=views.length<2;
   displayView(0);
+  updateProductNav();
   document.dispatchEvent(new CustomEvent("rompiente:photo",{detail:{code:card.dataset.code}}));
 }
 function openProduct(card,trigger) {
