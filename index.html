@@ -115,6 +115,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 #surf-room.rc-room-panel:not([open]):not(.rc-prewarm){display:none!important}
 #surf-room #rc-room-host{flex:1 1 0!important;min-height:0!important;width:100%!important;overflow:hidden!important}
 #surf-room #rc-room-host>iframe{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;border:0!important}
+#cambios{scroll-margin-top:9rem}
 </style></head><body>
 <div id="storefront">
 <a class="skip-link" href="#modelos">Ir al catálogo</a>
@@ -558,7 +559,18 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
       <details><summary>¿Puedo pedir varios modelos juntos?</summary><div><p>Sí. Seleccioná un talle y tocá «Sumar al pedido». Podés combinar modelos, talles y cantidades. En «Mi pedido» vas a ver el total y podrás enviarnos toda la selección por WhatsApp.</p></div></details>
       <details><summary>¿Cómo funciona el precio por cantidad?</summary><div><p>Con 1 o 2 prendas, cada Boardshort cuesta $1.800. Con 3 o más, todas las prendas del pedido pasan a $1.600 cada una. Por ejemplo: 3 Boardshorts son $4.800. Podés combinar modelos y talles.</p></div></details>
       <details><summary>¿Cómo coordino el pago y la entrega?</summary><div><p>Los modelos con stock están disponibles para entrega. Aceptamos efectivo y transferencia. Coordinamos el pago, el envío o el retiro por WhatsApp. El costo de envío se confirma por separado.</p><a href="https://wa.me/59895300711?text=Hola%2C%20quiero%20consultar%20las%20opciones%20de%20pago%20y%20entrega%20para%20mi%20pedido." target="_blank" rel="noopener">Consultar pago y entrega</a></div></details>
-      <details><summary>¿Y si tengo dudas con el talle o los cambios?</summary><div><p>No ofrecemos cambios voluntarios por talle, color o preferencia. Compará las medidas y consultanos antes de comprar. Esto no afecta los derechos legales por defectos o el derecho de retracto en compras a distancia. <a href="https://www.gub.uy/ministerio-economia-finanzas/comunicacion/publicaciones/consumidor-tiene-derecho-dejar-sin-efecto-compraventa-hecha-web-haciendo" target="_blank" rel="noopener">Información sobre compras a distancia</a>.</p></div></details>
+      <details open>
+        <summary>Política de cambios y devoluciones</summary>
+        <div id="cambios" tabindex="-1">
+          <p><strong>Antes de confirmar tu pedido, revisá la tabla de talles.</strong> Compará la cintura y el largo con un Boardshort que ya te quede bien. Si estás entre dos talles, escribinos antes de comprar.</p>
+          <p><strong>Cambios por talle o preferencia.</strong> Si el talle que elegiste no te queda bien o preferís otro modelo, escribinos por WhatsApp. Podemos coordinar el cambio si tenemos en stock el modelo y talle que querés. Si esa combinación está agotada, no podemos hacer ese cambio. En compras con envío, si se coordina un cambio voluntario, los costos de devolver la prenda y recibir la otra corren por tu cuenta.</p>
+          <p><strong>Derecho de retracto en compras a distancia.</strong> Podés cancelar tu compra sin explicar el motivo dentro de los 5 días hábiles desde que confirmaste la compra o desde que recibiste la prenda, a tu elección. Avisanos por WhatsApp o por otro medio que deje constancia. Devolvé la prenda sin uso y en el estado en que la recibiste. Podés abrir el empaque para revisarla. El costo del envío de devolución corre por tu cuenta y te reintegramos de inmediato todo lo que pagaste. Si no se te informó este derecho por escrito en los términos de la compra, el plazo no empieza a correr.</p>
+          <p><strong>Si recibiste una prenda con una falla o distinta a la pedida,</strong> escribinos para resolverlo. Las condiciones de los cambios voluntarios no limitan tus derechos en esos casos.</p>
+          <a href="#talles">Ver tabla de talles</a>
+          <a href="https://wa.me/59895300711" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a href="https://www.impo.com.uy/bases/leyes/17250-2000/16" target="_blank" rel="noopener">Ley de Relaciones de Consumo, art. 16</a>
+        </div>
+      </details>
       <details><summary>¿Cuándo queda confirmado mi pedido?</summary><div><p>Enviá tu selección por WhatsApp. Te confirmamos la disponibilidad y coordinamos el pago y la entrega.</p></div></details>
     </div>
   </section>
@@ -574,6 +586,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
         </tbody></table>
         <p class="size-reference-note">* Las letras son una referencia orientativa y varían según marca y modelo. Elegí por las medidas en centímetros.</p>
         <p class="size-table-note">Medición manual. Las medidas pueden variar entre 1 y 3 cm. ¿Estás entre dos talles? Consultanos antes de elegir.</p>
+        <p><a href="#cambios">Cambios y devoluciones</a></p>
       </div>
     </div>
   </section>
@@ -585,6 +598,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
     <a href="https://wa.me/59891965571?text=Hola%2C%20vi%20la%20web%20de%20Rompiente%20Club%20y%20quiero%20consultar." target="_blank" rel="noopener">091 965 571</a>
     <a href="https://instagram.com/rompienteclub" target="_blank" rel="noopener">@rompienteclub</a>
     <a href="#talles">Guía de talles</a>
+    <a href="#cambios">Cambios y devoluciones</a>
   </div>
   <div class="shell music-footer">
     <span id="music-status" role="status">Sumo · Reggae mix por DJ Tannat</span>
@@ -612,7 +626,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 <label id="delivery-zone-label" hidden>Localidad o barrio<input id="delivery-zone" maxlength="100" autocomplete="address-level2" placeholder="Ej.: Malvín, Montevideo"></label>
 <label>Pago<select id="payment-method"><option value="A coordinar">A coordinar</option><option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option></select></label>
 <label>Enviar a<select id="order-contact"><option value="59895300711">Juan · 095 300 711</option><option value="59891965571">Benjamin · 091 965 571</option></select></label>
-<p>Confirmamos el stock y coordinamos el pago y la entrega por WhatsApp. No realizamos cambios voluntarios por talle o preferencia.</p>
+<p>Revisá las medidas antes de enviar tu pedido. Los cambios por talle dependen del stock y, si hay envío, los fletes de ida y vuelta corren por tu cuenta. <a href="#cambios">Política de cambios y derecho de retracto</a></p>
 <div id="order-suggestions"></div>
 </div>
 <p id="order-reference" role="status"></p>
@@ -650,6 +664,7 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
       </tbody>
     </table>
     <p class="size-reference-note">* Las letras son una referencia orientativa y varían según marca y modelo. Elegí por las medidas en centímetros.</p>
+    <p><a href="#cambios">Cambios y devoluciones</a></p>
   </div>
 </dialog>
 <dialog class="photo-viewer product-detail" id="photo-viewer" aria-labelledby="photo-title">
@@ -696,6 +711,15 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
 </dialog>
 <script type="module" src="surf-game.mjs?v=20261202-Boardshorts"></script>
 
+<script>
+document.querySelectorAll('a[href="#cambios"]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    document.getElementById('cambios').closest('details').open = true;
+    link.closest('dialog[open]')?.close();
+  });
+});
+</script>
 <script>
 (() => {
   const campaign = document.querySelector('.launch-campaign');
