@@ -58,13 +58,6 @@
 #launch-slide-1 img{position:absolute;inset:-6.8% auto auto -5.4%;width:110%;height:110%;object-position:center 58%}
 @media(min-width:701px) and (min-aspect-ratio:21/9){#launch-slide-1 img{object-position:center 66%}}
 @media(max-width:700px){#launch-slide-1 img{inset:-15% auto auto -11.9%;width:122%;height:122%}}
-.launch-controls{position:absolute;inset:auto 0 12px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none}
-.launch-controls[hidden]{display:none}
-.launch-controls button,.launch-count{display:grid;place-items:center;color:#f6efdf;background:#092638;border:1px solid #f6efdf99;border-radius:4px}
-.launch-controls button{width:44px;height:44px;cursor:pointer;pointer-events:auto}
-.launch-controls button:hover{background:#f6efdf;color:#092638}
-.launch-controls button:focus-visible{outline:2px solid #ff8648;outline-offset:2px}
-.launch-count{min-width:52px;height:30px;font:700 .8rem/1 var(--body);font-variant-numeric:tabular-nums}
 .launch-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 24px;width:min(100%,1170px);margin-inline:auto;padding:16px 28px 20px}
 .launch-copy .launch-brand{grid-column:1;font:700 .68rem/1.3 var(--body);letter-spacing:.12em}
 .launch-copy h1{grid-column:1;color:inherit;font:900 clamp(2.6rem,4vw,4rem)/.95 var(--display);letter-spacing:-.015em}
@@ -77,7 +70,6 @@
  .launch-campaign{height:auto;grid-template-rows:auto 1fr}
  .launch-stage{display:grid}
  .launch-slide{aspect-ratio:3/2}
- .launch-controls{position:static;gap:6px;justify-self:center;padding-top:8px}
  .launch-copy{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;text-align:center;padding:10px 16px 20px}
  .launch-copy h1{font-size:clamp(2.15rem,8.5vw,3.4rem)}
  .launch-copy>p:not(.launch-brand){font-size:.9rem}
@@ -157,13 +149,6 @@ html.rc-room-open,html.rc-room-open body{overflow:hidden;overscroll-behavior:non
     <div class="launch-slide" id="launch-slide-0"><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/grupo-en-la-orilla.webp"><img src="assets/produccion-playa/dos-en-la-orilla.webp" alt="Boardshorts de Rompiente Club en la orilla del mar" width="1518" height="1015" fetchpriority="high" decoding="async"></picture></div>
     <div class="launch-slide" id="launch-slide-1" hidden><picture><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Tres modelos de Boardshorts junto a una tabla amarilla, con el mar de fondo" width="1294" height="865" fetchpriority="low" decoding="async"></picture></div>
     <div class="launch-slide" id="launch-slide-2" hidden><picture><source media="(min-width:701px)" srcset="assets/produccion-playa/detalle-estampados.webp"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="Distintos estampados de Boardshorts en la playa" width="1616" height="1080" fetchpriority="low" decoding="async"></picture></div>
-    <div class="launch-controls" role="group" aria-label="Reproducción de la campaña" hidden>
-      <button type="button" class="launch-toggle" aria-label="Pausar carrusel" aria-controls="launch-stage">
-        <svg class="launch-pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>
-        <svg class="launch-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="m8 5 11 7-11 7z"/></svg>
-      </button>
-      <span class="launch-count">1 / 3</span>
-    </div>
   </div>
   <div class="launch-copy">
     <p class="launch-brand">DISPONIBLES PARA ENTREGA</p>
@@ -724,15 +709,9 @@ document.querySelectorAll('a[href="#cambios"]').forEach(link => {
 (() => {
   const campaign = document.querySelector('.launch-campaign');
   const slides = [...campaign.querySelectorAll('.launch-slide')];
-  const controls = campaign.querySelector('.launch-controls');
-  const toggle = controls.querySelector('.launch-toggle');
-  const playIcon = toggle.querySelector('.launch-play-icon');
-  const pauseIcon = toggle.querySelector('.launch-pause-icon');
-  const count = controls.querySelector('.launch-count');
   const header = document.querySelector('.site-header');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
-  let playing = !motion.matches;
   let visible = !('IntersectionObserver' in window);
   let timer;
 
@@ -742,7 +721,7 @@ document.querySelectorAll('a[href="#cambios"]').forEach(link => {
 
   function schedule() {
     clearTimeout(timer);
-    if (playing && visible && !document.hidden) timer = setTimeout(advance, 5000);
+    if (!motion.matches && visible && !document.hidden) timer = setTimeout(advance, 5000);
   }
 
   function advance() {
@@ -752,16 +731,7 @@ document.querySelectorAll('a[href="#cambios"]').forEach(link => {
       slides[active].hidden = true;
       slides[next].hidden = false;
       active = next;
-      count.textContent = (active + 1) + ' / ' + slides.length;
     }
-    schedule();
-  }
-
-  function setPlaying(value) {
-    playing = value;
-    toggle.setAttribute('aria-label', playing ? 'Pausar carrusel' : 'Reproducir carrusel');
-    playIcon.toggleAttribute('hidden', playing);
-    pauseIcon.toggleAttribute('hidden', !playing);
     schedule();
   }
 
@@ -776,11 +746,9 @@ document.querySelectorAll('a[href="#cambios"]').forEach(link => {
     }, {threshold:.2}).observe(campaign);
   }
 
-  toggle.addEventListener('click', () => setPlaying(!playing));
-  motion.addEventListener('change', () => setPlaying(!motion.matches));
+  motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
-  setPlaying(playing);
-  controls.hidden = false;
+  schedule();
 })();
 </script>
 <script>
