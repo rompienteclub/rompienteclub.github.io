@@ -114,7 +114,11 @@ html.rc-xmas .shop-announcement{background:#a5382d;color:#fff2d9}
 html.rc-xmas .shop-announcement a{color:#fff2d9;letter-spacing:.12em;font-weight:800}
 #rc-christmas{max-width:1300px;margin:auto;background:#f4ead5;color:#102e39;overflow:hidden}
 .rc-xmas-photo{position:relative;overflow:hidden;min-width:0}
-.rc-xmas-photo>img{display:block;width:100%;height:clamp(260px,67vw,540px);object-fit:cover;object-position:center 52%}
+.rc-xmas-photo{aspect-ratio:3/2}
+.rc-xmas-track{position:absolute;inset:0;display:flex;transition:transform .65s cubic-bezier(.22,.61,.36,1);will-change:transform}
+.rc-xmas-track>img{display:block;flex:0 0 100%;width:100%;min-width:0;height:100%;object-fit:cover;object-position:center}
+.rc-xmas-tag{z-index:1}
+@media(prefers-reduced-motion:reduce){.rc-xmas-track{transition:none}}
 .rc-xmas-tag{position:absolute;left:17px;bottom:14px;color:#fff5dc;font:800 10px/1.3 Arial,sans-serif;letter-spacing:2px;text-shadow:0 1px 5px #000,0 1px 5px #000}
 .rc-xmas-copy{position:relative;padding:25px 18px 28px;text-align:center;background:#f4ead5;min-width:0}
 .rc-xmas-copy .rc-xmas-eyebrow{font:900 10px/1.4 Arial,sans-serif;letter-spacing:2.5px;color:#a5382d;margin:0 0 12px}
@@ -125,7 +129,7 @@ html.rc-xmas .shop-announcement a{color:#fff2d9;letter-spacing:.12em;font-weight
 .rc-xmas-cta{display:inline-flex;align-items:center;justify-content:center;gap:25px;min-height:49px;padding:0 25px;background:#102e39;color:#fff2d9!important;font:900 13px/1.2 Arial,sans-serif;letter-spacing:1px;border-radius:2px;text-decoration:none}
 .rc-xmas-clock{display:flex;justify-content:center;align-items:center;gap:7px;margin:17px 0 0;font:700 11px/1.5 Arial,sans-serif;color:#102e39}
 .rc-xmas-clock strong{font-variant-numeric:tabular-nums;letter-spacing:1px;color:#a5382d}
-@media(min-width:760px){#rc-christmas:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}.rc-xmas-photo>img{height:100%;min-height:490px}.rc-xmas-copy{display:flex;flex-direction:column;align-items:center;justify-content:center}.rc-xmas-copy h1{font-size:clamp(58px,7vw,100px)}.rc-xmas-sticker{top:auto;bottom:12px;right:12px;width:90px}}
+@media(min-width:760px){#rc-christmas:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}.rc-xmas-photo{aspect-ratio:auto;min-height:490px}.rc-xmas-copy{display:flex;flex-direction:column;align-items:center;justify-content:center}.rc-xmas-copy h1{font-size:clamp(58px,7vw,100px)}.rc-xmas-sticker{top:auto;bottom:12px;right:12px;width:90px}}
 @media(max-width:360px){.rc-xmas-copy h1{font-size:42px}}
 </style></head><body>
 <div id="storefront">
@@ -164,12 +168,24 @@ html.rc-xmas .shop-announcement a{color:#fff2d9;letter-spacing:.12em;font-weight
 </dialog>
 <main>
 <section id="rc-christmas" hidden aria-labelledby="rc-christmas-title">
-<div class="rc-xmas-photo"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Producción original de Rompiente Club en la playa" width="1294" height="865" decoding="async"><span class="rc-xmas-tag">COLLECTION 02 / URUGUAY</span></div>
+<div class="rc-xmas-photo"><div class="rc-xmas-track"><img src="assets/produccion-playa/grupo-en-los-medanos.webp" alt="Amigos riéndose en los médanos de la playa" fetchpriority="high" decoding="async"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="El grupo compartiendo un momento con las tablas de surf" fetchpriority="low" aria-hidden="true" decoding="async"><img src="assets/produccion-playa/grupo-en-la-orilla.webp" alt="El grupo caminando por la orilla" fetchpriority="low" aria-hidden="true" decoding="async"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Boardshorts y tabla amarilla frente al mar" fetchpriority="low" aria-hidden="true" decoding="async"></div><span class="rc-xmas-tag">COLLECTION 02 / URUGUAY</span></div>
 <div class="rc-xmas-copy"><img class="rc-xmas-sticker" src="assets/sticker-surfista-hd.png" alt="" width="125" height="125"><p class="rc-xmas-eyebrow">✳ VERANO 26/27</p><h1 id="rc-christmas-title">Christmas<em>Swell.</em></h1><p class="rc-xmas-slogan">Esta Navidad, regalá verano.</p><a class="rc-xmas-cta" href="#modelos">VER COLECCIÓN <span aria-hidden="true">→</span></a><p class="rc-xmas-clock">Navidad en <strong id="rc-xmas-time" role="timer">—</strong></p></div>
 </section>
 <script>
 (()=>{const end=Date.parse('2026-12-25T00:00:00-03:00'),hero=document.getElementById('rc-christmas'),bar=document.querySelector('.shop-announcement a'),original=bar.textContent;let timer;
 function tick(){const n=Math.max(0,Math.ceil((end-Date.now())/1000));if(!n){hero.hidden=true;document.documentElement.classList.remove('rc-xmas');bar.textContent=original;clearInterval(timer);return false;}hero.hidden=false;document.documentElement.classList.add('rc-xmas');bar.textContent='CHRISTMAS SWELL ✳ ÚLTIMAS UNIDADES';const p=x=>String(x).padStart(2,'0');document.getElementById('rc-xmas-time').textContent=p(Math.floor(n/86400))+'d : '+p(Math.floor(n/3600)%24)+'h : '+p(Math.floor(n/60)%60)+'m : '+p(n%60)+'s';return true;}if(tick())timer=setInterval(tick,1000);})();
+</script>
+<script>
+(()=>{const hero=document.getElementById('rc-christmas'),track=hero.querySelector('.rc-xmas-track'),slides=[...track.children],motion=matchMedia('(prefers-reduced-motion: reduce)');let index=0,timer=0,reset=0,visible=true;
+const clone=slides[0].cloneNode(true);clone.alt='';clone.setAttribute('aria-hidden','true');clone.setAttribute('fetchpriority','low');track.append(clone);
+function go(i){track.style.transform='translateX(-'+(i*100)+'%)';}
+function normalize(){clearTimeout(reset);if(index!==slides.length)return;track.style.transition='none';index=0;go(0);track.getBoundingClientRect();track.style.transition='';}
+function schedule(){clearTimeout(timer);if(!hero.hidden&&!document.hidden&&visible&&!motion.matches)timer=setTimeout(advance,4000);}
+function advance(){normalize();const next=index+1,photo=next===slides.length?clone:slides[next];if(photo.complete&&photo.naturalWidth){index=next;go(index);slides.forEach((p,i)=>p.setAttribute('aria-hidden',String(i!==index%slides.length)));if(index===slides.length)reset=setTimeout(normalize,700);}schedule();}
+track.addEventListener('transitionend',e=>{if(e.propertyName==='transform')normalize();});
+document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{if(motion.matches){normalize();}schedule();});
+if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{threshold:.1}).observe(hero);
+schedule();})();
 </script>
 <section class="launch-campaign" aria-labelledby="hero-title">
   <div class="launch-stage" id="launch-stage">
