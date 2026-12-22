@@ -169,11 +169,11 @@ html.rc-xmas .shop-announcement a{color:#fff2d9;letter-spacing:.12em;font-weight
 <main>
 <section id="rc-christmas" hidden aria-labelledby="rc-christmas-title">
 <div class="rc-xmas-photo"><div class="rc-xmas-track"><img src="assets/produccion-playa/grupo-en-los-medanos.webp" alt="Amigos riéndose en los médanos de la playa" fetchpriority="high" decoding="async"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="El grupo compartiendo un momento con las tablas de surf" fetchpriority="low" aria-hidden="true" decoding="async"><img src="assets/produccion-playa/grupo-en-la-orilla.webp" alt="El grupo caminando por la orilla" fetchpriority="low" aria-hidden="true" decoding="async"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Boardshorts y tabla amarilla frente al mar" fetchpriority="low" aria-hidden="true" decoding="async"></div><span class="rc-xmas-tag">COLLECTION 02 / URUGUAY</span></div>
-<div class="rc-xmas-copy"><img class="rc-xmas-sticker" src="assets/sticker-surfista-hd.png" alt="" width="125" height="125"><p class="rc-xmas-eyebrow">✳ VERANO 26/27</p><h1 id="rc-christmas-title">Christmas<em>Swell.</em></h1><p class="rc-xmas-slogan">Esta Navidad, regalá verano.</p><a class="rc-xmas-cta" href="#modelos">VER COLECCIÓN <span aria-hidden="true">→</span></a><p class="rc-xmas-clock">Navidad en <strong id="rc-xmas-time" role="timer">—</strong></p></div>
+<div class="rc-xmas-copy"><img class="rc-xmas-sticker" src="assets/sticker-surfista-hd.png" alt="" width="125" height="125"><p class="rc-xmas-eyebrow">✳ LIQUIDACIÓN DE NAVIDAD</p><h1 id="rc-christmas-title">Última<em>rompiente.</em></h1><p class="rc-xmas-slogan">Los últimos boardshorts del drop.</p><a class="rc-xmas-cta" href="#ultima-rompiente">VER LO QUE QUEDA <span aria-hidden="true">→</span></a><p class="rc-xmas-clock">Navidad en <strong id="rc-xmas-time" role="timer">—</strong></p></div>
 </section>
 <script>
 (()=>{const end=Date.parse('2026-12-25T00:00:00-03:00'),hero=document.getElementById('rc-christmas'),bar=document.querySelector('.shop-announcement a'),original=bar.textContent;let timer;
-function tick(){const n=Math.max(0,Math.ceil((end-Date.now())/1000));if(!n){hero.hidden=true;document.documentElement.classList.remove('rc-xmas');bar.textContent=original;clearInterval(timer);return false;}hero.hidden=false;document.documentElement.classList.add('rc-xmas');bar.textContent='CHRISTMAS SWELL ✳ ÚLTIMAS UNIDADES';const p=x=>String(x).padStart(2,'0');document.getElementById('rc-xmas-time').textContent=p(Math.floor(n/86400))+'d : '+p(Math.floor(n/3600)%24)+'h : '+p(Math.floor(n/60)%60)+'m : '+p(n%60)+'s';return true;}if(tick())timer=setInterval(tick,1000);})();
+function tick(){const n=Math.max(0,Math.ceil((end-Date.now())/1000));if(!n){hero.hidden=true;document.documentElement.classList.remove('rc-xmas');bar.textContent=original;clearInterval(timer);return false;}hero.hidden=false;document.documentElement.classList.add('rc-xmas');bar.textContent='LIQUIDACIÓN DE NAVIDAD ✳ ÚLTIMAS UNIDADES';const p=x=>String(x).padStart(2,'0');document.getElementById('rc-xmas-time').textContent=p(Math.floor(n/86400))+'d : '+p(Math.floor(n/3600)%24)+'h : '+p(Math.floor(n/60)%60)+'m : '+p(n%60)+'s';return true;}if(tick())timer=setInterval(tick,1000);})();
 </script>
 <script>
 (()=>{const hero=document.getElementById('rc-christmas'),track=hero.querySelector('.rc-xmas-track'),slides=[...track.children],motion=matchMedia('(prefers-reduced-motion: reduce)');let index=0,timer=0,reset=0,visible=true;
@@ -186,6 +186,37 @@ track.addEventListener('transitionend',e=>{if(e.propertyName==='transform')norma
 document.addEventListener('visibilitychange',schedule);motion.addEventListener('change',()=>{if(motion.matches){normalize();}schedule();});
 if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();},{threshold:.1}).observe(hero);
 schedule();})();
+</script>
+<style>
+#ultima-rompiente{display:none}
+.rc-xmas #ultima-rompiente{display:block;background:#f4ead5;color:#102e39;padding:30px 0 32px;scroll-margin-top:100px}
+.rc-last-inner{width:min(1170px,calc(100% - 32px));margin:auto}
+.rc-last-kicker{font:900 10px/1.4 Arial,sans-serif;letter-spacing:2px;color:#a5382d;margin:0 0 7px}
+.rc-last-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.rc-last-head h2{font:bold italic clamp(30px,6vw,54px)/1 Georgia,serif;letter-spacing:-1px;margin:0}
+.rc-last-head a{font:800 11px/1.4 Arial,sans-serif;color:#102e39;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.rc-last-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rc-last-card{display:block;background:#fff9ed;color:#102e39!important;text-decoration:none;overflow:hidden;border:1px solid #102e3920}
+.rc-last-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#d7d1c4}
+.rc-last-info{padding:10px;display:grid;gap:5px;font:700 12px/1.3 Arial,sans-serif}
+.rc-last-info strong{font-size:15px}.rc-last-info small{color:#a5382d;font-weight:800}
+.rc-last-note{font:700 13px/1.5 Arial,sans-serif;margin:14px 0 0}
+@media(min-width:760px){.rc-last-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section id="ultima-rompiente" aria-labelledby="rc-last-title">
+ <div class="rc-last-inner">
+  <p class="rc-last-kicker">COLLECTION 02 / FINAL DROP</p>
+  <div class="rc-last-head"><h2 id="rc-last-title">Lo último del verano.</h2><a href="#modelos">Ver catálogo →</a></div>
+  <p id="rc-last-status" role="status" class="rc-last-note">Consultá los últimos talles disponibles en el catálogo.</p>
+  <div id="rc-last-grid" class="rc-last-grid"></div>
+  <p class="rc-last-note">Elegí tu modelo y coordiná la entrega por WhatsApp.</p>
+ </div>
+</section>
+<script>
+(()=>{const grid=document.getElementById('rc-last-grid'),status=document.getElementById('rc-last-status'),title=document.getElementById('rc-last-title');
+document.addEventListener('rompiente:stock',e=>{const inv=e.detail?.inventory;if(!(inv instanceof Map))return;const cards=[...document.querySelectorAll('.card[data-code]')];if(!cards.length||cards.some(c=>!inv.has(c.dataset.code)))return;let total=0;const frag=document.createDocumentFragment();
+for(const card of cards){const stock=inv.get(card.dataset.code),sizes=Object.entries(stock).filter(([,q])=>q>0),n=sizes.reduce((a,[,q])=>a+q,0);if(!n)continue;total+=n;const a=document.createElement('a');a.className='rc-last-card';a.href='#'+card.id;const original=card.querySelector('.ph img');if(original){const img=document.createElement('img');img.src=original.getAttribute('src');img.alt=original.alt;img.loading='lazy';img.decoding='async';a.append(img)}const info=document.createElement('div');info.className='rc-last-info';const name=document.createElement('strong');name.textContent=card.dataset.name;const size=document.createElement('span');size.textContent='Talle'+(sizes.length>1?'s ':' ')+sizes.map(([s])=>s).join(' / ');const badge=document.createElement('small');badge.textContent=n===1?'ÚLTIMA UNIDAD':n+' UNIDADES';info.append(name,size,badge);a.append(info);frag.append(a)}
+grid.replaceChildren(frag);title.textContent=total===0?'Drop agotado.':total===1?'Último boardshort.':'Últimos '+total+' boardshorts.';status.textContent=total?'Stock actualizado · elegí antes de que se agoten.':'Gracias por ser parte del club.';});})();
 </script>
 <section class="launch-campaign" aria-labelledby="hero-title">
   <div class="launch-stage" id="launch-stage">
