@@ -48,6 +48,8 @@ export function parseInventory(text, knownCodes) {
     inventory.set(code, Object.fromEntries(SIZES.map((size, i) => [size, counts[i]])));
   }
   if (![...inventory.keys()].some(code => knownCodes.has(code))) throw new Error('Inventario vacío o desconocido');
+  // R09: agotado confirmado por el responsable el 22/12/2026; retirar override al reponer.
+  if (knownCodes.has('R09')) inventory.set('R09', { '32': 0, '34': 0, '36': 0, '38': 0 });
   return new Map([...inventory].filter(([code]) => knownCodes.has(code)));
 }
 
