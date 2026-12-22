@@ -169,7 +169,7 @@ html.rc-xmas .shop-announcement a{color:#fff2d9;letter-spacing:.12em;font-weight
 <main>
 <section id="rc-christmas" hidden aria-labelledby="rc-christmas-title">
 <div class="rc-xmas-photo"><div class="rc-xmas-track"><img src="assets/produccion-playa/grupo-en-los-medanos.webp" alt="Amigos riéndose en los médanos de la playa" fetchpriority="high" decoding="async"><img src="assets/produccion-playa/grupo-con-tablas.webp" alt="El grupo compartiendo un momento con las tablas de surf" fetchpriority="low" aria-hidden="true" decoding="async"><img src="assets/produccion-playa/grupo-en-la-orilla.webp" alt="El grupo caminando por la orilla" fetchpriority="low" aria-hidden="true" decoding="async"><img src="assets/produccion-playa/tabla-amarilla.webp" alt="Boardshorts y tabla amarilla frente al mar" fetchpriority="low" aria-hidden="true" decoding="async"></div><span class="rc-xmas-tag">COLLECTION 02 / URUGUAY</span></div>
-<div class="rc-xmas-copy"><img class="rc-xmas-sticker" src="assets/sticker-surfista-hd.png" alt="" width="125" height="125"><p class="rc-xmas-eyebrow">✳ LIQUIDACIÓN DE NAVIDAD</p><h1 id="rc-christmas-title">Última<em>rompiente.</em></h1><p class="rc-xmas-slogan">Los últimos boardshorts del drop.</p><a class="rc-xmas-cta" href="#ultima-rompiente">VER LO QUE QUEDA <span aria-hidden="true">→</span></a><p class="rc-xmas-clock">Navidad en <strong id="rc-xmas-time" role="timer">—</strong></p></div>
+<div class="rc-xmas-copy"><img class="rc-xmas-sticker" src="assets/sticker-surfista-hd.png" alt="" width="125" height="125"><p class="rc-xmas-eyebrow">✳ DROP 02 / CHRISTMAS</p><h1 id="rc-christmas-title">The Last<em>Wave.</em></h1><p class="rc-xmas-slogan">El verano recién empieza. El Drop 02 se termina.</p><a class="rc-xmas-cta" href="#ultima-rompiente">VER LO QUE QUEDA <span aria-hidden="true">→</span></a><p class="rc-xmas-clock">Navidad en <strong id="rc-xmas-time" role="timer">—</strong></p></div>
 </section>
 <script>
 (()=>{const end=Date.parse('2026-12-25T00:00:00-03:00'),hero=document.getElementById('rc-christmas'),bar=document.querySelector('.shop-announcement a'),original=bar.textContent;let timer;
@@ -199,14 +199,14 @@ schedule();})();
 .rc-last-card{display:block;background:#fff9ed;color:#102e39!important;text-decoration:none;overflow:hidden;border:1px solid #102e3920}
 .rc-last-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#d7d1c4}
 .rc-last-info{padding:10px;display:grid;gap:5px;font:700 12px/1.3 Arial,sans-serif}
-.rc-last-info strong{font-size:15px}.rc-last-info small{color:#a5382d;font-weight:800}
+.rc-last-buy{display:block;background:#102e39;color:#fff9ed;padding:10px 6px;text-align:center;font-size:11px;letter-spacing:.05em;margin-top:3px}.rc-last-info strong{font-size:15px}.rc-last-info small{color:#a5382d;font-weight:800}
 .rc-last-note{font:700 13px/1.5 Arial,sans-serif;margin:14px 0 0}
 @media(min-width:760px){.rc-last-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <section id="ultima-rompiente" aria-labelledby="rc-last-title">
  <div class="rc-last-inner">
   <p class="rc-last-kicker">COLLECTION 02 / FINAL DROP</p>
-  <div class="rc-last-head"><h2 id="rc-last-title">Lo último del verano.</h2><a href="#modelos">Ver catálogo →</a></div>
+  <div class="rc-last-head"><h2 id="rc-last-title">La última ola.</h2><a href="#modelos">Ver catálogo →</a></div>
   <p id="rc-last-status" role="status" class="rc-last-note">Consultá los últimos talles disponibles en el catálogo.</p>
   <div id="rc-last-grid" class="rc-last-grid"></div>
   <p class="rc-last-note">Elegí tu modelo y coordiná la entrega por WhatsApp.</p>
@@ -214,9 +214,9 @@ schedule();})();
 </section>
 <script>
 (()=>{const grid=document.getElementById('rc-last-grid'),status=document.getElementById('rc-last-status'),title=document.getElementById('rc-last-title');
-document.addEventListener('rompiente:stock',e=>{const inv=e.detail?.inventory;if(!(inv instanceof Map))return;const cards=[...document.querySelectorAll('.card[data-code]')];if(!cards.length||cards.some(c=>!inv.has(c.dataset.code)))return;let total=0;const frag=document.createDocumentFragment();
-for(const card of cards){const stock=inv.get(card.dataset.code),sizes=Object.entries(stock).filter(([,q])=>q>0),n=sizes.reduce((a,[,q])=>a+q,0);if(!n)continue;total+=n;const a=document.createElement('a');a.className='rc-last-card';a.href='#'+card.id;const original=card.querySelector('.ph img');if(original){const img=document.createElement('img');img.src=original.getAttribute('src');img.alt=original.alt;img.loading='lazy';img.decoding='async';a.append(img)}const info=document.createElement('div');info.className='rc-last-info';const name=document.createElement('strong');name.textContent=card.dataset.name;const size=document.createElement('span');size.textContent='Talle'+(sizes.length>1?'s ':' ')+sizes.map(([s])=>s).join(' / ');const badge=document.createElement('small');badge.textContent=n===1?'ÚLTIMA UNIDAD':n+' UNIDADES';info.append(name,size,badge);a.append(info);frag.append(a)}
-grid.replaceChildren(frag);title.textContent=total===0?'Drop agotado.':total===1?'Último boardshort.':'Últimos '+total+' boardshorts.';status.textContent=total?'Stock actualizado · elegí antes de que se agoten.':'Gracias por ser parte del club.';});})();
+document.addEventListener('rompiente:stock',e=>{const inv=e.detail?.inventory;if(!(inv instanceof Map))return;const cards=[...document.querySelectorAll('.card[data-code]')];if(!cards.length)return;let total=0;const frag=document.createDocumentFragment();
+for(const card of cards){const stock=inv.get(card.dataset.code);if(!stock)continue;const sizes=Object.entries(stock).filter(([,q])=>q>0),n=sizes.reduce((a,[,q])=>a+q,0);if(!n)continue;total+=n;const a=document.createElement('a');a.className='rc-last-card';a.href='#'+card.id;const original=card.querySelector('.ph img');if(original){const img=document.createElement('img');img.src=original.getAttribute('src');img.alt=original.alt;img.loading='lazy';img.decoding='async';a.append(img)}const info=document.createElement('div');info.className='rc-last-info';const name=document.createElement('strong');name.textContent=card.dataset.name;const size=document.createElement('span');size.textContent='Talle'+(sizes.length>1?'s ':' ')+sizes.map(([s])=>s).join(' / ');const badge=document.createElement('small');badge.textContent=n===1?'ÚLTIMA UNIDAD':n+' UNIDADES';const price=document.createElement('span');price.textContent=card.querySelector('.price')?.textContent||'';const cta=document.createElement('span');cta.className='rc-last-buy';cta.textContent='ELEGIR TALLE →';info.append(name,size,price,badge,cta);a.append(info);frag.append(a)}
+grid.replaceChildren(frag);title.textContent=total===0?'Drop agotado.':total===1?'Último boardshort.':'Últimos '+total+' boardshorts.';status.textContent=total?'Elegí tu talle. Regalá verano.':'Gracias por ser parte del club.';});})();
 </script>
 <section class="launch-campaign" aria-labelledby="hero-title">
   <div class="launch-stage" id="launch-stage">
