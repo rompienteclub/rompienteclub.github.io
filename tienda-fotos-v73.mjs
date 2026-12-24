@@ -1,5 +1,5 @@
 import {compareFit,productUrl,track} from './compras-core.mjs?v=20261204-fit';
-import {initialInventory} from './inventario.mjs?v=20261224-stock-r06';
+import {initialInventory} from './inventario.mjs?v=20261224-conciliado7';
 await initialInventory;
 const cards = [...document.querySelectorAll('.card')];
 const viewer = document.getElementById('photo-viewer');
