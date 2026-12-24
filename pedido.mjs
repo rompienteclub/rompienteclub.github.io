@@ -1,5 +1,5 @@
 import {whatsappUrl, cleanText, track} from './compras-core.mjs?v=20261204-fit';
-import {initialInventory, reconcileOrderStock} from './inventario.mjs?v=20261216-entrega';
+import {initialInventory, reconcileOrderStock} from './inventario.mjs?v=20261224-stock-r06';
 const money = (value) => `$ ${new Intl.NumberFormat('es-UY').format(value)}`;
 
 // Stock and prices always come from the current catalog, never saved browser data.
