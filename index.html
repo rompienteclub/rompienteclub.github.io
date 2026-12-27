@@ -131,7 +131,32 @@ html.rc-xmas .shop-announcement a{color:#fff2d9;letter-spacing:.12em;font-weight
 .rc-xmas-clock strong{font-variant-numeric:tabular-nums;letter-spacing:1px;color:#a5382d}
 @media(min-width:760px){#rc-christmas:not([hidden]){display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}.rc-xmas-photo{aspect-ratio:auto;min-height:490px}.rc-xmas-copy{display:flex;flex-direction:column;align-items:center;justify-content:center}.rc-xmas-copy h1{font-size:clamp(58px,7vw,100px)}.rc-xmas-sticker{top:auto;bottom:12px;right:12px;width:90px}}
 @media(max-width:360px){.rc-xmas-copy h1{font-size:42px}}
-</style></head><body>
+</style>
+<style id="rc-paloma-style">
+#rc-la-paloma[hidden]{display:none!important}
+html.rc-paloma .launch-campaign{display:none!important}
+html.rc-paloma .shop-announcement{background:#f78027;color:#092638;font-weight:800;letter-spacing:.065em}
+html.rc-paloma #ultima-rompiente{display:block;background:#f4ead5;color:#102e39;padding:30px 0 32px;scroll-margin-top:100px}
+.rc-paloma-hero{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);align-items:stretch;background:#092638;color:#f6e9ce;min-height:390px;isolation:isolate}
+.rc-paloma-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:clamp(10px,1.6vw,19px);padding:clamp(30px,5vw,80px) clamp(26px,5vw,88px);min-width:0}
+.rc-paloma-kicker{font:800 .78rem/1.3 var(--body,Arial,sans-serif);letter-spacing:.14em;color:#ff9a43;text-transform:uppercase;margin:0;border-bottom:3px solid #f78027;padding-bottom:9px}
+#rc-paloma-title{font:900 italic clamp(3.3rem,5.8vw,6.9rem)/.81 var(--display,Arial,sans-serif);letter-spacing:-.025em;color:#f6e9ce;text-transform:uppercase;margin:0;white-space:nowrap}
+#rc-paloma-title span{display:block;color:#f6e9ce;margin-top:.075em}
+.rc-paloma-date{display:inline-block;background:#f78027;color:#092638;padding:.54rem .8rem;font:900 clamp(.92rem,1.5vw,1.20rem)/1.1 var(--display,Arial,sans-serif);letter-spacing:.055em;text-transform:uppercase;margin:0;transform:skew(-4deg)}
+.rc-paloma-text{color:#f6e9ce;font:600 clamp(.93rem,1.25vw,1.12rem)/1.55 var(--body,Arial,sans-serif);max-width:34ch;margin:0}
+.rc-paloma-actions{display:flex;align-items:center;gap:11px 19px;flex-wrap:wrap;margin-top:6px}
+.rc-paloma-actions a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 16px;font:900 1rem/1.1 var(--display,Arial,sans-serif);letter-spacing:.035em}
+.rc-paloma-actions a:first-child{background:#f6e9ce;color:#092638;border:2px solid #f6e9ce}
+.rc-paloma-actions a:first-child:hover{background:#f78027;border-color:#f78027}
+.rc-paloma-actions a:last-child{color:#f6e9ce;border-bottom:1px solid #f6e9ce;padding-inline:0}
+.rc-paloma-actions a:focus-visible{outline:3px solid #f78027;outline-offset:4px}
+.rc-paloma-art{min-width:0;min-height:0;overflow:hidden;display:flex;align-items:center;background:#37939a}
+.rc-paloma-art img{display:block;max-width:none;width:100%;height:100%;object-fit:cover;object-position:73% center}
+@media (min-width:1050px){.rc-paloma-hero{min-height:470px;max-width:1600px;margin-inline:auto}.rc-paloma-art{max-height:680px}}
+@media(max-width:760px){.rc-paloma-hero{grid-template-columns:minmax(0,1fr);min-height:0}.rc-paloma-copy{padding:24px 18px 22px;gap:11px;align-items:center;text-align:center}.rc-paloma-kicker{font-size:.64rem;padding-bottom:6px}.rc-paloma-date{font-size:.94rem;padding:7px 11px}#rc-paloma-title{font-size:clamp(3.0rem,12.5vw,5.8rem);line-height:.9;white-space:normal}#rc-paloma-title span{display:inline;margin:0}.rc-paloma-text{font-size:.91rem;max-width:32ch}.rc-paloma-actions{justify-content:center;margin-top:2px;gap:8px 14px}.rc-paloma-actions a{font-size:.93rem;min-height:42px;padding:10px 12px}.rc-paloma-actions a:last-child{padding-inline:0}.rc-paloma-art{aspect-ratio:3/2}.rc-paloma-art img{object-fit:contain;width:100%;height:100%}}
+@media(max-width:350px){#rc-paloma-title{font-size:3rem}.rc-paloma-actions{gap:8px}}
+</style>
+</head><body>
 <div id="storefront">
 <a class="skip-link" href="#modelos">Ir al catálogo</a>
 <header class="site-header shop-header">
@@ -203,6 +228,39 @@ schedule();})();
 .rc-last-note{font:700 13px/1.5 Arial,sans-serif;margin:14px 0 0}
 @media(min-width:760px){.rc-last-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
+
+<!-- LA PALOMA '27: temporary summer campaign, through January 15 inclusive (Uruguay). -->
+<section id="rc-la-paloma" class="rc-paloma-hero" hidden aria-labelledby="rc-paloma-title">
+  <div class="rc-paloma-copy">
+    <p class="rc-paloma-kicker">ROMPIENTE CLUB · ROCHA, URUGUAY</p>
+    <h1 id="rc-paloma-title">LA PALOMA <span>’27</span></h1>
+    <p class="rc-paloma-date">Estamos acá hasta el 15 de enero</p>
+    <p class="rc-paloma-text">El verano es del club. Consultá los modelos disponibles y escribinos para coordinar.</p>
+    <div class="rc-paloma-actions">
+      <a href="#ultima-rompiente">VER MODELOS DISPONIBLES <span aria-hidden="true"> &nbsp;→</span></a>
+      <a href="https://wa.me/59895300711?text=Hola%2C%20vi%20la%20campa%C3%B1a%20de%20La%20Paloma%20y%20quiero%20consultar%20por%20los%20boardshorts." target="_blank" rel="noopener noreferrer">ESCRIBINOS</a>
+    </div>
+  </div>
+  <div class="rc-paloma-art"><img src="assets/la-paloma-27.webp" width="1280" height="853" alt="Ilustración retro de la costa de La Paloma, su faro y el viejo del Club haciendo la shaka" decoding="async" loading="lazy"></div>
+</section>
+<script id="rc-paloma-dates">
+(()=>{'use strict';
+ const start=Date.parse('2026-12-27T00:00:00-03:00'),end=Date.parse('2027-01-16T00:00:00-03:00');
+ const hero=document.getElementById('rc-la-paloma'),bar=document.querySelector('.shop-announcement a');
+ const original={text:bar.textContent,href:bar.getAttribute('href')};
+ let previously=false;
+ function sync(){
+   const now=Date.now(),active=now>=start&&now<end;
+   document.documentElement.classList.toggle('rc-paloma',active);
+   hero.hidden=!active;
+   if(active){bar.textContent='LA PALOMA ’27 · HASTA EL 15 DE ENERO';bar.setAttribute('href','#rc-la-paloma');}
+   else if(previously){bar.textContent=original.text;bar.setAttribute('href',original.href);}
+   previously=active;
+ }
+ sync();setInterval(sync,60000);
+})();
+</script>
+
 <section id="ultima-rompiente" aria-labelledby="rc-last-title">
  <div class="rc-last-inner">
   <p class="rc-last-kicker">COLLECTION 02 / FINAL DROP</p>
@@ -216,7 +274,7 @@ schedule();})();
 (()=>{const grid=document.getElementById('rc-last-grid'),status=document.getElementById('rc-last-status'),title=document.getElementById('rc-last-title');
 document.addEventListener('rompiente:stock',e=>{const inv=e.detail?.inventory;if(!(inv instanceof Map))return;const cards=[...document.querySelectorAll('.card[data-code]')];if(!cards.length)return;let total=0;const frag=document.createDocumentFragment();
 for(const card of cards){const stock=inv.get(card.dataset.code);if(!stock)continue;const sizes=Object.entries(stock).filter(([,q])=>q>0),n=sizes.reduce((a,[,q])=>a+q,0);if(!n)continue;total+=n;const a=document.createElement('a');a.className='rc-last-card';a.href='#'+card.id;const original=card.querySelector('.ph img');if(original){const img=document.createElement('img');img.src=original.getAttribute('src');img.alt=original.alt;img.loading='lazy';img.decoding='async';a.append(img)}const info=document.createElement('div');info.className='rc-last-info';const name=document.createElement('strong');name.textContent=card.dataset.name;const size=document.createElement('span');size.textContent='Talle'+(sizes.length>1?'s ':' ')+sizes.map(([s])=>s).join(' / ');const badge=document.createElement('small');badge.textContent=n===1?'ÚLTIMA UNIDAD':n+' UNIDADES';const price=document.createElement('span');price.textContent=card.querySelector('.price')?.textContent||'';const cta=document.createElement('span');cta.className='rc-last-buy';cta.textContent='ELEGIR TALLE →';info.append(name,size,price,badge,cta);a.append(info);frag.append(a)}
-grid.replaceChildren(frag);title.textContent=total===0?'Drop agotado.':total===1?'Último boardshort.':'Últimos '+total+' boardshorts.';status.textContent=total?'Elegí tu talle. Regalá verano.':'Gracias por ser parte del club.';});})();
+grid.replaceChildren(frag);title.textContent=total===0?'Drop agotado.':total===1?'Último boardshort.':'Últimos '+total+' boardshorts.';status.textContent=total?'Elegí tu talle y escribinos para coordinar.':'Gracias por ser parte del club.';});})();
 </script>
 <section class="launch-campaign" aria-labelledby="hero-title">
   <div class="launch-stage" id="launch-stage">
